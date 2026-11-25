@@ -1,0 +1,117 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The version to release (for example 1.2.3)
+        required: true
+        type: string
+
+concurrency: release
+
+jobs:
+  release:
+    name: Release ${{ inputs.version }}
+    runs-on: ubuntu-latest
+    # its secrets are available only after the approval of a reviewer
+    environment: maven-central
+    permissions:
+      # to create the tag and the release
+      contents: write
+      # to read the result of the tests
+      actions: read
+    env:
+      VERSION: ${{ inputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check the version
+        run: |
+          if ! printf '%s' "$VERSION" | grep -Eqx '[0-9]+\.[0-9]+\.[0-9]+'; then
+            echo "::error::The version must be like 1.2.3, not $VERSION"
+            exit 1
+          fi
+          if [ "$GITHUB_REF" != refs/heads/main ]; then
+            echo '::error::Releases must be made from the main branch'
+            exit 1
+          fi
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Check that the version is new
+        run: |
+          if [ -n "$(git ls-remote --tags origin "refs/tags/$VERSION")" ]; then
+            echo "::error::The tag $VERSION already exists"
+            exit 1
+          fi
+          status=$(curl --silent --output /dev/null --write-out '%{http_code}' "https://repo1.maven.org/maven2/io/github/xmlschema11/xpath20/$VERSION/xpath20-$VERSION.pom")
+          if [ "$status" != 404 ]; then
+            echo "::error::The version $VERSION seems to be already on Maven Central (HTTP status $status instead of 404)"
+            exit 1
+          fi
+      - name: Check that the tests passed for this commit
+        run: |
+          passed=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow tests.yml --commit "$GITHUB_SHA" --status success --json databaseId --jq length)
+          if [ "$passed" = 0 ]; then
+            echo "::error::The Tests workflow didn't pass for $GITHUB_SHA"
+            exit 1
+          fi
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          java-version: 8
+          distribution: temurin
+      # they are needed to build the same jars again
+      - name: Show the versions of Java and Ant
+        run: |
+          java -version
+          ant -version
+      - name: Import the GPG key
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: |
+          printf '%s\n' "$GPG_PRIVATE_KEY" | gpg --batch --import
+          # the agent remembers the passphrase, so the build can sign without asking for it
+          gpg --batch --pinentry-mode loopback --passphrase-fd 0 --output /dev/null --sign build.xml <<< "$GPG_PASSPHRASE"
+      - name: Build the bundle
+        env:
+          ANT_OPTS: -Duser.timezone=UTC
+        run: ant -noinput maven-bundle "-Dversion=$VERSION"
+      - name: Check the hashes of the jars
+        working-directory: build/dist
+        run: sha512sum --check --strict *.sha512
+      - name: Publish on Maven Central
+        env:
+          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
+        run: |
+          token=$(printf '%s:%s' "$CENTRAL_USERNAME" "$CENTRAL_PASSWORD" | base64 --wrap=0)
+          echo "::add-mask::$token"
+          api=https://central.sonatype.com/api/v1/publisher
+          id=$(curl --fail-with-body --silent --show-error --request POST --header "Authorization: Bearer $token" --form "bundle=@build/dist/xpath20-$VERSION-bundle.zip" "$api/upload?name=xpath20-$VERSION&publishingType=USER_MANAGED")
+          echo "Deployment: $id"
+          # the validation usually takes less than a minute
+          for attempt in $(seq 1 90); do
+            sleep 10
+            status=$(curl --fail-with-body --silent --show-error --request POST --header "Authorization: Bearer $token" "$api/status?id=$id")
+            state=$(printf '%s' "$status" | jq --raw-output .deploymentState)
+            echo "State: $state"
+            if [ "$state" = VALIDATED ] || [ "$state" = FAILED ]; then
+              break
+            fi
+          done
+          if [ "$state" != VALIDATED ]; then
+            printf '%s\n' "$status" | jq .
+            echo "::error::The Central Portal didn't validate the bundle (state: $state)"
+            exit 1
+          fi
+          curl --fail-with-body --silent --show-error --request POST --header "Authorization: Bearer $token" "$api/deployment/$id"
+      # after the publication, because the tag can't be changed
+      - name: Create the tag and the release
+        run: >
+          gh release create "$VERSION"
+          "build/dist/xpath20-$VERSION.jar" "build/dist/xpath20-$VERSION.jar.sha512"
+          "build/dist/xpath20-$VERSION-sources.jar" "build/dist/xpath20-$VERSION-sources.jar.sha512"
+          "build/dist/xpath20-$VERSION-javadoc.jar" "build/dist/xpath20-$VERSION-javadoc.jar.sha512"
+          --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$VERSION" --generate-notes
+          --notes "Available on Maven Central as \`io.github.xmlschema11:xpath20:$VERSION\`."
