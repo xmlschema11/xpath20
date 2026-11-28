@@ -23,22 +23,38 @@ import org.apache.xerces.impl.validation.ValidationState;
 import org.apache.xerces.xs.XSSimpleTypeDefinition;
 import org.apache.xerces.xs.XSTypeDefinition;
 
-/*
+/**
  * An XPath 2.0 engine helper class, providing common method implementations for 
  * performing XML Schema evaluation tasks.  
  */
 public class XPath20TypeHelper {
+
+	/**
+	 * Constructor for XPath20TypeHelper.
+	 */
+	public XPath20TypeHelper() {
+	}
 	
 	// XPath engine specific constants to support new built-in types, 
 	// introduced in XML Schema 1.1.
+	/**
+	 * The short code of the xs:dayTimeDuration type.
+	 */
 	public static short DAYTIMEDURATION_DT = -100;
+	/**
+	 * The short code of the xs:yearMonthDuration type.
+	 */
 	public static short YEARMONTHDURATION_DT = -101;
 	
 	
-	/* 
+	/**
 	 * Get Xerces "schema type" short code, given a type definition instance object. 
 	 * Eclipse XPath 2.0 engine uses few custom type 'short codes', to support 
 	 * XML Schema 1.1.
+	 *
+	 * @param typeDef
+	 *            is the type definition.
+	 * @return the short code of the type.
 	 */
 	public static short getXSDTypeShortCode(XSTypeDefinition typeDef) {
 		
@@ -60,8 +76,14 @@ public class XPath20TypeHelper {
 	} // getXSDTypeShortCode
 	
 	
-	/*
+	/**
 	 * Determine if a "string value" is valid for a given simpleType definition.
+	 *
+	 * @param value
+	 *            is the string value.
+	 * @param simplType
+	 *            is the simpleType definition.
+	 * @return true if the value is valid.
 	 */
 	public static boolean isValueValidForSimpleType(String value, XSSimpleType simplType) {
 		

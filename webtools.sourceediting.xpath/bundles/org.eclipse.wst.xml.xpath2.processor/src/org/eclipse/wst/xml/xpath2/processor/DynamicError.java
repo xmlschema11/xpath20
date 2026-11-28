@@ -32,11 +32,15 @@ public class DynamicError extends XPathException {
 	 */
 	private static final long serialVersionUID = -6146830764753685791L;
 
-	// errorcode specified in http://www.w3.org/2004/10/xqt-errors i fink
+	/**
+	 * The error code, see http://www.w3.org/2004/10/xqt-errors
+	 */
 	private String _code;
 
 	// XXX dirty... should fix the error stuff
-	// have a type error encapsulated in a dynamic error
+	/**
+	 * The type error encapsulated in this dynamic error, if any.
+	 */
 	private TypeError _te;
 
 	/**
@@ -115,11 +119,22 @@ public class DynamicError extends XPathException {
 				"Invalid argument type :" + type.getName() : "Invalid argument type");
 	}
 	
+	/**
+	 * Returns the dynamic error.
+	 *
+	 * @param typeName Type found
+	 * @return the DynamicError.
+	 */
 	public static DynamicError argument_type_error(String typeName) {
 		return make_error("FORG0006", "Invalid argument type : " +typeName, null);
 	}
 
 	/**
+	 * Throws the dynamic error for an invalid type.
+	 *
+	 * @throws DynamicError
+	 *             always
+	 * @return nothing: it always throws.
 	 * @since 1.1
 	 */
 	public static DynamicError invalidType() throws DynamicError {
@@ -127,6 +142,11 @@ public class DynamicError extends XPathException {
 	}
 
 	/**
+	 * Throws the dynamic error for an input too large for a decimal.
+	 *
+	 * @throws DynamicError
+	 *             always
+	 * @return nothing: it always throws.
 	 * @since 1.1
 	 */
 	public static DynamicError inputToLargeForDecimal() throws DynamicError {
@@ -135,6 +155,10 @@ public class DynamicError extends XPathException {
 	/**
 	 * Returns the dynamic error.
 	 * 
+	 * @param ns
+	 *            is the namespace of the error (not used)
+	 * @param code
+	 *            is the code of the error
 	 * @param desc
 	 *            is the description of the error
 	 * @return the DynamicError.
@@ -169,6 +193,9 @@ public class DynamicError extends XPathException {
 	
 	/**
 	 * Returns the Dynamic Error for invalid flags in regular expressions
+	 * @param err
+	 *            is the description of the error
+	 * @return the DynamicError.
 	 * @since 1.1
 	 */
 	public static DynamicError regex_flags_error(String err) {
@@ -271,6 +298,8 @@ public class DynamicError extends XPathException {
 	/**
 	 * Returns the dynamic error for an unsupported normalization form
 	 * 
+	 * @param msg
+	 *            is the description of the error
 	 * @param err
 	 *            is the error
 	 * @return the DynamicError.
@@ -423,6 +452,9 @@ public class DynamicError extends XPathException {
 		return make_error("FOAR0002", "Numeric overflow/underflow", msg);
 	}
 	/**
+	 * Context is undefined.
+	 *
+	 * @return the DynamicError.
 	 * @since 1.1
 	 */
 	public static DynamicError contextUndefined() {
@@ -444,6 +476,7 @@ public class DynamicError extends XPathException {
 	/**
 	 * No namespace found for prefix.
 	 * 
+	 * @return the DynamicError.
 	 * @since 1.1
 	 */
 	public static DynamicError invalidPrefix() {
@@ -452,6 +485,7 @@ public class DynamicError extends XPathException {
 	
 	/**
 	 * No context document
+	 * @return the DynamicError.
 	 * @since 1.1
 	 */
 	public static DynamicError noContextDoc() {
@@ -461,6 +495,7 @@ public class DynamicError extends XPathException {
 	/**
 	 * No base-uri defined.
 	 * 
+	 * @return the DynamicError.
 	 * @since 1.1
 	 */
 	public static DynamicError noBaseURI() {
@@ -470,6 +505,7 @@ public class DynamicError extends XPathException {
 	/**
 	 * Error resolving relative uri against base-uri.
 	 * 
+	 * @return the DynamicError.
 	 * @since 1.1
 	 */
 	public static DynamicError errorResolvingURI() {
@@ -478,6 +514,7 @@ public class DynamicError extends XPathException {
 	
 	/**
 	 * Invalid Timezone value.
+	 * @return the DynamicError.
 	 * @since 1.1
 	 */
 	public static DynamicError invalidTimezone() {
@@ -486,6 +523,7 @@ public class DynamicError extends XPathException {
 	
 	/**
 	 * Overflow/underflow in duration operation.
+	 * @return the DynamicError.
 	 * @since 1.1
 	 */
 	public static DynamicError overflowUnderflow() {
@@ -494,6 +532,7 @@ public class DynamicError extends XPathException {
 	
 	/**
 	 * Overflow/underflow in duration operation.
+	 * @return the DynamicError.
 	 * @since 1.1
 	 */
 	public static DynamicError nan() {
@@ -503,6 +542,7 @@ public class DynamicError extends XPathException {
 	/**
 	 * Invalid lexical value
 	 * 
+	 * @return the DynamicError.
 	 * @since 1.1
 	 */
 	public static DynamicError invalidLexicalValue() {
@@ -511,6 +551,7 @@ public class DynamicError extends XPathException {
 	
 	/**
 	 * Overflow/underflow in date/time operation 
+	 * @return the DynamicError.
 	 * @since 1.1
 	 */
 	public static DynamicError overflowDateTime() {
@@ -520,6 +561,7 @@ public class DynamicError extends XPathException {
 	/**
 	 * The two arguments to fn:dateTime have inconsistent timezones
 	 * 
+	 * @return the DynamicError.
 	 * @since 1.1
 	 */
 	public static DynamicError inconsistentTimeZone() {

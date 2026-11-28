@@ -20,20 +20,49 @@ import org.eclipse.wst.xml.xpath2.processor.internal.types.AnyType;
 public abstract class ResultSequenceFactory {
 	private static final ResultSequenceFactory _factory = new DefaultRSFactory();
 
+	/**
+	 * Constructor for ResultSequenceFactory.
+	 */
+	public ResultSequenceFactory() {
+	}
+
+	/**
+	 * Creates a new, empty result sequence.
+	 *
+	 * @return the new result sequence
+	 */
 	protected abstract ResultSequence fact_create_new();
 
+	/**
+	 * Releases a result sequence.
+	 *
+	 * @param rs
+	 *            is the result sequence to release
+	 */
 	protected abstract void fact_release(ResultSequence rs);
 
+	/**
+	 * Creates a new result sequence containing an item.
+	 *
+	 * @param item
+	 *            is an item of any type.
+	 * @return the new result sequence
+	 */
 	protected ResultSequence fact_create_new(AnyType item) {
 		ResultSequence rs = fact_create_new();
 		rs.add(item);
 		return rs;
 	}
 
+	/**
+	 * Prints the debug information of the factory.
+	 */
 	protected void fact_print_debug() {
 	}
 
 	/**
+	 * Creates a new, empty result sequence.
+	 *
 	 * @return the creation of a new result sequence
 	 */
 	public static ResultSequence create_new() {
@@ -41,6 +70,8 @@ public abstract class ResultSequenceFactory {
 	}
 
 	/**
+	 * Creates a new result sequence containing an item.
+	 *
 	 * @param item
 	 *            is an item of any type.
 	 * @return factory creating new item
@@ -50,6 +81,8 @@ public abstract class ResultSequenceFactory {
 	}
 
 	/**
+	 * Releases a result sequence.
+	 *
 	 * @param rs
 	 *            is the result sequence factory release rs
 	 */

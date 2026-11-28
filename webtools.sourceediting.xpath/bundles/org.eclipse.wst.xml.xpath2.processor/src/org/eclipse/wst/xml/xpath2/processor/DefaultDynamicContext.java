@@ -284,6 +284,10 @@ public class DefaultDynamicContext extends DefaultStaticContext implements
 	}
 
 	/**
+	 * Sets the name of the default collation.
+	 *
+	 * @param _default_collation
+	 *            is the name of the default collation.
 	 * @since 1.1
 	 */
 	public void set_default_collation(String _default_collation) {
@@ -316,8 +320,10 @@ public class DefaultDynamicContext extends DefaultStaticContext implements
 	}
 	
 	/**
-	 * 
-	 * 
+	 * Sets the provider of the collations.
+	 *
+	 * @param provider
+	 *            is the collation provider.
 	 * @since 1.1
 	 */
 	public void set_collation_provider(CollationProvider provider) {

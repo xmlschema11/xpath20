@@ -21,6 +21,9 @@ public class XPathException extends Exception {
 	 * 
 	 */
 	private static final long serialVersionUID = 1380394170163983863L;
+	/**
+	 * The reason why the exception has been thrown.
+	 */
 	private String _reason;
 
 	/**

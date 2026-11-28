@@ -21,7 +21,9 @@ public class StaticError extends XPathException {
 	 * 
 	 */
 	private static final long serialVersionUID = 7870866130837870971L;
-	// errorcode specified in http://www.w3.org/2004/10/xqt-errors i fink
+	/**
+	 * The error code, see http://www.w3.org/2004/10/xqt-errors
+	 */
 	private String _code;
 
 	/**
@@ -38,6 +40,8 @@ public class StaticError extends XPathException {
 	}
 
 	/**
+	 * Returns the error code.
+	 *
 	 * @return error code which represents the error
 	 */
 	public String code() {

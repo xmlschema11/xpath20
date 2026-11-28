@@ -44,6 +44,8 @@ public interface StaticContext {
 	public boolean prefix_exists(String prefix);
 
 	/**
+	 * the namespace of the prefix
+	 *
 	 * @param prefix
 	 *            is the prefix
 	 * @return string
@@ -66,6 +68,8 @@ public interface StaticContext {
 
 	// in scope schema definitions
 	/**
+	 * the type definition of an attribute
+	 *
 	 * @param attr
 	 *            is the qname variable
 	 * @return attributes's type definition
@@ -73,6 +77,8 @@ public interface StaticContext {
 	public XSTypeDefinition attribute_type_definition(QName attr);
 
 	/**
+	 * the type definition of an element
+	 *
 	 * @param elem
 	 *            is the elem of the qname
 	 * @return element's type definition
@@ -156,6 +162,8 @@ public interface StaticContext {
 	public boolean del_variable(QName name);
 
 	/**
+	 * does the variable exist in the current scope
+	 *
 	 * @param name
 	 *            is the qname
 	 * @return boolean if variable exists
@@ -163,12 +171,17 @@ public interface StaticContext {
 	public boolean variable_exists(QName name); // in current scope only
 
 	/**
+	 * is the variable in scope
+	 *
 	 * @param var
 	 *            is the variable of qname
+	 * @return boolean
 	 */
 	public boolean variable_in_scope(QName var);
 
 	/**
+	 * is the type defined
+	 *
 	 * @param name
 	 *            is qname
 	 * @return boolean
@@ -176,6 +189,8 @@ public interface StaticContext {
 	public boolean type_defined(QName name);
 
 	/**
+	 * does the type of the node derive from the type
+	 *
 	 * @param at
 	 *            the node type
 	 * @param et
@@ -185,6 +200,8 @@ public interface StaticContext {
 	public boolean derives_from(NodeType at, QName et);
 
 	/**
+	 * does the type of the node derive from the type
+	 *
 	 * @param at
 	 *            the node type
 	 * @param et
@@ -239,6 +256,8 @@ public interface StaticContext {
 	public void add_function_library(FunctionLibrary fl);
 
 	/**
+	 * make an atomic value of the type
+	 *
 	 * @param name
 	 *            is the qname
 	 * @return any atomic type
@@ -247,6 +266,8 @@ public interface StaticContext {
 	
 	/**
 	 * Sets the base uri for the context.
+	 * @param baseuri
+	 *            is the base uri
 	 * @since 1.1
 	 */
 	public void set_base_uri(String baseuri);
@@ -254,6 +275,7 @@ public interface StaticContext {
 	/**
 	 * Gets the collections map, which maps a String into a List of Document, in
 	 * Java5 it would be {@code Map<String, List<Document>>}
+	 * @return the collections map
 	 * @since 1.1
 	 * 
 	 */
@@ -262,6 +284,8 @@ public interface StaticContext {
 	/**
 	 * Sets the collections map, which maps a String into a List of Document, in
 	 * Java5 it would be {@code Map<String, List<Document>>}
+	 * @param collections
+	 *            is the collections map
 	 * @since 1.1
 	 */
 	public void set_collections(Map collections);

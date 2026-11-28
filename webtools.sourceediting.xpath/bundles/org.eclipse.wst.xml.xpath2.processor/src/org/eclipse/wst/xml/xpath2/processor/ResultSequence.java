@@ -24,6 +24,12 @@ import org.eclipse.wst.xml.xpath2.processor.internal.types.QName;
 public abstract class ResultSequence {
 
 	/**
+	 * Constructor for ResultSequence.
+	 */
+	public ResultSequence() {
+	}
+
+	/**
 	 * add item
 	 * 
 	 * @param item
@@ -41,6 +47,8 @@ public abstract class ResultSequence {
 
 	/**
 	 * List Iterator.
+	 *
+	 * @return the iterator over the items.
 	 */
 	public abstract ListIterator iterator();
 
@@ -49,6 +57,7 @@ public abstract class ResultSequence {
 	 * 
 	 * @param i
 	 *            is the position.
+	 * @return the item.
 	 */
 	public abstract AnyType get(int i);
 

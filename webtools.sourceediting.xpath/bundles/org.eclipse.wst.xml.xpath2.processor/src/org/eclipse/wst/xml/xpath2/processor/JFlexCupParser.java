@@ -29,6 +29,12 @@ import org.eclipse.wst.xml.xpath2.processor.internal.XPathFlex;
 public class JFlexCupParser implements XPathParser {
 
 	/**
+	 * Constructor for JFlexCupParser.
+	 */
+	public JFlexCupParser() {
+	}
+
+	/**
 	 * Tries to parse the xpath expression
 	 * 
 	 * @param xpath

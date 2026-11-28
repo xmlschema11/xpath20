@@ -37,22 +37,52 @@ public class XercesLoader implements DOMLoader {
 
 	private static final String NONVALIDATING_LOAD_DTD_GRAMMAR = "http://apache.org/xml/features/nonvalidating/load-dtd-grammar";
 
+	/**
+	 * The SAX feature that enables the namespace processing.
+	 */
 	public static final String NAMESPACES_FEATURE = "http://xml.org/sax/features/namespaces";
 
+	/**
+	 * The SAX feature that enables the validation.
+	 */
 	public static final String VALIDATION_FEATURE = "http://xml.org/sax/features/validation";
 
+	/**
+	 * The feature that enables the XML Schema validation.
+	 */
 	public static final String SCHEMA_VALIDATION_FEATURE = "http://apache.org/xml/features/validation/schema";
 
+	/**
+	 * The feature that enables the full checking of the schemas.
+	 */
 	public static final String SCHEMA_FULL_CHECKING_FEATURE = "http://apache.org/xml/features/validation/schema-full-checking";
 
+	/**
+	 * The feature that enables the validation only if the document specifies a grammar.
+	 */
 	public static final String DYNAMIC_VALIDATION_FEATURE = "http://apache.org/xml/features/validation/dynamic";
 
+	/**
+	 * The feature that enables the loading of the external DTDs.
+	 */
 	public static final String LOAD_EXTERNAL_DTD_FEATURE = "http://apache.org/xml/features/nonvalidating/load-external-dtd";
 
+	/**
+	 * The JAXP property that sets the schema language.
+	 */
 	public static final String JAXP_SCHEMA_LANGUAGE = "http://java.sun.com/xml/jaxp/properties/schemaLanguage";
+	/**
+	 * The namespace of XML Schema.
+	 */
 	public static final String W3C_XML_SCHEMA = "http://www.w3.org/2001/XMLSchema";
 
+	/**
+	 * The property that sets the class of the DOM documents.
+	 */
 	public static final String DOCUMENT_IMPLEMENTATION_PROPERTY = "http://apache.org/xml/properties/dom/document-class-name";
+	/**
+	 * The class of the DOM documents that store the PSVI.
+	 */
 	public static final String DOCUMENT_PSVI_IMPLEMENTATION = "org.apache.xerces.dom.PSVIDocumentImpl";
 
 	boolean _validating;
@@ -67,6 +97,10 @@ public class XercesLoader implements DOMLoader {
 	}
 	
 	/**
+	 * Constructor for a loader that uses a schema.
+	 *
+	 * @param schema
+	 *            is the schema used to validate the documents.
 	 * @since 1.1
 	 */
 	public XercesLoader(Schema schema) {

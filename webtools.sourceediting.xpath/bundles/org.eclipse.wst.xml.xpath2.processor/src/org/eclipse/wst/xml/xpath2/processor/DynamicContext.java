@@ -83,8 +83,13 @@ public interface DynamicContext extends StaticContext {
 	public void set_variable(QName var, AnyType val);
 	
 	
-	/*
+	/**
 	 * Sets a XPath2 sequence into a variable.
+	 *
+	 * @param var
+	 *            is the name of the variable.
+	 * @param val
+	 *            is the sequence to be set for the variable.
 	 */
 	public void set_variable(QName var, ResultSequence val);
 
@@ -162,6 +167,8 @@ public interface DynamicContext extends StaticContext {
 	/**
 	 * Return a useful collator for the specified URI
 	 * 
+	 * @param uri
+	 *            is the URI of the collation.
 	 * @return A Jaa collator, or null, if no such Collator exists 
 	 * @since 1.1
 	 */
@@ -177,6 +184,9 @@ public interface DynamicContext extends StaticContext {
 	
 	// deprecated
 	/**
+	 * @param node
+	 *            is the node.
+	 * @return the position of the node.
 	 * @deprecated
 	 */
 	public int node_position(Node node);
@@ -184,6 +194,8 @@ public interface DynamicContext extends StaticContext {
 	/**
 	 * Set root node of an XDM tree
 	 * 
+	 * @param rootNode
+	 *            is the root node of the XDM tree
 	 */
 	public void setRootNode(Node rootNode);
 	
