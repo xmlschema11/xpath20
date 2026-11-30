@@ -188,6 +188,10 @@ public class SchemaTypeValueFactory {
 			return new XSIDREF(strValue);   
 		}
 		
+		if (typeDef == XSConstants.LANGUAGE_DT) {
+			return new XSLanguage(strValue);
+		}
+
 		if (typeDef == XSConstants.NMTOKEN_DT) {
 			return new XSNMTOKEN(strValue);   
 		}		
