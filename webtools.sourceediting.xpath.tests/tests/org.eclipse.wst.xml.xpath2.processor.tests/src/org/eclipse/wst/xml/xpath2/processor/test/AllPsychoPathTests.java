@@ -39,6 +39,7 @@ public class AllPsychoPathTests {
 		suite.addTestSuite(DecimalCastTest.class);
 		suite.addTestSuite(FloatDoubleTest.class);
 		suite.addTestSuite(UnorderedTest.class);
+		suite.addTestSuite(ReverseStepTest.class);
 		//suite.addTestSuite(TestWTPDOMXPath2.class);
 		suite.addTestSuite(KindTestSITest.class);
 		//$JUnit-END$

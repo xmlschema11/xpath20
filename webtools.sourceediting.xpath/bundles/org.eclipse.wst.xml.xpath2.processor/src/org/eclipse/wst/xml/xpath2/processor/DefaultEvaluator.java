@@ -184,9 +184,6 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 	// this thing is highly recursive]
 	private Object _param;
 	
-	// temporary variable to track if a reverse step is currently been processed 
-	private boolean fIsReverseStep = false;
-
 	static class Pair {
 		public Object _one;
 		public Object _two;
@@ -1319,7 +1316,6 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 	 */
 	// XXX unify with top
 	public Object visit(ReverseStep e) {
-		fIsReverseStep = true;
 		// get context node
 		AnyType ci = _dc.context_item();
 
@@ -2057,10 +2053,6 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 								.int_value()).intValue();
 
 						if (pos <= focus.last() && pos > 0) {
-							if (fIsReverseStep == true) {
-								pos = focus.last() - pos + 1;
-								fIsReverseStep = false; // reset
-							}
 							focus.set_position(pos);
 							rs.add(focus.context_item());
 						}
@@ -2108,6 +2100,11 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 		if (e.predicate_count() == 0)
 			return rs;
 
+		// in a reverse step, the positions count from the nearest node to the context node
+		boolean reverseStep = e.step() instanceof ReverseStep;
+		if (reverseStep)
+			rs = reverse(rs);
+
 		// I take it predicates are logical ANDS...
 		Focus original_focus = _dc.focus();
 
@@ -2122,9 +2119,19 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 
 		}
 
+		if (reverseStep)
+			rs = reverse(rs);
+
 		// restore focus [context switching ;D ]
 		_dc.set_focus(original_focus);
 		return rs;
+	}
+
+	private static ResultSequence reverse(ResultSequence rs) {
+		ResultSequence reversed = ResultSequenceFactory.create_new();
+		for (int i = rs.size() - 1; i >= 0; i--)
+			reversed.add(rs.get(i));
+		return reversed;
 	}
 
 	/**

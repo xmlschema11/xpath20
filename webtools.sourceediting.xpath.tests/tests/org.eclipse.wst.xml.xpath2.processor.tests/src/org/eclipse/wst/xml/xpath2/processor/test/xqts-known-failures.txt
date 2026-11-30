@@ -521,20 +521,6 @@ K-SeqExprCast-350
 K-SeqExprCast-351
 K-SeqExprCast-352
 
-# Defect of the processor: nodes reached through the reverse axes are not identical to the same nodes reached otherwise
-ancestor-13
-ancestor-14
-ancestor-15
-ancestor-20
-ancestorself-13
-ancestorself-14
-ancestorself-15
-ancestorself-20
-preceding-3
-preceding-12
-preceding-sibling-3
-preceding-sibling-12
-
 # Defect of the processor: operators and comparisons with operands of types they do not accept do not raise XPTY0004
 K2-BooleanEqual-1
 K2-TimeAddDTD-1
