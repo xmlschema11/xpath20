@@ -42,6 +42,7 @@ public class AllW3CFunctionTests {
 		suite.addTestSuite(NotFuncTest.class);
 		suite.addTestSuite(IRIToURIfuncTest.class);
 		suite.addTestSuite(SeqExistsFuncTest.class);
+		suite.addTestSuite(SeqEmptyFuncTest.class);
 		suite.addTestSuite(SeqDocAvailableFuncTest.class);
 		suite.addTestSuite(ExpandedQNameConstructFuncTest.class);
 		suite.addTestSuite(InScopePrefixesFuncTest.class);
