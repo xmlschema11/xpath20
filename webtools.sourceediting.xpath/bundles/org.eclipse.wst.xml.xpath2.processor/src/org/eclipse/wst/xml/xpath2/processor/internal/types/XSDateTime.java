@@ -21,6 +21,7 @@ package org.eclipse.wst.xml.xpath2.processor.internal.types;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.GregorianCalendar;
 import java.util.TimeZone;
 
@@ -442,6 +443,8 @@ Cloneable {
 		// SANITY CHEX
 		TimeZone UTC = TimeZone.getTimeZone("UTC");
 		GregorianCalendar cal = new GregorianCalendar(UTC);
+		// XML Schema uses the Gregorian calendar for the dates before 1582 too
+		cal.setGregorianChange(new Date(Long.MIN_VALUE));
 
 		// year
 		int year = d[0];

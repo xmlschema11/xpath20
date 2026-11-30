@@ -88,8 +88,7 @@ public class FnDateTime extends Function {
 		  return rs;	
 		}
 		
-		Calendar cal = Calendar.getInstance();
-		cal.set(param1.year(), param1.month() - 1, param1.day());
+		Calendar cal = (Calendar) param1.calendar().clone();
 		cal.set(Calendar.HOUR_OF_DAY, param2.hour());
 		cal.set(Calendar.MINUTE, param2.minute());
 		cal.set(Calendar.SECOND, (new Double(Math.floor(param2.second())).intValue()));

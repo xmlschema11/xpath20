@@ -164,5 +164,3 @@ XQueryComment011
 caselessmatch04
 fn-abs-more-args-026
 fn-deep-equal-mix-args-019
-op-subtract-dateTimes-yielding-DTD-8
-op-subtract-dates-yielding-DTD-8
