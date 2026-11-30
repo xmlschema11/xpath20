@@ -685,20 +685,6 @@ K-SeqExprTreat-10
 K2-NumericUnaryMinus-9
 K2-NumericUnaryPlus-2
 
-# Defect of the processor: value comparisons of a number with INF or NaN raise FOCA0002
-K-NumericGT-5
-K-NumericGT-9
-K-NumericGT-17
-K-NumericGT-18
-K-NumericGT-19
-K-NumericGT-20
-K-NumericLT-5
-K-NumericLT-9
-K-NumericLT-17
-K-NumericLT-18
-K-NumericLT-19
-K-NumericLT-20
-
 # Defect of the processor: xs:NOTATION and the abstract types are accepted in casts
 K-SeqExprCast-6
 K-SeqExprCast-63

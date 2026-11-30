@@ -30,10 +30,14 @@ import org.eclipse.wst.xml.xpath2.processor.ResultSequence;
 import org.eclipse.wst.xml.xpath2.processor.ResultSequenceFactory;
 import org.eclipse.wst.xml.xpath2.processor.internal.TypeError;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.AnyType;
+import org.eclipse.wst.xml.xpath2.processor.internal.types.CtrType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.NumericType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.QName;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSBoolean;
+import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDecimal;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDouble;
+import org.eclipse.wst.xml.xpath2.processor.internal.types.XSFloat;
+import org.eclipse.wst.xml.xpath2.processor.internal.types.XSInteger;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSString;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSUntypedAtomic;
 
@@ -350,6 +354,13 @@ public class FsEq extends Function {
 		if (arg2.size() != 1)
 			DynamicError.throw_type_error();
 
+		AnyType other = arg2.first();
+		if (arg instanceof NumericType && other instanceof NumericType) {
+			AnyType[] promoted = promote_numbers(arg, other);
+			arg = promoted[0];
+			other = promoted[1];
+		}
+
 		if (!(type.isInstance(arg)))
 			DynamicError.throw_type_error();
 
@@ -359,7 +370,7 @@ public class FsEq extends Function {
 
 			method = type.getMethod(mname, margsdef);
 
-			Object margs[] = { arg2.first(), dynamicContext };
+			Object margs[] = { other, dynamicContext };
 			Boolean cmpres = (Boolean) method.invoke(arg, margs);
 
 			return ResultSequenceFactory.create_new(new XSBoolean(cmpres
@@ -378,5 +389,26 @@ public class FsEq extends Function {
 
 			throw new RuntimeException("cannot compare using method " + mname, ex);
 		}
+	}
+
+	/**
+	 * The numeric type promotion: both numbers get the type of the one that
+	 * comes last in xs:decimal, xs:float and xs:double.
+	 */
+	private static AnyType[] promote_numbers(AnyType a, AnyType b) throws DynamicError {
+		if (a instanceof XSDouble || b instanceof XSDouble)
+			return new AnyType[] { cast(new XSDouble(), a), cast(new XSDouble(), b) };
+		if (a instanceof XSFloat || b instanceof XSFloat)
+			return new AnyType[] { cast(new XSFloat(), a), cast(new XSFloat(), b) };
+		// an xs:integer compared with an xs:decimal must not lose the fractional part
+		if (!(a instanceof XSInteger && b instanceof XSInteger) && a.getClass() != b.getClass())
+			return new AnyType[] { new XSDecimal(((XSDecimal) a).getValue()), new XSDecimal(((XSDecimal) b).getValue()) };
+		return new AnyType[] { a, b };
+	}
+
+	private static AnyType cast(CtrType type, AnyType value) throws DynamicError {
+		if (type.getClass().isInstance(value))
+			return value;
+		return type.constructor(ResultSequenceFactory.create_new(value)).first();
 	}
 }
