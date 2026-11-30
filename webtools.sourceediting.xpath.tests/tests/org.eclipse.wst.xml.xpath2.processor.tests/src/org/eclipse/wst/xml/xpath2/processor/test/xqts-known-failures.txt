@@ -595,33 +595,6 @@ K-SubstringBeforeFunc-5
 # Defect of the processor: the comparison of strings with characters outside the BMP
 K2-StringLT-1
 
-# Defect of the processor: the effective boolean value of xs:anyURI and of the types that have none
-K-CondExpr-9
-K-FilterExpr-91
-K-LogicExpr-10
-K-LogicExpr-11
-K-LogicExpr-35
-K-LogicExpr-36
-K-LogicExpr-45
-K-NotFunc-8
-K-QuantExprWithout-1
-K-QuantExprWithout-2
-K-QuantExprWithout-28
-K-QuantExprWithout-29
-K-QuantExprWithout-30
-K-QuantExprWithout-31
-K-QuantExprWithout-32
-K-SeqBooleanFunc-4
-K-SeqBooleanFunc-5
-K-SeqBooleanFunc-6
-K-SeqBooleanFunc-8
-K-SeqExprCast-643
-K-SeqExprCast-695
-K-SeqExprCast-747
-K-SeqExprCast-1267
-K-SeqExprCast-1319
-K-SeqExprCast-1422
-
 # Defect of the processor: the functions that take the context item do not check that it is a node
 K-NilledFunc-1
 fn-base-uri-2

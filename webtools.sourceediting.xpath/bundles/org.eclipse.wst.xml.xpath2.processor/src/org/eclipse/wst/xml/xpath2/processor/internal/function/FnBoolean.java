@@ -20,12 +20,11 @@ import java.util.Collection;
 import org.eclipse.wst.xml.xpath2.processor.DynamicError;
 import org.eclipse.wst.xml.xpath2.processor.ResultSequence;
 import org.eclipse.wst.xml.xpath2.processor.ResultSequenceFactory;
-import org.eclipse.wst.xml.xpath2.processor.internal.types.AnyAtomicType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.AnyType;
-import org.eclipse.wst.xml.xpath2.processor.internal.types.CalendarType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.NodeType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.NumericType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.QName;
+import org.eclipse.wst.xml.xpath2.processor.internal.types.XSAnyURI;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSBoolean;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDouble;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSFloat;
@@ -81,47 +80,34 @@ public class FnBoolean extends Function {
 			return FALSE;
 
 		AnyType at = arg.first();
-		
-		if (at instanceof CalendarType) {
-			throw DynamicError.throw_type_error();
-		}
 
-		
 		if (at instanceof NodeType)
 			return TRUE;
-		
+
 		if (arg.size() > 1)
 			throw DynamicError.throw_type_error();
 
-		// XXX ??
-		if (!(at instanceof AnyAtomicType))
-			return TRUE;
+		if (at instanceof XSBoolean)
+			return ((XSBoolean) at).value() ? TRUE : FALSE;
 
-		// ok we got 1 single atomic type element
+		if (at instanceof XSString || at instanceof XSAnyURI || at instanceof XSUntypedAtomic)
+			return at.string_value().length() == 0 ? FALSE : TRUE;
 
-		if (at instanceof XSBoolean) {
-			if (!((XSBoolean) at).value())
-				return FALSE;
+		if (at instanceof XSDouble) {
+			XSDouble d = (XSDouble) at;
+			return d.zero() || d.negativeZero() || d.nan() ? FALSE : TRUE;
 		}
 
-		if ((at instanceof XSString) || (at instanceof XSUntypedAtomic)) {
-			if (at.string_value().equals(""))
-				return FALSE;
+		if (at instanceof XSFloat) {
+			XSFloat f = (XSFloat) at;
+			return f.zero() || f.negativeZero() || f.nan() ? FALSE : TRUE;
 		}
 
-		if (at instanceof NumericType) {
-			if (((NumericType) at).zero())
-				return FALSE;
-		}
+		if (at instanceof NumericType)
+			return ((NumericType) at).zero() ? FALSE : TRUE;
 
-		if ((at instanceof XSFloat) && (((XSFloat) at).nan()))
-			return FALSE;
-
-		if ((at instanceof XSDouble) && (((XSDouble) at).nan()))
-			return FALSE;
-		
-
-		return TRUE;
+		// the other types have no effective boolean value
+		throw DynamicError.throw_type_error();
 	}
 
 }
