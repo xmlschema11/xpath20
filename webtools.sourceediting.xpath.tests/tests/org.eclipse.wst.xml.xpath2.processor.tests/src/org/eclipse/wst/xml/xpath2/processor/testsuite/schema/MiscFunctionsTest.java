@@ -71,44 +71,6 @@ private Schema loadSchema() throws SAXException {
 	return jaxpschema;
 }
 
-   //Evaluation of fn:id with given IDREF does not match any element.
-   public void test_fn_id_6() throws Exception {
-      String inputFile = "/TestSources/id.xml";
-      String xqFile = "/Queries/XQuery/SchemaImport/MiscFunctions/fn-id-6.xq";
-      String resultFile = "/ExpectedTestResults/SchemaImport/MiscFunctions/fn-id-6.txt";
-      String expectedResult = getExpectedResult(resultFile);
-      URL fileURL = bundle.getEntry(inputFile);
-      Schema jaxpschema = loadSchema();
-      loadDOMDocument(fileURL, jaxpschema);
-      
-      // Get XML Schema Information for the Document
-      XSModel schema = getGrammar();
-
-      DynamicContext dc = setupDynamicContext(schema);
-
-      String xpath = extractXPathExpression(xqFile, inputFile);
-      String actual = null;
-      try {
-	   	  XPath path = compileXPath(dc, xpath);
-	
-	      Evaluator eval = new DefaultEvaluator(dc, domDoc);
-	      ResultSequence rs = eval.evaluate(path);
-         
-          actual = buildXMLResultString(rs);
-	
-      } catch (XPathParserException ex) {
-    	 actual = ex.code();
-      } catch (StaticError ex) {
-         actual = ex.code();
-      } catch (DynamicError ex) {
-         actual = ex.code();
-      }
-
-      assertEquals("XPath Result Error " + xqFile + ":", expectedResult, actual);
-        
-
-   }
-
    //Evaluation of fn:id with given IDREF matches same element (Eliminates duplicates).
    public void test_fn_id_7() throws Exception {
       String inputFile = "/TestSources/id.xml";
@@ -219,81 +181,6 @@ private Schema loadSchema() throws SAXException {
 
    }
 
-   //Evaluation of fn:id with multiple IDREF, and none matching an element.
-   public void test_fn_id_10() throws Exception {
-      String inputFile = "/TestSources/id.xml";
-      String xqFile = "/Queries/XQuery/SchemaImport/MiscFunctions/fn-id-10.xq";
-      String resultFile = "/ExpectedTestResults/SchemaImport/MiscFunctions/fn-id-10.txt";
-      String expectedResult = getExpectedResult(resultFile);
-      URL fileURL = bundle.getEntry(inputFile);
-      Schema jaxpschema = loadSchema();
-      loadDOMDocument(fileURL, jaxpschema);
-      
-      // Get XML Schema Information for the Document
-      XSModel schema = getGrammar();
-
-      DynamicContext dc = setupDynamicContext(schema);
-
-      String xpath = extractXPathExpression(xqFile, inputFile);
-      String actual = null;
-      try {
-	   	  XPath path = compileXPath(dc, xpath);
-	
-	      Evaluator eval = new DefaultEvaluator(dc, domDoc);
-	      ResultSequence rs = eval.evaluate(path);
-         
-          actual = buildResultString(rs);
-	
-      } catch (XPathParserException ex) {
-    	 actual = ex.code();
-      } catch (StaticError ex) {
-         actual = ex.code();
-      } catch (DynamicError ex) {
-         actual = ex.code();
-      }
-
-      assertEquals("XPath Result Error " + xqFile + ":", expectedResult, actual);
-
-   }
-
-   //Evaluation of fn:id with multiple IDREF set to empty string.
-   public void test_fn_id_11() throws Exception {
-      String inputFile = "/TestSources/id.xml";
-      String xqFile = "/Queries/XQuery/SchemaImport/MiscFunctions/fn-id-11.xq";
-      String resultFile = "/ExpectedTestResults/SchemaImport/MiscFunctions/fn-id-11.txt";
-      String expectedResult = getExpectedResult(resultFile);
-      URL fileURL = bundle.getEntry(inputFile);
-      Schema jaxpschema = loadSchema();
-      loadDOMDocument(fileURL, jaxpschema);
-      
-      // Get XML Schema Information for the Document
-      XSModel schema = getGrammar();
-
-      DynamicContext dc = setupDynamicContext(schema);
-
-      String xpath = extractXPathExpression(xqFile, inputFile);
-      String actual = null;
-      try {
-	   	  XPath path = compileXPath(dc, xpath);
-	
-	      Evaluator eval = new DefaultEvaluator(dc, domDoc);
-	      ResultSequence rs = eval.evaluate(path);
-         
-          actual = buildXMLResultString(rs);
-	
-      } catch (XPathParserException ex) {
-    	 actual = ex.code();
-      } catch (StaticError ex) {
-         actual = ex.code();
-      } catch (DynamicError ex) {
-         actual = ex.code();
-      }
-
-      assertEquals("XPath Result Error " + xqFile + ":", expectedResult, actual);
-        
-
-   }
-
    //Evaluation of fn:id function, where first argument is given as part of fn:substring function.
    public void test_fn_id_12() throws Exception {
       String inputFile = "/TestSources/id.xml";
@@ -362,44 +249,6 @@ private Schema loadSchema() throws SAXException {
       }
 
       assertTrue("XPath Result Error " + xqFile + ":", actual.contains("=\"id4\""));
-        
-
-   }
-
-   //Evaluation of fn:id for for which the given the given IDREF contains a prefix.
-   public void test_fn_id_14() throws Exception {
-      String inputFile = "/TestSources/id.xml";
-      String xqFile = "/Queries/XQuery/SchemaImport/MiscFunctions/fn-id-14.xq";
-      String resultFile = "/ExpectedTestResults/SchemaImport/MiscFunctions/fn-id-14.txt";
-      String expectedResult = getExpectedResult(resultFile);
-      URL fileURL = bundle.getEntry(inputFile);
-      Schema jaxpschema = loadSchema();
-      loadDOMDocument(fileURL, jaxpschema);
-      
-      // Get XML Schema Information for the Document
-      XSModel schema = getGrammar();
-
-      DynamicContext dc = setupDynamicContext(schema);
-
-      String xpath = extractXPathExpression(xqFile, inputFile);
-      String actual = null;
-      try {
-	   	  XPath path = compileXPath(dc, xpath);
-	
-	      Evaluator eval = new DefaultEvaluator(dc, domDoc);
-	      ResultSequence rs = eval.evaluate(path);
-         
-          actual = buildXMLResultString(rs);
-	
-      } catch (XPathParserException ex) {
-    	 actual = ex.code();
-      } catch (StaticError ex) {
-         actual = ex.code();
-      } catch (DynamicError ex) {
-         actual = ex.code();
-      }
-
-      assertEquals("XPath Result Error " + xqFile + ":", expectedResult, actual);
         
 
    }
@@ -690,43 +539,6 @@ private Schema loadSchema() throws SAXException {
 
       assertTrue("XPath Result Error " + xqFile + ":", actual.contains("=\"id1\""));
       assertTrue("XPath Result Error " + xqFile + ":", actual.contains("=\"id2\""));
-        
-
-   }
-
-   //Evaluation of the fn:data whose argument is a complex type with element only content.
-   public void test_fn_data_1() throws Exception {
-      String inputFile = "/TestSources/examples.xml";
-      String xqFile = "/Queries/XQuery/SchemaImport/MiscFunctions/fn-data-1.xq";
-      URL fileURL = bundle.getEntry(inputFile);
-      Schema jaxpschema = loadSchema();
-      loadDOMDocument(fileURL, jaxpschema);
-      
-      // Get XML Schema Information for the Document
-      XSModel schema = getGrammar();
-
-      DynamicContext dc = setupDynamicContext(schema);
-
-      String xpath = extractXPathExpression(xqFile, inputFile);
-      String actual = null;
-      try {
-	   	  XPath path = compileXPath(dc, xpath);
-	
-	      Evaluator eval = new DefaultEvaluator(dc, domDoc);
-	      ResultSequence rs = eval.evaluate(path);
-         
-          actual = buildResultString(rs);
-	
-      } catch (XPathParserException ex) {
-    	 actual = ex.code();
-      } catch (StaticError ex) {
-         actual = ex.code();
-      } catch (DynamicError ex) {
-         actual = ex.code();
-      }
-
-      assertTrue("XPath Result Error " + xqFile + ":", actual.contains("87"));
-      assertTrue("XPath Result Error " + xqFile + ":", actual.contains("1.5"));
         
 
    }

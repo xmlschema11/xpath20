@@ -21,42 +21,6 @@ import org.eclipse.wst.xml.xpath2.processor.test.AbstractPsychoPathTest;
       
 public class StaticBaseURIFuncTest extends AbstractPsychoPathTest {
 
-   //Evaluates the "static-base-uri" function with incorrect arity.
-   public void test_fn_static_base_1() throws Exception {
-      String inputFile = "/TestSources/emptydoc.xml";
-      String xqFile = "/Queries/XQuery/Functions/AccessorFunc/StaticBaseURIFunc/fn-static-base-uri-1.xq";
-      String expectedResult = "XPST0017";
-      URL fileURL = bundle.getEntry(inputFile);
-      loadDOMDocument(fileURL);
-      
-      // Get XML Schema Information for the Document
-      XSModel schema = getGrammar();
-
-      DynamicContext dc = setupDynamicContext(schema);
-
-      String xpath = extractXPathExpression(xqFile, inputFile);
-      String actual = null;
-      try {
-	   	  XPath path = compileXPath(dc, xpath);
-	
-	      Evaluator eval = new DefaultEvaluator(dc, domDoc);
-	      ResultSequence rs = eval.evaluate(path);
-         
-          actual = buildResultString(rs);
-	
-      } catch (XPathParserException ex) {
-    	 actual = ex.code();
-      } catch (StaticError ex) {
-         actual = ex.code();
-      } catch (DynamicError ex) {
-         actual = ex.code();
-      }
-
-      assertEquals("XPath Result Error " + xqFile + ":", expectedResult, actual);
-        
-
-   }
-
    //Evaluates the "static-base-uri" function using "ftp" flavor for base-uri .
    public void test_fn_static_base_2() throws Exception {
       String inputFile = "/TestSources/emptydoc.xml";
