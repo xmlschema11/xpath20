@@ -1737,7 +1737,7 @@ public class TestBugs extends AbstractPsychoPathTest {
 	}
 	
 	public void testXSNormalizedString() throws Exception {
-		// Bug 309585
+		// Bug 309585: the whiteSpace facet of xs:normalizedString replaces the tab
 		bundle = Platform.getBundle("org.w3c.xqts.testsuite");
 		URL fileURL = bundle.getEntry("/TestSources/emptydoc.xml");
 		loadDOMDocument(fileURL);
@@ -1747,21 +1747,17 @@ public class TestBugs extends AbstractPsychoPathTest {
 
 		DynamicContext dc = setupDynamicContext(schema);
 
-		String xpath = "xs:normalizedString('abcs\t') eq xs:normalizedString('abcs')";
+		String xpath = "xs:normalizedString('abcs\t') eq 'abcs '";
 		XPath path = compileXPath(dc, xpath);
 
 		Evaluator eval = new DefaultEvaluator(dc, domDoc);
-		
-		boolean testSuccess = false;
-		try {
-		  ResultSequence rs = eval.evaluate(path);
-		}
-		catch(DynamicError ex) {
-		  // a 'DynamicError' exception indicates, that this test is a success 
-		  testSuccess = true;
-		}
-		
-		assertTrue(testSuccess);
+		ResultSequence rs = eval.evaluate(path);
+
+		XSBoolean result = (XSBoolean) rs.first();
+
+		String actual = result.string_value();
+
+		assertEquals("true", actual);
 	}
 	
 	public void testParseElementKeywordsAsNodes() throws Exception {
@@ -1985,7 +1981,7 @@ public class TestBugs extends AbstractPsychoPathTest {
 	}
 	
 	public void testXSToken() throws Exception {
-		// Bug 334478
+		// Bug 334478: the whiteSpace facet of xs:token collapses the spaces
 		bundle = Platform.getBundle("org.w3c.xqts.testsuite");
 		URL fileURL = bundle.getEntry("/TestSources/emptydoc.xml");
 		loadDOMDocument(fileURL);
@@ -1995,22 +1991,17 @@ public class TestBugs extends AbstractPsychoPathTest {
 
 		DynamicContext dc = setupDynamicContext(schema);
 
-		// the strings in below are not valid tokens (they contain 2 consecutive spaces)
-		String xpath = "xs:token('abcs  abcde') eq xs:token('abcs  abcde')";
+		String xpath = "xs:token('abcs  abcde') eq 'abcs abcde'";
 		XPath path = compileXPath(dc, xpath);
 
 		Evaluator eval = new DefaultEvaluator(dc, domDoc);
-		
-		boolean testSuccess = false;
-		try {
-		   ResultSequence rs = eval.evaluate(path);
-		}
-		catch(DynamicError ex) {
-		   // a 'DynamicError' exception indicates, that this test is a success 
-		   testSuccess = true;
-		}
-		
-		assertTrue(testSuccess);
+		ResultSequence rs = eval.evaluate(path);
+
+		XSBoolean result = (XSBoolean) rs.first();
+
+		String actual = result.string_value();
+
+		assertEquals("true", actual);
 	}
 	
 	public void testBug334842() throws Exception {

@@ -61,7 +61,7 @@ public class Constructor extends Function {
 			DynamicError.throw_type_error();
 
 		// do it
-		return _atomic_type.constructor(arg);
+		return _atomic_type.cast(arg);
 	}
 
 }

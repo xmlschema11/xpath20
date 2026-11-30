@@ -303,9 +303,8 @@ Cloneable {
 		if (!(state == 3 || state == 2))
 			return null;
 
-		// get seconds
-		// this is whole + dot + nothing else
-		if (token.length() == 3)
+		// two digits, then a fractional part with at least one digit
+		if (!token.matches("[0-9]{2}(\\.[0-9]+)?"))
 			return null;
 
 		ret[2] = Double.parseDouble(token);

@@ -124,14 +124,12 @@ K2-SeqExprCast-182
 K2-SeqExprCast-183
 K2-SeqExprCast-184
 K2-SeqExprCast-185
-K2-SeqExprCast-190
 K2-SeqExprCast-195
 K2-SeqExprCast-196
 K2-SeqExprCast-197
 K2-SeqExprCast-198
 K2-SeqExprCast-199
 K2-SeqExprCast-200
-K2-SeqExprCast-202
 K2-SeqExprCast-203
 K2-SeqExprCast-204
 K2-SeqExprCast-205
@@ -384,9 +382,7 @@ K-gMonthEQ-6
 K-gMonthEQ-8
 
 # Defect of the processor: lexical form of xs:anyURI
-K2-SeqExprCast-208
 K2-SeqExprCast-210
-K2-SeqExprCast-420
 K2-SeqExprCast-422
 K2-SeqExprCast-423
 K2-SeqExprCast-424
@@ -395,9 +391,6 @@ K2-SeqExprCastable-6
 K2-SeqExprCastable-7
 
 # Defect of the processor: lexical forms of xs:dateTime and xs:time: hour 24 and timezones
-K2-SeqExprCast-432
-K2-SeqExprCast-433
-K2-SeqExprCast-434
 K2-SeqExprCast-448
 K2-SeqExprCast-449
 K2-SeqExprCast-450
@@ -679,26 +672,6 @@ K-AdjTimeToTimezoneFunc-9
 K-AdjTimeToTimezoneFunc-11
 K-AdjTimeToTimezoneFunc-13
 K-AdjTimeToTimezoneFunc-16
-
-# Defect of the processor: the whitespace around a lexical value is not collapsed
-K2-SeqExprCast-223
-K2-SeqExprCast-224
-K-SeqExprCast-640
-K-SeqExprCast-692
-K-SeqExprCast-744
-K-SeqExprCast-796
-K-SeqExprCast-848
-K-SeqExprCast-900
-K-SeqExprCast-952
-K-SeqExprCast-1004
-K-SeqExprCast-1056
-K-SeqExprCast-1108
-K-SeqExprCast-1160
-K-SeqExprCast-1212
-K-SeqExprCast-1316
-K-gMonthEQ-1
-K-gYearEQ-1
-K-gYearMonthEQ-1
 
 # Defect of the processor: treat as raises XPTY0004 instead of XPDY0050
 K2-SeqExprTreat-1

@@ -76,4 +76,8 @@ public class XSUntypedAtomic extends CtrType {
 	public String type_name() {
 		return "untypedAtomic";
 	}
+
+	protected String white_space(String value) {
+		return value;
+	}
 }

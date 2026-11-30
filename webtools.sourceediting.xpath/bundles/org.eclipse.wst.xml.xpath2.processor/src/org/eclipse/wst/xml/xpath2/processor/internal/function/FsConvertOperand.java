@@ -105,7 +105,7 @@ public class FsConvertOperand extends Function {
 					ResultSequence tmp = ResultSequenceFactory
 							.create_new(new XSString(item.string_value()));
 
-					ResultSequence converted = cons.constructor(tmp);
+					ResultSequence converted = cons.cast(tmp);
 					result.concat(converted);
 
 					tmp.release();

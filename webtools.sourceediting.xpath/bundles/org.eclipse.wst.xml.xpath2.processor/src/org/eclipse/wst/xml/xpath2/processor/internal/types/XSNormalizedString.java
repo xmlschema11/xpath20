@@ -103,4 +103,7 @@ public class XSNormalizedString extends XSString {
 		  
 	} // isSatisfiesConstraints
 
+	protected String white_space(String value) {
+		return value.replace('\t', ' ').replace('\r', ' ').replace('\n', ' ');
+	}
 }

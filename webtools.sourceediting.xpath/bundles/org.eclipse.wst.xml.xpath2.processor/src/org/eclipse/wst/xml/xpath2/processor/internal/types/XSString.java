@@ -183,4 +183,7 @@ public class XSString extends CtrType implements CmpEq, CmpGt, CmpLt {
 		return cmp < 0;
 	}
 
+	protected String white_space(String value) {
+		return value;
+	}
 }

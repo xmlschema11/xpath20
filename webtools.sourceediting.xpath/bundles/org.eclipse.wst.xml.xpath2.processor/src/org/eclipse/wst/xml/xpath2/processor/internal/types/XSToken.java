@@ -102,4 +102,7 @@ public class XSToken extends XSNormalizedString {
 		  
 	} // isSatisfiesConstraints
 
+	protected String white_space(String value) {
+		return collapse(value);
+	}
 }
