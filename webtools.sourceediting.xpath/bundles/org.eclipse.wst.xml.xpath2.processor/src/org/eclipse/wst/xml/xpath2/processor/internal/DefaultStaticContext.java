@@ -172,10 +172,6 @@ public class DefaultStaticContext implements StaticContext {
 	 * 
 	 */
 	public void add_namespace(String prefix, String namespace) {
-		// XXX are these reserved ?
-		// refer to formal semantics section 2.5.1
-		if ((prefix != null) && (prefix.equals("fs") || prefix.equals("op") || prefix.equals("dm")))
-			return;
 		 if (prefix == null) {
 		   _default_namespace = namespace; 
 		   _namespaces.put("", namespace);

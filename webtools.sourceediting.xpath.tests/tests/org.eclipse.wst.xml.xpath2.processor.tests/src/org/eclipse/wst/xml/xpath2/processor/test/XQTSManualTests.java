@@ -16,7 +16,6 @@ import org.eclipse.wst.xml.xpath2.processor.testsuite.core.CondExprTest;
 import org.eclipse.wst.xml.xpath2.processor.testsuite.core.BooleanEqualTest;
 import org.eclipse.wst.xml.xpath2.processor.testsuite.core.LiteralsTest;
 import org.eclipse.wst.xml.xpath2.processor.testsuite.core.AxesTest;
-import org.eclipse.wst.xml.xpath2.processor.testsuite.core.XQueryCommentTest;
 import org.eclipse.wst.xml.xpath2.processor.testsuite.core.QuantExprTest;
 import org.eclipse.wst.xml.xpath2.processor.testsuite.core.ExternalContextExprTest;
 import org.eclipse.wst.xml.xpath2.processor.testsuite.core.InternalContextExprTest;
@@ -70,7 +69,6 @@ public class XQTSManualTests {
 		suite.addTestSuite(BooleanEqualTest.class);
 		suite.addTestSuite(LiteralsTest.class);
 		suite.addTestSuite(AxesTest.class);
-		suite.addTestSuite(XQueryCommentTest.class);
 		suite.addTestSuite(QuantExprTest.class);
 		suite.addTestSuite(ExternalContextExprTest.class);
 		suite.addTestSuite(InternalContextExprTest.class);

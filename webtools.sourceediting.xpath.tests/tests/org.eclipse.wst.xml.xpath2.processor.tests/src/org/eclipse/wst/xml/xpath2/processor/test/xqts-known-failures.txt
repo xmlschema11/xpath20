@@ -158,9 +158,6 @@ user-defined-4
 Literals057
 
 # Defects of the processor
-XQueryComment002
-XQueryComment009
-XQueryComment011
 caselessmatch04
 fn-abs-more-args-026
 fn-deep-equal-mix-args-019

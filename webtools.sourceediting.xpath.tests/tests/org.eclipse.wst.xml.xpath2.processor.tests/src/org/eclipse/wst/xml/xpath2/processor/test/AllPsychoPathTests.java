@@ -35,6 +35,7 @@ public class AllPsychoPathTests {
 		suite.addTestSuite(XPathScannerTest.class);
 		suite.addTestSuite(DocAvailableTest.class);
 		suite.addTestSuite(DateTimeFunctionTest.class);
+		suite.addTestSuite(PrefixTest.class);
 		//suite.addTestSuite(TestWTPDOMXPath2.class);
 		suite.addTestSuite(KindTestSITest.class);
 		//$JUnit-END$

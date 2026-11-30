@@ -170,13 +170,6 @@ public class DefaultDynamicContext extends DefaultStaticContext implements
 	 * @return an AnyType result from get_var(name) or return NULL
 	 */
 	public Object get_variable(QName name) {
-		// XXX: built-in variables
-		if ("fs".equals(name.prefix())) {
-			if (name.local().equals("dot"))
-				return context_item();
-
-			return null;
-		}
 		return get_var(name);
 	}
 
