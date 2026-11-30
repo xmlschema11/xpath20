@@ -72,26 +72,6 @@ K-SeqExprCast-1457
 K-SeqExprCast-1459
 K-SeqExprCast-1461
 
-# Defect of the processor: casts to and from xs:hexBinary and xs:base64Binary
-K-SeqExprCast-93
-K-SeqExprCast-96
-K-SeqExprCast-108
-K-SeqExprCast-114
-K-SeqExprCast-115
-K-SeqExprCast-116
-K-SeqExprCast-117
-K-SeqExprCast-118
-K-SeqExprCast-119
-K-SeqExprCast-120
-K-SeqExprCast-121
-K-SeqExprCast-122
-K-SeqExprCast-123
-K-SeqExprCast-124
-K-SeqExprCast-125
-K-SeqExprCast-127
-K-SeqExprCast-129
-K-SeqExprCast-1317
-
 # Defect of the processor: casts to xs:Name, xs:NCName, xs:NMTOKEN and their subtypes
 K2-SeqExprCast-181
 K2-SeqExprCast-182

@@ -104,52 +104,22 @@ public class XSHexBinary extends CtrType implements CmpEq {
 			throw DynamicError.invalidType();
 		}
 
-		String str_value = aat.string_value();
-		
 		if (!(aat instanceof XSHexBinary ||
 				  aat instanceof XSString ||
 				  aat instanceof XSUntypedAtomic ||
 				  aat instanceof XSBase64Binary)) {
 				throw DynamicError.cant_cast(null);
 			}
-		
-		if (aat instanceof XSUntypedAtomic || aat instanceof XSString) {
-			String[] nonHexValues = null;
-			try {
-				nonHexValues = str_value.split("[0-9a-fA-F]");
-			} catch (Exception ex) {
-				throw DynamicError.throw_type_error();
-			}
-			
-			String[] binValues = null;
-			try {
-				binValues = str_value.split("[0-1]");
-			} catch (Exception ex) {
-				throw DynamicError.throw_type_error();
-			}
-			
-			if (nonHexValues.length > 0 || binValues.length == 0) {
-				throw DynamicError.invalidForCastConstructor();
-			}			
-		}
 
-		
-		byte[] decodedValue = null;
-		
-		if (aat instanceof XSBase64Binary) {
-			decodedValue = Base64.decode(str_value);
-			decodedValue = HexBin.encode(decodedValue).getBytes();
-		} else {
-			decodedValue = str_value.getBytes();
- 		}
-		
-		if (decodedValue != null) {
-		  rs.add(new XSHexBinary(new String(decodedValue)));
-		}
-		else {
-		  // invalid hexBinary string
-		  throw DynamicError.throw_type_error();	
-		}
+		byte[] bytes;
+		if (aat instanceof XSBase64Binary)
+			bytes = Base64.decode(aat.string_value());
+		else
+			bytes = HexBin.decode(aat.string_value());
+		if (bytes == null)
+			throw DynamicError.cant_cast(null);
+
+		rs.add(new XSHexBinary(HexBin.encode(bytes)));
 
 		return rs;
 	}

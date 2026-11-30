@@ -107,23 +107,15 @@ public class XSBase64Binary extends CtrType implements CmpEq {
 			throw DynamicError.cant_cast(null);
 		}
 		
-		String str_value = aat.string_value();
-		
-		byte[] decodedValue = Base64.decode(str_value);
-		
-		if (aat instanceof XSHexBinary) {
-			decodedValue = HexBin.decode(str_value);
-			decodedValue = Base64.encode(decodedValue).getBytes();
-		} else {
-			decodedValue = str_value.getBytes();
-		}
-		if (decodedValue != null) {
-		  rs.add(new XSBase64Binary(new String(decodedValue)));
-		}
-		else {
-		  // invalid base64 string
-		  throw DynamicError.throw_type_error();	
-		}
+		byte[] bytes;
+		if (aat instanceof XSHexBinary)
+			bytes = HexBin.decode(aat.string_value());
+		else
+			bytes = Base64.decode(aat.string_value());
+		if (bytes == null)
+			throw DynamicError.cant_cast(null);
+
+		rs.add(new XSBase64Binary(Base64.encode(bytes)));
 
 		return rs;
 	}
