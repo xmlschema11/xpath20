@@ -183,20 +183,6 @@ K-SeqExprCast-201
 K-SeqExprCast-207
 K-SeqExprCast-211
 
-# Defect of the processor: lexical and canonical forms of xs:gDay, xs:gMonth and xs:gMonthDay
-K-SeqExprCast-234
-K-SeqExprCast-235
-K-SeqExprCast-237
-K-SeqExprCast-238
-K-SeqExprCast-244
-K-SeqExprCast-245
-K-SeqExprCast-247
-K-SeqExprCast-256
-K-SeqExprCast-258
-K-SeqExprCast-286
-K-SeqExprCast-288
-K-SeqExprCast-289
-
 # Defect of the processor: lexical form of xs:anyURI
 K2-SeqExprCast-210
 K2-SeqExprCast-422

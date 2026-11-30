@@ -17,6 +17,7 @@ package org.eclipse.wst.xml.xpath2.processor.internal.types;
 import java.util.Calendar;
 import java.util.GregorianCalendar;
 import java.util.TimeZone;
+import java.util.regex.Pattern;
 
 import org.eclipse.wst.xml.xpath2.processor.DynamicContext;
 import org.eclipse.wst.xml.xpath2.processor.DynamicError;
@@ -30,6 +31,7 @@ import org.eclipse.wst.xml.xpath2.processor.internal.function.CmpEq;
 public class XSGMonth extends CalendarType implements CmpEq {
 
 	private static final String XS_G_MONTH = "xs:gMonth";
+	private static final Pattern LEXICAL = Pattern.compile("--(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?");
 	private Calendar _calendar;
 	private boolean _timezoned;
 	private XSDuration _tz;
@@ -75,6 +77,8 @@ public class XSGMonth extends CalendarType implements CmpEq {
 	 * @return The XSGMonth representation of the supplied date
 	 */
 	public static XSGMonth parse_gMonth(String str) {
+		if (!LEXICAL.matcher(str).matches())
+			return null;
 
 		String startdate = "1972-";
 		String starttime = "T00:00:00";

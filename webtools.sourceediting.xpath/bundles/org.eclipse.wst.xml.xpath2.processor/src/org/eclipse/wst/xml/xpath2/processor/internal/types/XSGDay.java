@@ -18,6 +18,7 @@ package org.eclipse.wst.xml.xpath2.processor.internal.types;
 import java.util.Calendar;
 import java.util.GregorianCalendar;
 import java.util.TimeZone;
+import java.util.regex.Pattern;
 
 import org.eclipse.wst.xml.xpath2.processor.DynamicContext;
 import org.eclipse.wst.xml.xpath2.processor.DynamicError;
@@ -31,6 +32,7 @@ import org.eclipse.wst.xml.xpath2.processor.internal.function.CmpEq;
 public class XSGDay extends CalendarType implements CmpEq {
 
 	private static final String XS_G_DAY = "xs:gDay";
+	private static final Pattern LEXICAL = Pattern.compile("---(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?");
 	private Calendar _calendar;
 	private boolean _timezoned;
 	private XSDuration _tz;
@@ -76,6 +78,8 @@ public class XSGDay extends CalendarType implements CmpEq {
 	 * @return The XSGDay representation of the supplied date
 	 */
 	public static XSGDay parse_gDay(String str) {
+		if (!LEXICAL.matcher(str).matches())
+			return null;
 		
 		String startdate = "1972-12-";
 		String starttime = "T00:00:00";
