@@ -167,9 +167,10 @@ Cloneable {
 			XSTime time = (XSTime) aat;
 			return new XSTime(time.calendar(), time.tz());
 		}
+		// reparsed, so that the fields this type does not have are reset
 		if (aat instanceof XSDateTime) {
 			XSDateTime dateTime = (XSDateTime) aat;
-			return new XSTime(dateTime.calendar(), dateTime.tz());
+			return parse_time(new XSTime(dateTime.calendar(), dateTime.tz()).string_value());
 		}
 		
 		return parse_time(aat.string_value());

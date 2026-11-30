@@ -206,14 +206,15 @@ public class XSGMonthDay extends CalendarType implements CmpEq {
 			return new XSGMonthDay(gmd.calendar(), gmd.tz());
 		}
 		
+		// reparsed, so that the fields this type does not have are reset
 		if (aat instanceof XSDate) {
 			XSDate date = (XSDate) aat;
-			return new XSGMonthDay(date.calendar(), date.tz());
+			return parse_gMonthDay(new XSGMonthDay(date.calendar(), date.tz()).string_value());
 		}
 		
 		if (aat instanceof XSDateTime) {
 			XSDateTime dateTime = (XSDateTime) aat;
-			return new XSGMonthDay(dateTime.calendar(), dateTime.tz());
+			return parse_gMonthDay(new XSGMonthDay(dateTime.calendar(), dateTime.tz()).string_value());
 		}
 		
 		return parse_gMonthDay(aat.string_value());

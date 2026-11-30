@@ -185,14 +185,15 @@ public class XSGYearMonth extends CalendarType implements CmpEq {
 			return new XSGYearMonth(gym.calendar(), gym.tz());
 		}
 		
+		// reparsed, so that the fields this type does not have are reset
 		if (aat instanceof XSDate) {
 			XSDate date = (XSDate) aat;
-			return new XSGYearMonth(date.calendar(), date.tz());
+			return parse_gYearMonth(new XSGYearMonth(date.calendar(), date.tz()).string_value());
 		}
 		
 		if (aat instanceof XSDateTime) {
 			XSDateTime dateTime = (XSDateTime) aat;
-			return new XSGYearMonth(dateTime.calendar(), dateTime.tz());
+			return parse_gYearMonth(new XSGYearMonth(dateTime.calendar(), dateTime.tz()).string_value());
 		}
 		
 		return parse_gYearMonth(aat.string_value());

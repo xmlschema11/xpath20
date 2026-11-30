@@ -94,7 +94,7 @@ public class XSGMonth extends CalendarType implements CmpEq {
 			}
 			
 			String[] split = str.split("-");
-			startdate += split[2].replaceAll("Z", "") + "-01";
+			startdate += split[2].replaceAll("[Z+].*", "") + "-01";
 			
 			if (str.indexOf('T') != -1) { 
 				if (split.length > 3) {
@@ -199,14 +199,15 @@ public class XSGMonth extends CalendarType implements CmpEq {
 			return new XSGMonth(gm.calendar(), gm.tz());
 		}
 		
+		// reparsed, so that the fields this type does not have are reset
 		if (aat instanceof XSDate) {
 			XSDate date = (XSDate) aat;
-			return new XSGMonth(date.calendar(), date.tz());
+			return parse_gMonth(new XSGMonth(date.calendar(), date.tz()).string_value());
 		}
 		
 		if (aat instanceof XSDateTime) {
 			XSDateTime dateTime = (XSDateTime) aat;
-			return new XSGMonth(dateTime.calendar(), dateTime.tz());
+			return parse_gMonth(new XSGMonth(dateTime.calendar(), dateTime.tz()).string_value());
 		}
 		
 		return parse_gMonth(aat.string_value());

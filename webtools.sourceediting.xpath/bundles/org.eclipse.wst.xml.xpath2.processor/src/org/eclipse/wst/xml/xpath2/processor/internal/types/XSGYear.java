@@ -173,14 +173,15 @@ public class XSGYear extends CalendarType implements CmpEq {
 			return new XSGYear(gy.calendar(), gy.tz());
 		}
 		
+		// reparsed, so that the fields this type does not have are reset
 		if (aat instanceof XSDate) {
 			XSDate date = (XSDate) aat;
-			return new XSGYear(date.calendar(), date.tz());
+			return parse_gYear(new XSGYear(date.calendar(), date.tz()).string_value());
 		}
 		
 		if (aat instanceof XSDateTime) {
 			XSDateTime dateTime = (XSDateTime) aat;
-			return new XSGYear(dateTime.calendar(), dateTime.tz());
+			return parse_gYear(new XSGYear(dateTime.calendar(), dateTime.tz()).string_value());
 		}
 		
 		return parse_gYear(aat.string_value());

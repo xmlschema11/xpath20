@@ -97,7 +97,7 @@ public class XSGDay extends CalendarType implements CmpEq {
 			}
 			
 			String[] split = str.split("-");
-			startdate += split[3].replaceAll("Z", "");
+			startdate += split[3].replaceAll("[Z+].*", "");
 			
 			if (str.indexOf('T') != -1) {
 				if (split.length > 4) {
@@ -204,14 +204,15 @@ public class XSGDay extends CalendarType implements CmpEq {
 			return new XSGDay(gday.calendar(), gday.tz());
 		}
 		
+		// reparsed, so that the fields this type does not have are reset
 		if (aat instanceof XSDate) {
 			XSDate date = (XSDate) aat;
-			return new XSGDay(date.calendar(), date.tz());
+			return parse_gDay(new XSGDay(date.calendar(), date.tz()).string_value());
 		}
 		
 		if (aat instanceof XSDateTime) {
 			XSDateTime dateTime = (XSDateTime) aat;
-			return new XSGDay(dateTime.calendar(), dateTime.tz());
+			return parse_gDay(new XSGDay(dateTime.calendar(), dateTime.tz()).string_value());
 		}
 		return parse_gDay(aat.string_value()); 
 	}

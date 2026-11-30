@@ -72,32 +72,6 @@ K-SeqExprCast-1457
 K-SeqExprCast-1459
 K-SeqExprCast-1461
 
-# Defect of the processor: casts from xs:dateTime and xs:date lose the timezone
-K-SeqExprCast-326
-K-SeqExprCast-327
-K-SeqExprCast-328
-K-SeqExprCast-329
-K-SeqExprCast-330
-K-SeqExprCast-331
-K-SeqExprCast-332
-K-SeqExprCast-333
-K-SeqExprCast-334
-K-SeqExprCast-335
-K-SeqExprCast-336
-K-SeqExprCast-337
-K-SeqExprCast-338
-K-SeqExprCast-339
-K-SeqExprCast-389
-K-SeqExprCast-390
-K-SeqExprCast-391
-K-SeqExprCast-392
-K-SeqExprCast-393
-K-SeqExprCast-394
-K-SeqExprCast-395
-K-SeqExprCast-396
-K-SeqExprCast-397
-K-SeqExprCast-398
-
 # Defect of the processor: casts to and from xs:hexBinary and xs:base64Binary
 K-SeqExprCast-93
 K-SeqExprCast-96
@@ -347,17 +321,11 @@ K-SeqExprCast-238
 K-SeqExprCast-244
 K-SeqExprCast-245
 K-SeqExprCast-247
-K-SeqExprCast-254
 K-SeqExprCast-256
 K-SeqExprCast-258
-K-SeqExprCast-269
 K-SeqExprCast-286
 K-SeqExprCast-288
 K-SeqExprCast-289
-K-gDayEQ-6
-K-gDayEQ-8
-K-gMonthEQ-6
-K-gMonthEQ-8
 
 # Defect of the processor: lexical form of xs:anyURI
 K2-SeqExprCast-210
