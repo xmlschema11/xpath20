@@ -14,6 +14,9 @@ Between 2017 and 2018 they were merged into the main webtools.sourceediting repo
 which is now https://github.com/eclipse-sourceediting/sourceediting:
 their master branches, with their history, are in its `xpath` directory,
 but the branches mentioned above were not carried over.
+Those branches can still be read in the mirrors of the old repositories:
+https://eclipse.googlesource.com/sourceediting/webtools.sourceediting.xpath and
+https://eclipse.googlesource.com/sourceediting/webtools.sourceediting.xpath.tests.
 
 The XPath 2.0 processor, hosted on this repository, supports Java 1.7 and above.
 
