@@ -78,18 +78,6 @@ K-ExpandedQNameConstructFunc-6
 K-ExpandedQNameConstructFunc-7
 K-PrefixFromQName-4
 
-# Defect of the processor: fn:codepoints-to-string
-K-CodepointToStringFunc-5
-K-CodepointToStringFunc-8
-K-CodepointToStringFunc-11
-K-CodepointToStringFunc-12
-K-CodepointToStringFunc-14
-K-CodepointToStringFunc-15
-K-CodepointToStringFunc-19
-K-CodepointToStringFunc-20
-K-CodepointToStringFunc-24
-K-CodepointToStringFunc-25
-
 # Defect of the processor: fn:collection with invalid URIs raises FODC0002 instead of FODC0004
 K2-SeqCollectionFunc-1
 K2-SeqCollectionFunc-2
