@@ -102,7 +102,8 @@ public class XSCtrLibrary extends ConstructorFL {
 		add_type(new XSNMTOKEN());
 		add_type(new XSBoolean());
 		add_type(new XSUntypedAtomic());
-		add_type(new XSNotation());
+		// xs:NOTATION has no constructor function
+		add_abstract_type("NOTATION", new XSNotation());
 
 		add_abstract_type("anyAtomicType", new AnyAtomicType() {
 			public String string_type() {

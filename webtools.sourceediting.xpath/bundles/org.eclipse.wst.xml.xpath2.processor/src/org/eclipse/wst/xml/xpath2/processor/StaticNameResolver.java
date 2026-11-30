@@ -15,6 +15,7 @@ import java.util.Collection;
 import java.util.Iterator;
 
 import org.eclipse.wst.xml.xpath2.processor.ast.XPath;
+import org.eclipse.wst.xml.xpath2.processor.function.XSCtrLibrary;
 import org.eclipse.wst.xml.xpath2.processor.internal.StaticAttrNameError;
 import org.eclipse.wst.xml.xpath2.processor.internal.StaticElemNameError;
 import org.eclipse.wst.xml.xpath2.processor.internal.StaticFunctNameError;
@@ -450,6 +451,7 @@ public class StaticNameResolver implements XPathVisitor, StaticChecker {
 	 */
 	public Object visit(CastableExpr cexp) {
 		printBinExpr("CASTABLE", cexp);
+		check_cast_target((SingleType) cexp.right(), true);
 		return null;
 	}
 
@@ -462,12 +464,24 @@ public class StaticNameResolver implements XPathVisitor, StaticChecker {
 	 */
 	public Object visit(CastExpr cexp) {
 		printBinExpr("CAST", cexp);
-		// check if the "target type" (RHS) is an atomic type, and exists in in-scope schema types
-		QName type = ((SingleType) cexp.right()).type();
-		if (!_sc.function_exists(type, 1)) {			
+		check_cast_target((SingleType) cexp.right(), false);
+		return null;
+	}
+
+	/**
+	 * The target type of a cast must be an atomic type that is not abstract,
+	 * with a constructor function. A castable expression also accepts the
+	 * other in-scope schema types.
+	 */
+	private void check_cast_target(SingleType st, boolean castable) {
+		QName type = st.type();
+		boolean xsType = XSCtrLibrary.XML_SCHEMA_NS.equals(type.namespace());
+		if (xsType && ("NOTATION".equals(type.local()) || "anyAtomicType".equals(type.local()))) {
+			report_error(new StaticNameError("XPST0080", "Casting to an abstract type."));
+		}
+		if (!_sc.function_exists(type, 1) && (xsType || !castable || !_sc.type_defined(type))) {
 			report_error(new StaticTypeNameError(null));
 		}
-		return null;
 	}
 
 	/**
