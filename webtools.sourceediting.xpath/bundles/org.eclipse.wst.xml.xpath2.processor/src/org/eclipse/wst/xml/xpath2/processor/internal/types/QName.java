@@ -15,6 +15,7 @@
 
 package org.eclipse.wst.xml.xpath2.processor.internal.types;
 
+import org.apache.xerces.util.XMLChar;
 import org.eclipse.wst.xml.xpath2.processor.DynamicContext;
 import org.eclipse.wst.xml.xpath2.processor.DynamicError;
 import org.eclipse.wst.xml.xpath2.processor.ResultSequence;
@@ -103,12 +104,11 @@ public class QName extends CtrType implements CmpEq {
 		
 		String[] tokens = str.split(":");
 
-		if (tokens.length == 1)
-			return new QName(tokens[0]);
-		
-		if (tokens.length == 2) {
-				return new QName(tokens[0], tokens[1]);
-		}
+		if (occurs == 0 && XMLChar.isValidNCName(str))
+			return new QName(str);
+
+		if (tokens.length == 2 && XMLChar.isValidNCName(tokens[0]) && XMLChar.isValidNCName(tokens[1]))
+			return new QName(tokens[0], tokens[1]);
 
 		return null;
 	}
@@ -136,7 +136,7 @@ public class QName extends CtrType implements CmpEq {
 
 		QName qname = parse_QName(sarg);
 		if (qname == null)
-			return null;
+			throw DynamicError.cant_cast(null);
 		rs.add(qname);
 
 		return rs;

@@ -54,6 +54,9 @@ public abstract class CtrType extends AnyAtomicType {
 	public ResultSequence cast(ResultSequence arg) throws DynamicError {
 		if (!arg.empty()) {
 			AnyType item = arg.first();
+			// a QName can be cast only to the string types, xs:untypedAtomic and xs:QName
+			if (item instanceof QName && !(this instanceof XSString || this instanceof XSUntypedAtomic || this instanceof QName))
+				throw DynamicError.invalidType();
 			if (item instanceof XSString || item instanceof XSUntypedAtomic) {
 				String value = item.string_value();
 				String normalized = white_space(value);

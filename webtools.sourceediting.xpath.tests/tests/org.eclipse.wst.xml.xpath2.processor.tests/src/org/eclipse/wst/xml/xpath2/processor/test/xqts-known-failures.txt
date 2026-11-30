@@ -53,25 +53,6 @@ K-SeqExprCast-373
 K2-SeqExprCastable-3
 K2-SeqExprCastable-4
 
-# Defect of the processor: casts from xs:QName to other types raise FORG0001 instead of XPTY0004
-K-SeqExprCast-1421
-K-SeqExprCast-1427
-K-SeqExprCast-1429
-K-SeqExprCast-1431
-K-SeqExprCast-1433
-K-SeqExprCast-1435
-K-SeqExprCast-1437
-K-SeqExprCast-1439
-K-SeqExprCast-1441
-K-SeqExprCast-1447
-K-SeqExprCast-1449
-K-SeqExprCast-1451
-K-SeqExprCast-1453
-K-SeqExprCast-1455
-K-SeqExprCast-1457
-K-SeqExprCast-1459
-K-SeqExprCast-1461
-
 # Defect of the processor: casts to xs:Name, xs:NCName, xs:NMTOKEN and their subtypes
 K2-SeqExprCast-181
 K2-SeqExprCast-182
@@ -110,10 +91,8 @@ K-YearMonthDurationMultiply-5
 K-YearMonthDurationMultiply-6
 
 # Defect of the processor: fn:QName and fn:prefix-from-QName do not check their arguments
-K-ExpandedQNameConstructFunc-5
 K-ExpandedQNameConstructFunc-6
 K-ExpandedQNameConstructFunc-7
-K-ExpandedQNameConstructFunc-8
 K-PrefixFromQName-4
 
 # Defect of the processor: fn:codepoints-to-string
