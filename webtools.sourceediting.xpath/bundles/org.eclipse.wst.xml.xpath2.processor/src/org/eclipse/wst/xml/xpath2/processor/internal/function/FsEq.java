@@ -197,15 +197,10 @@ public class FsEq extends Function {
 		// if one is untyped and other is not string,untyped,numeric
 		// cast untyped to dynamic type of other
 
-		// XXX?
-		else if (a instanceof XSUntypedAtomic) {
-			ResultSequence converted = ResultSequenceFactory.create_new(a);
-			assert converted.size() == 1;
-			a = converted.first();
-		} else if (b instanceof XSUntypedAtomic) {
-			ResultSequence converted = ResultSequenceFactory.create_new(b);
-			assert converted.size() == 1;
-			b = converted.first();
+		else if (a instanceof XSUntypedAtomic && b instanceof CtrType) {
+			a = ((CtrType) b).cast(ResultSequenceFactory.create_new(a)).first();
+		} else if (b instanceof XSUntypedAtomic && a instanceof CtrType) {
+			b = ((CtrType) a).cast(ResultSequenceFactory.create_new(b)).first();
 		}
 
 		// rule d

@@ -317,28 +317,6 @@ K-SeqExprCast-145
 K-SeqInsertBeforeFunc-4
 K-SeqRemoveFunc-16
 
-# Defect of the processor: general comparisons do not cast xs:untypedAtomic to the type of the other operand
-GenCompEq-3
-GenCompEq-4
-GenCompEq-6
-K-GenCompEq-44
-K-GenCompEq-46
-K-GenCompEq-54
-K-GenCompEq-55
-K-GenCompEq-56
-K-GenCompGT-13
-K-GenCompGT-15
-K-GenCompGTEQ-7
-K-GenCompGTEQ-8
-K-GenCompLT-13
-K-GenCompLT-15
-K-GenCompLTEQ-6
-K-GenCompLTEQ-8
-K-GenCompNE-21
-K-GenCompNE-23
-K-GenCompNE-35
-K-GenCompNE-39
-
 # Defect of the processor: idiv and mod
 K2-NumericMod-59
 K2-NumericMod-60
@@ -491,6 +469,7 @@ K-GenCompEq-49
 K-GenCompEq-50
 K-GenCompEq-52
 K-GenCompEq-53
+K-GenCompEq-55
 K-GenCompEq-58
 K-GenCompEq-59
 K-GenCompGT-17
