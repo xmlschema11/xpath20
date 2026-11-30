@@ -78,7 +78,7 @@ public class XSNCName extends XSName {
 		
 		if (!isConstraintSatisfied(strValue)) {
 			// invalid input
-			DynamicError.throw_type_error();
+			throw DynamicError.cant_cast(null);
 		}
 
 		rs.add(new XSNCName(strValue));

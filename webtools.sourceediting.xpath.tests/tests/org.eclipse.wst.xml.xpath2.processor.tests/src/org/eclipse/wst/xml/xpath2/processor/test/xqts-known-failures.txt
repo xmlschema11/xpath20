@@ -53,23 +53,6 @@ K-SeqExprCast-373
 K2-SeqExprCastable-3
 K2-SeqExprCastable-4
 
-# Defect of the processor: casts to xs:Name, xs:NCName, xs:NMTOKEN and their subtypes
-K2-SeqExprCast-181
-K2-SeqExprCast-182
-K2-SeqExprCast-183
-K2-SeqExprCast-184
-K2-SeqExprCast-185
-K2-SeqExprCast-195
-K2-SeqExprCast-196
-K2-SeqExprCast-197
-K2-SeqExprCast-198
-K2-SeqExprCast-199
-K2-SeqExprCast-200
-K2-SeqExprCast-203
-K2-SeqExprCast-204
-K2-SeqExprCast-205
-K2-SeqExprCast-206
-
 # Defect of the processor: comparisons of xs:duration values
 K-DurationEQ-4
 K-DurationEQ-23

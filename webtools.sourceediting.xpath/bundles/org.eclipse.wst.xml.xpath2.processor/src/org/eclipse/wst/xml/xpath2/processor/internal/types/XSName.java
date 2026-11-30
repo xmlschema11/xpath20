@@ -78,7 +78,7 @@ public class XSName extends XSToken {
 		
 		if (!XMLChar.isValidName(strValue)) {
 			// invalid input
-			DynamicError.throw_type_error();
+			throw DynamicError.cant_cast(null);
 		}
 
 		rs.add(new XSName(strValue));

@@ -76,7 +76,7 @@ public class XSToken extends XSNormalizedString {
 		String srcString = aat.string_value();
 		if (!isSatisfiesConstraints(srcString)) {
 			// invalid input
-			DynamicError.throw_type_error();
+			throw DynamicError.cant_cast(null);
 		}
 		else {
 			rs.add(new XSToken(srcString));

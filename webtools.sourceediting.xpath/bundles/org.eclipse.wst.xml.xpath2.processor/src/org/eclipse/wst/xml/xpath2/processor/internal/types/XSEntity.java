@@ -65,7 +65,7 @@ public class XSEntity extends XSNCName {
 		
 		if (!isConstraintSatisfied(strValue)) {
 			// invalid input
-			DynamicError.throw_type_error();
+			throw DynamicError.cant_cast(null);
 		}
 
 		rs.add(new XSEntity(strValue));

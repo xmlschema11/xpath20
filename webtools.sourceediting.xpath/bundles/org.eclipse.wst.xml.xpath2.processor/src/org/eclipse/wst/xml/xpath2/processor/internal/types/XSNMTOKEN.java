@@ -78,7 +78,7 @@ public class XSNMTOKEN extends XSToken {
 		
 		if (!XMLChar.isValidNmtoken(strValue)) {
 			// invalid input
-			DynamicError.throw_type_error();
+			throw DynamicError.cant_cast(null);
 		}
 
 		rs.add(new XSNMTOKEN(strValue));
