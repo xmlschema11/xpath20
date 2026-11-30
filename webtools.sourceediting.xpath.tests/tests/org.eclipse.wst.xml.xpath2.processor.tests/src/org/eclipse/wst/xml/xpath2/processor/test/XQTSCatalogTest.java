@@ -201,12 +201,12 @@ public class XQTSCatalogTest extends AbstractPsychoPathTest {
 	}
 
 	/**
-	 * The expression of a query: what follows its header.
+	 * The expression of a query: what follows its header, read as XQuery reads it.
 	 */
 	private String expression(String xqFile, String inputFile) throws IOException {
 		// it also sets the namespaces and the base URI that the query declares
-		String xpath = extractXPathExpression(xqFile, inputFile);
-		String body = read(xqFile);
+		extractXPathExpressionNoEscape(xqFile, inputFile);
+		String body = read(xqFile).replace("\r\n", "\n").replace('\r', '\n');
 		int header = body.lastIndexOf(INSERT_END);
 		if (header != -1) {
 			body = body.substring(header + INSERT_END.length()).trim();
@@ -215,8 +215,65 @@ public class XQTSCatalogTest extends AbstractPsychoPathTest {
 				body = body.substring(commentEnd(body)).trim();
 			}
 		}
-		// extractXPathExpression() takes what follows the last comment
-		return body.indexOf("(:") == -1 ? xpath : unescape(body);
+		return resolveReferencesInLiterals(body);
+	}
+
+	/**
+	 * XQuery resolves the character and entity references only in the string literals.
+	 */
+	private static String resolveReferencesInLiterals(String query) {
+		StringBuilder result = new StringBuilder(query.length());
+		char quote = 0;
+		for (int i = 0; i < query.length(); i++) {
+			char ch = query.charAt(i);
+			if (quote == 0) {
+				if (query.startsWith("(:", i)) {
+					int end = i + commentEnd(query.substring(i));
+					result.append(query, i, end);
+					i = end - 1;
+					continue;
+				}
+				if (ch == '"' || ch == '\'') {
+					quote = ch;
+				}
+			} else if (ch == quote) {
+				if (query.startsWith("" + quote + quote, i)) {
+					result.append(quote);
+					i++;
+				} else {
+					quote = 0;
+				}
+			} else if (ch == '&') {
+				int end = query.indexOf(';', i);
+				String resolved = end == -1 ? null : resolveReference(query.substring(i + 1, end));
+				if (resolved != null) {
+					// a quote that ends up in the literal must be escaped
+					result.append(resolved.equals(String.valueOf(quote)) ? resolved + resolved : resolved);
+					i = end;
+					continue;
+				}
+			}
+			result.append(ch);
+		}
+		return result.toString();
+	}
+
+	/**
+	 * @return null if the name is not of a reference that XQuery knows
+	 */
+	private static String resolveReference(String name) {
+		try {
+			if (name.startsWith("#x")) {
+				return new String(Character.toChars(Integer.parseInt(name.substring(2), 16)));
+			}
+			if (name.startsWith("#")) {
+				return new String(Character.toChars(Integer.parseInt(name.substring(1))));
+			}
+		} catch (IllegalArgumentException e) {
+			return null;
+		}
+		int index = Arrays.asList("lt", "gt", "amp", "quot", "apos").indexOf(name);
+		return index == -1 ? null : String.valueOf("<>&\"'".charAt(index));
 	}
 
 	private static int commentEnd(String text) {

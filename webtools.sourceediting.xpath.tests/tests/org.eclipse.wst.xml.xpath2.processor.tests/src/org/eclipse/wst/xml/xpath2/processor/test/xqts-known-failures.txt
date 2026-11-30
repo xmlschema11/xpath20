@@ -16,22 +16,6 @@ Comp-notation-19
 Comp-notation-20
 Comp-notation-21
 
-# The query needs XQuery: an element constructor
-Constr-attr-content-5
-Constr-cont-invalid-4
-K2-DirectConElem-24
-
-# XQTSCatalogTest does not normalize the line ends of the query as XQuery does
-K2-Literals-28
-K2-Literals-39
-
-# XQTSCatalogTest replaces the entity references outside the string literals
-K-Literals-50
-
-# XQTSCatalogTest takes the expression after a ":)" that does not end a comment
-K-XQueryComment-4
-K-XQueryComment-20
-
 # Defect of the processor: a comment that does not end is accepted
 K2-Steps-9
 K-XQueryComment-14
