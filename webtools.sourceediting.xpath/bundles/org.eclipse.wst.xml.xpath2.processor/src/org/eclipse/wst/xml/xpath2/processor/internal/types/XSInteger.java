@@ -21,6 +21,7 @@ package org.eclipse.wst.xml.xpath2.processor.internal.types;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.Iterator;
+import java.util.regex.Pattern;
 
 import org.eclipse.wst.xml.xpath2.processor.DynamicContext;
 import org.eclipse.wst.xml.xpath2.processor.DynamicError;
@@ -154,7 +155,7 @@ public class XSInteger extends XSDecimal {
 				return bigDec.toBigInteger();
 		}
 		
-		return new BigInteger(aat.string_value());
+		return new BigInteger(aat.string_value().trim());
 	}
 	
 	private boolean isCastable(AnyType aat) throws DynamicError {
@@ -172,15 +173,11 @@ public class XSInteger extends XSDecimal {
 		return false;
 	}
 	
+	// the whiteSpace facet of xs:integer allows spaces around the value
+	private static final Pattern LEXICAL = Pattern.compile("[ \t\r\n]*[+-]?[0-9]+[ \t\r\n]*");
+
 	protected boolean isLexicalValue(String value) {
-		
-		try {
-			new BigInteger(value);
-		} catch (NumberFormatException ex) {
-			return false;
-		}
-		
-		return true;
+		return LEXICAL.matcher(value).matches();
 	}
 
 	/**

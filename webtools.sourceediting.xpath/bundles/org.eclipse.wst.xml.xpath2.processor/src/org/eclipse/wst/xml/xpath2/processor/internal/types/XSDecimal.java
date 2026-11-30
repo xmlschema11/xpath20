@@ -23,6 +23,7 @@ package org.eclipse.wst.xml.xpath2.processor.internal.types;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.Iterator;
+import java.util.regex.Pattern;
 
 import org.eclipse.wst.xml.xpath2.processor.DynamicContext;
 import org.eclipse.wst.xml.xpath2.processor.DynamicError;
@@ -126,16 +127,13 @@ public class XSDecimal extends NumericType {
 			throw DynamicError.invalidType();
 		}
 		
-		if (aat.string_value().indexOf("-INF") != -1) {
-			throw DynamicError.cant_cast(null);
-		}
-		
-		if (!isLexicalValue(aat.string_value())) {
-			throw DynamicError.invalidLexicalValue();
-		}
-		
 		if (!isCastable(aat)) {
 			throw DynamicError.cant_cast(null);
+		}
+
+		if (aat instanceof XSDouble && (((XSDouble) aat).nan() || ((XSDouble) aat).infinite())
+			|| aat instanceof XSFloat && (((XSFloat) aat).nan() || ((XSFloat) aat).infinite())) {
+			throw DynamicError.invalidLexicalValue();
 		}
 
 		try {
@@ -151,29 +149,22 @@ public class XSDecimal extends NumericType {
 
 	}
 
+	// the whiteSpace facet of xs:decimal allows spaces around the value
+	private static final Pattern LEXICAL = Pattern
+			.compile("[ \t\r\n]*[+-]?([0-9]+(\\.[0-9]*)?|\\.[0-9]+)[ \t\r\n]*");
+
 	protected boolean isLexicalValue(String value) {
-		if (value.equalsIgnoreCase("inf")) {
-			return false;
-		}
-		
-		if (value.equalsIgnoreCase("-inf")) {
-			return false;
-		}
-		return true;
+		return LEXICAL.matcher(value).matches();
 	}
+
 	private boolean isCastable(AnyType aat) throws DynamicError {
 		if (aat instanceof XSBoolean || aat instanceof NumericType) {
 			return true;
-		}		
-		
-		if ((aat.string_value().indexOf("E") != -1) || 
-			(aat.string_value().indexOf("e") != -1)) {
-			return false;
 		}
 
 		if (aat instanceof XSString || aat instanceof XSUntypedAtomic ||
 			aat instanceof NodeType) {
-			return true;
+			return isLexicalValue(aat.string_value());
 		}
 		return false;
 	}
@@ -186,7 +177,7 @@ public class XSDecimal extends NumericType {
 				return new XSDecimal(new BigDecimal("0"));
 			}
 		}
-		return new XSDecimal(aat.string_value());
+		return new XSDecimal(aat.string_value().trim());
 	}
 	
 	/**

@@ -45,7 +45,6 @@ import org.eclipse.wst.xml.xpath2.processor.testsuite.functions.ContextPositionF
 import org.eclipse.wst.xml.xpath2.processor.testsuite.functions.ContextCurrentTimeFuncTest;
 import org.eclipse.wst.xml.xpath2.processor.testsuite.functions.TraceFuncTest;
 import org.eclipse.wst.xml.xpath2.processor.testsuite.functions.NodeNamespaceURIFuncTest;
-import org.eclipse.wst.xml.xpath2.processor.testsuite.functions.ABSFuncTest;
 import org.eclipse.wst.xml.xpath2.processor.testsuite.functions.NodeLangFuncTest;
 import org.eclipse.wst.xml.xpath2.processor.testsuite.functions.SeqIDREFFuncTest;
 import org.eclipse.wst.xml.xpath2.processor.testsuite.functions.SeqMAXFuncTest;
@@ -98,7 +97,6 @@ public class XQTSManualTests {
 		suite.addTestSuite(ContextCurrentTimeFuncTest.class);
 		suite.addTestSuite(TraceFuncTest.class);
 		suite.addTestSuite(NodeNamespaceURIFuncTest.class);
-		suite.addTestSuite(ABSFuncTest.class);
 		suite.addTestSuite(NodeLangFuncTest.class);
 		suite.addTestSuite(SeqIDREFFuncTest.class);
 		suite.addTestSuite(SeqMAXFuncTest.class);

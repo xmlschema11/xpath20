@@ -159,5 +159,4 @@ Literals057
 
 # Defects of the processor
 caselessmatch04
-fn-abs-more-args-026
 fn-deep-equal-mix-args-019
