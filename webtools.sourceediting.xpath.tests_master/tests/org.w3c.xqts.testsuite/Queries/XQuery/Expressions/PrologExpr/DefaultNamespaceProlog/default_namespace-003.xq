@@ -12,7 +12,7 @@ declare default function namespace "http://www..oracle.com/xquery/test";
 declare variable $input-context external;
 (: insert-end :)
 
-declare function price ($i) as element()?
+declare function price ($i as element()) as element()?
 {
   $i/price
 };

@@ -1,7 +1,7 @@
 (:*******************************************************:)
 (: Test: K-FunctionProlog-12                             :)
 (: Written by: Frans Englich                             :)
-(: Date: 2006-10-05T18:29:39+02:00                       :)
+(: Date: 2007-11-22T11:31:22+01:00                       :)
 (: Purpose: Variables appearing after a function declaration is not in scope inside the function. :)
 (:*******************************************************:)
 

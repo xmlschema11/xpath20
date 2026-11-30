@@ -5,4 +5,4 @@
 declare variable $input-context1 external;
 (: insert-end :)
 
-fn:lower-case(fn:in-scope-prefixes(<anElement>Some content</anElement>))
+fn:lower-case(fn:in-scope-prefixes(<anElement>Some content</anElement>)[1])

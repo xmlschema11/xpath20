@@ -1,7 +1,7 @@
 (:*******************************************************:)
 (: Test: K2-SeqIDREFFunc-2                               :)
 (: Written by: Frans Englich                             :)
-(: Date: 2006-08-04T17:13:26Z                            :)
-(: Purpose: A test whose essence is: `(1, 2, 3)[idref("ncname", .)]`. :)
+(: Date: 2007-11-22T11:31:21+01:00                       :)
+(: Purpose: Wrong arguments to fn:idref().               :)
 (:*******************************************************:)
 (1, 2, 3)[idref("ncname", .)]

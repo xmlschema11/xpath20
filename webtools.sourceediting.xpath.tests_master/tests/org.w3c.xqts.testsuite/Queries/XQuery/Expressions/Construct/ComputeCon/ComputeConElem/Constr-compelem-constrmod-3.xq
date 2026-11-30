@@ -8,4 +8,4 @@ declare construction strip;
 declare variable $input-context external;
 (: insert-end :)
 
-(element elem {xs:decimal($input-context//decimal[1])}) cast as xs:integer
+(element elem {xs:decimal(($input-context//decimal[1]))}) cast as xs:integer

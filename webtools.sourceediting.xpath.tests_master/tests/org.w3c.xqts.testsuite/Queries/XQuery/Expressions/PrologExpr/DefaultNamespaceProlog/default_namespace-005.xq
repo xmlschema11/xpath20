@@ -7,7 +7,7 @@
 (:*******************************************************:)
 
 declare default function namespace "http://example.org";
-declare function mysum($i, $j)
+declare function mysum($i as xs:integer, $j as xs:integer)
 {
    let $j := $i + $j
    return $j

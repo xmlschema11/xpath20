@@ -11,7 +11,7 @@ declare function local:partners($company as xs:string) as element()*
 
 for $item in $input-context1//news_item,
     $c in $input-context2//company
-let $partners := local:partners($c/name)
+let $partners := local:partners(exactly-one($c/name))
 where contains(string($item), $c/name)
   and (some $p in $partners satisfies
     contains(string($item), $p) and $item/news_agent != $c/name)

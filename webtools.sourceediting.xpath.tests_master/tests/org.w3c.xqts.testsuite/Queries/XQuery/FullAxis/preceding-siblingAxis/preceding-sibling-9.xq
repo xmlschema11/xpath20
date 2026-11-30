@@ -5,4 +5,4 @@
 declare variable $input-context1 external;
 (: insert-end :)
 
-($input-context1/works[1]/employee[2]/preceding-sibling::employee) >> ($input-context1/works[1]/employee[2]/preceding-sibling::employee)
+exactly-one($input-context1/works[1]/employee[2]/preceding-sibling::employee) >> exactly-one($input-context1/works[1]/employee[2]/preceding-sibling::employee)

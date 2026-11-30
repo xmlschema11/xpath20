@@ -4,4 +4,4 @@
 
 for $x in <!--comment-->,
     $y in document {$x}
-return $y/comment() is $x
+return exactly-one($y/comment()) is $x

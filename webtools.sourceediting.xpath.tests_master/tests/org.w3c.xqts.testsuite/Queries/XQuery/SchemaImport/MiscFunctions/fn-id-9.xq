@@ -6,4 +6,4 @@ import schema namespace ids="http://www.w3.org/XQueryTest/ididrefs";
 declare variable $input-context1 external;
 (: insert-end :)
 
-fn:id("id1 nomatching", $input-context1/ids:IDS)
+fn:id("id1 nomatching", $input-context1/ids:IDS[1])

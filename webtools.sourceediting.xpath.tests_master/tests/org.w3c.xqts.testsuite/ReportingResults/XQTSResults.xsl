@@ -31,6 +31,13 @@
 <!--                                                                         -->
 <!--   2006-11-08    Add light green coloring for "almost perfect".          -->
 <!--                 Add a legend.                                           -->
+<!--                                                                         -->
+<!--   2006-12-19    Accept XQTS version of "".                              -->
+<!--                                                                         -->
+<!--   2007-11-08    Accept common HTML tags in an xqtsr:p element.          -->
+<!--                                                                         -->
+<!--   2010-03-19    Remove test for "K-" and "K2-" test cases.              -->
+<!--                                                                         -->
 
 
 <!-- Columns and organizatons can be marked with anonymous true or false.    -->
@@ -456,46 +463,46 @@
       <table border="0" width="100%">
          <tr>
             <td>
-                  <table align="right">
-                     <tr>
-                        <td>Legend:&#xA0;&#xA0;&#xA0;&#xA0;</td>
-                        <td>
-                           <table frame="border">
-                              <tr>
-                                 <td bgcolor="{$perfectcolor}">&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;</td>
-                              </tr>
-                           </table>
-                        </td>
-                        <td>passed</td>
-                        <td>&#xA0;&#xA0;&#xA0;&#xA0;</td>
-                        <td>
-                           <table frame="border">
-                              <tr>
-                                 <td bgcolor="{$passcolor}">&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;</td>
-                              </tr>
-                           </table>
-                        </td>
-                        <td>almost passed<br/>(&#x2265; 98%)</td>
-                        <td>&#xA0;&#xA0;&#xA0;&#xA0;</td>
-                        <td>
-                           <table frame="border">
-                              <tr>
-                                 <td bgcolor="{$failcolor}">&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;</td>
-                              </tr>
-                           </table>
-                        </td>
-                        <td>failed</td>
-                        <td>&#xA0;&#xA0;&#xA0;&#xA0;</td>
-                        <td>
-                           <table frame="border">
-                              <tr>
-                                 <td bgcolor="{$untestedcolor}">&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;</td>
-                              </tr>
-                           </table>
-                        </td>
-                        <td>untested</td>
-                     </tr>
-                  </table>
+               <table align="right">
+                  <tr>
+                     <td>Legend:&#xA0;&#xA0;&#xA0;&#xA0;</td>
+                     <td>
+                        <table frame="border">
+                           <tr>
+                              <td bgcolor="{$perfectcolor}">&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;</td>
+                           </tr>
+                        </table>
+                     </td>
+                     <td>passed</td>
+                     <td>&#xA0;&#xA0;&#xA0;&#xA0;</td>
+                     <td>
+                        <table frame="border">
+                           <tr>
+                              <td bgcolor="{$passcolor}">&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;</td>
+                           </tr>
+                        </table>
+                     </td>
+                     <td>almost passed<br/>(&#x2265; 98%)</td>
+                     <td>&#xA0;&#xA0;&#xA0;&#xA0;</td>
+                     <td>
+                        <table frame="border">
+                           <tr>
+                              <td bgcolor="{$failcolor}">&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;</td>
+                           </tr>
+                        </table>
+                     </td>
+                     <td>failed</td>
+                     <td>&#xA0;&#xA0;&#xA0;&#xA0;</td>
+                     <td>
+                        <table frame="border">
+                           <tr>
+                              <td bgcolor="{$untestedcolor}">&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;</td>
+                           </tr>
+                        </table>
+                     </td>
+                     <td>untested</td>
+                  </tr>
+               </table>
             </td>
          </tr>
       </table>
@@ -553,9 +560,16 @@
                         <xsl:if test="./xqtsr:test-suite-result/xqtsr:test-run/xqtsr:test-suite/@version != $XQTSversion">
                            <br/>
                            <font size="-1">
-                              <xsl:text>(XQTS </xsl:text>
-                              <xsl:value-of select="./xqtsr:test-suite-result/xqtsr:test-run/xqtsr:test-suite/@version" />
-                              <xsl:text>)</xsl:text>
+                              <xsl:choose>
+                                 <xsl:when test="./xqtsr:test-suite-result/xqtsr:test-run/xqtsr:test-suite/@version = ''">
+                                    <xsl:text>(unspecified)</xsl:text>
+                                 </xsl:when>
+                                 <xsl:otherwise>
+                                    <xsl:text>(XQTS </xsl:text>
+                                    <xsl:value-of select="./xqtsr:test-suite-result/xqtsr:test-run/xqtsr:test-suite/@version" />
+                                    <xsl:text>)</xsl:text>
+                                 </xsl:otherwise>
+                              </xsl:choose>
                            </font>
                         </xsl:if>
                      </th>
@@ -824,9 +838,8 @@
                <xsl:for-each select="ancestor::xqts:test-group">&#xA0;&#xA0;&#xA0;&#xA0;</xsl:for-each>
                <xsl:value-of select="$test-name"/>
                
-               <!-- generate links to catalog and query, if appropriate -->
+               <!-- generate links to catalog and query -->
                
-               <xsl:if test='not(starts-with($test-name, "K-")) and not(starts-with($test-name, "K2-"))'>
                   <br>
                      <xsl:for-each select="ancestor::xqts:test-group">&#xA0;&#xA0;&#xA0;&#xA0;</xsl:for-each>
                      <font size="-2">
@@ -837,7 +850,6 @@
                         <xsl:text>)</xsl:text>
                      </font>
                   </br>
-               </xsl:if>
                
                <xsl:if test='$failures = "true"'>
                   <br>
@@ -1159,7 +1171,7 @@
                   <td valign="top" colspan="2">
                      Transformation:
                      <blockquote>
-                        <xsl:apply-templates select='xqtsr:transformation/xqtsr:p'/>
+                        <xsl:apply-templates select='xqtsr:transformation/*'/>
                      </blockquote>
                   </td>
                </tr>         
@@ -1169,7 +1181,7 @@
                   <td valign="top" colspan="2">
                      Comparison:
                      <blockquote>
-                        <xsl:apply-templates select='xqtsr:comparison/xqtsr:p'/>
+                        <xsl:apply-templates select='xqtsr:comparison/*'/>
                      </blockquote>
                   </td>
                </tr>         
@@ -1179,7 +1191,7 @@
                   <td valign="top" colspan="2">
                      Other Comments:
                      <blockquote>
-                        <xsl:apply-templates select='xqtsr:otherComments/xqtsr:p'/>
+                        <xsl:apply-templates select='xqtsr:otherComments/*'/>
                      </blockquote>
                   </td>
                </tr>         
@@ -1196,7 +1208,18 @@
       <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  -->
       
       <xsl:template match='xqtsr:p'>
-         <p><xsl:value-of select='./text()'/></p>
+         <p><xsl:apply-templates/></p>
+      </xsl:template>
+      
+      
+      <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  -->
+      <!-- common HTML tags                                                     -->
+      <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  -->
+      
+      <xsl:template match='p | table | tr | th | td | ol | ul | li | br'>
+         <xsl:copy>
+            <xsl:apply-templates select="@*|node()"/>
+         </xsl:copy>
       </xsl:template>
       
       

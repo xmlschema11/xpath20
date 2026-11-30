@@ -1,3 +1,4 @@
+xquery version "abc";
 (:*******************************************************:)
 (: Test: version_declaration-008.xq          :)
 (: Written By: Pulkita Tyagi                             :)
@@ -8,5 +9,4 @@
 (:          syntax and semantics for the module          :)
 (:*******************************************************:)
 
-xquery version "abc";
 1,2

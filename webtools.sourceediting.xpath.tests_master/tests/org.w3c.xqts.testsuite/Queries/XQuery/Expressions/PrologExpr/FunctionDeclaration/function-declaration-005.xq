@@ -5,7 +5,7 @@
 (: Purpose: Demonstrate function declaration in different combination :)
 (:********************************************************************:)
 
-declare function local:mysum($i, $j)
+declare function local:mysum($i as xs:integer, $j as xs:integer)
 {
    let $j := $i + $j
    return $j

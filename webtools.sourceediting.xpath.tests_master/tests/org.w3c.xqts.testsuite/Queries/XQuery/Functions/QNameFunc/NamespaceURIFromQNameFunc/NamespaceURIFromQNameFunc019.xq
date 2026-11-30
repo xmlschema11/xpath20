@@ -8,6 +8,6 @@ declare variable $input-context external;
 (: insert-end :)
 
 fn:namespace-uri-from-QName(
-	if( true() ) then fn:QName("http://www.example.com/urn", xs:string(($input-context/root/elemQN)[1]))
-	else fn:QName("http://www.example.com/urn", xs:string(($input-context/root/@attrQN)[1]))
+	if( true() ) then fn:QName("http://www.example.com/urn", exactly-one(xs:string(($input-context/root/elemQN[1]))))
+	else fn:QName("http://www.example.com/urn", exactly-one(xs:string(($input-context/root/@attrQN))[1]))
 ) 

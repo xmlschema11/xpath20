@@ -2,7 +2,7 @@
 (: Description: FLWOR expressions with type declaration (element type). Simple element name test (no type) :)
 
 (: insert-start :)
-import schema default element namespace "http://typedecl";
+import schema default element namespace "http://www.example.com/typedecl";
 
 declare variable $input-context external;
 (: insert-end :)

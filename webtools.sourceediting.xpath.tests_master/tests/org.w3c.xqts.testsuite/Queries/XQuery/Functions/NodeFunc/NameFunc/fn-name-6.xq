@@ -6,5 +6,5 @@
 declare variable $input-context1 external;
 (: insert-end :)
 
-for $h in ($input-context1/works/employee[2]) 
-return fn:string-length(fn:name($h/child::text()[position() = last()]))
+for $h in ($input-context1/works[1]/employee[2]) 
+return fn:string-length(fn:name($h/child::text()[last()]))

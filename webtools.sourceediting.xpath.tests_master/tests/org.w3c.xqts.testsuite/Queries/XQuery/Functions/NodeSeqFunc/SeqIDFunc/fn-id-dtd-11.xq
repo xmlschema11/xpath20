@@ -6,4 +6,4 @@
 declare variable $input-context1 external;
 (: insert-end :)
 
-fn:count(fn:id("", $input-context1/IDS))
+fn:count(fn:id("", $input-context1/IDS[1]))

@@ -7,4 +7,4 @@ declare default element namespace "http://www.example.com/QNameXSD";
 declare variable $input-context external;
 (: insert-end :)
 
-fn:namespace-uri-from-QName(fn:QName("http://www.example.com/urn",xs:string(($input-context/root/derivQN)[1])))
+fn:namespace-uri-from-QName(fn:QName("http://www.example.com/urn", exactly-one(xs:string(($input-context/root/derivQN)[1]))))

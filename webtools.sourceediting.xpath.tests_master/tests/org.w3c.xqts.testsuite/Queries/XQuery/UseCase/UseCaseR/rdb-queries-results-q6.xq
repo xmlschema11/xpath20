@@ -8,7 +8,7 @@ declare variable $input-context2 external;
     for $item in $input-context1//item_tuple
     let $b := $input-context2//bid_tuple[itemno = $item/itemno]
     let $z := max($b/bid)
-    where $item/reserve_price * 2 < $z
+    where exactly-one($item/reserve_price) * 2 < $z
     return
         <successful_item>
             { $item/itemno }

@@ -2,7 +2,7 @@
 (: Description: FLWOR expressions with type declaration (attribute type). Interleave type integer|decimal -> decimal :)
 
 (: insert-start :)
-import schema default element namespace "http://typedecl";
+import schema default element namespace "http://www.example.com/typedecl";
 
 declare variable $input-context external;
 (: insert-end :)

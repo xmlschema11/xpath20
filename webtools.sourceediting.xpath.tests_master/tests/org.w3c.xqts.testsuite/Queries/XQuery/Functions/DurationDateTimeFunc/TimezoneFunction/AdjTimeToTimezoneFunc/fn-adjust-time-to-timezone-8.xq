@@ -3,7 +3,7 @@
 (:Written By: Carmelo Montanez                           :)
 (:Date: August 10, 2005                                  :)
 (:Test Description: Evaluates The "adjust-time-to-timezone" function   :)
-(:using the empty sequence as teh first argument,  Uses  :)
+(:using the empty sequence as the first argument,  Uses  :)
 (:the count function to avoid empty file.                :)
 (:*******************************************************:)
 fn:count(fn:adjust-time-to-timezone((),()))

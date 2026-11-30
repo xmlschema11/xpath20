@@ -9,4 +9,4 @@
 declare variable $input-context external;
 (: insert-end :)
 
-$input-context//doc/normalize-space(a[normalize-space() = 'Hello, How are you?'])
+$input-context//doc/normalize-space(zero-or-one(a[normalize-space() = 'Hello, How are you?']))

@@ -10,4 +10,4 @@
 declare variable $input-context external;
 (: insert-end :)
 
-fn:lang(xs:string("eN"),$input-context/root/time)
+fn:lang(xs:string("eN"),$input-context/root[1]/time[1])

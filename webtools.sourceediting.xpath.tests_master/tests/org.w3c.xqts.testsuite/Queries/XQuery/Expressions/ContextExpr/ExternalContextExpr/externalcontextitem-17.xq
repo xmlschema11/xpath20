@@ -6,4 +6,4 @@ declare variable $input-context1 external;
 (: insert-end :)
 
 for $var in ($input-context1/works/employee[1])
-return $var/(xs:boolean(hours - 39) or xs:boolean(hours - 39))
+return $var/(xs:boolean(exactly-one(hours) - 39) or xs:boolean(exactly-one(hours) - 39))

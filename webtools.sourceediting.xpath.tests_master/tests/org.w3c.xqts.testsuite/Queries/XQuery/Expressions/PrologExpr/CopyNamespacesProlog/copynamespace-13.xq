@@ -12,5 +12,5 @@ declare variable $new := <newElement>{$existingElement}</newElement>;
 declare variable $input-context1 external;
 (: insert-end :)
 
-for $var in (in-scope-prefixes($new/existingElement))
+for $var in (in-scope-prefixes(exactly-one($new/existingElement)))
 return $var

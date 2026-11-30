@@ -1,4 +1,4 @@
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ns="http://typedecl" targetNamespace="http://typedecl" elementFormDefault="qualified">
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ns="http://www.example.com/typedecl" targetNamespace="http://www.example.com/typedecl" elementFormDefault="qualified">
 	<xs:complexType name="InterleaveType">
 		<xs:all>
 			<xs:element name="integer" type="xs:integer"/>

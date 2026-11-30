@@ -1,7 +1,7 @@
 (:*******************************************************:)
 (: Test: K-TimeSubtractDTD-4                             :)
 (: Written by: Frans Englich                             :)
-(: Date: 2006-10-05T18:29:36+02:00                       :)
+(: Date: 2007-11-22T11:31:21+01:00                       :)
 (: Purpose: The '-' operator is not available between xs:yearMonthDuration and xs:time. :)
 (:*******************************************************:)
 xs:yearMonthDuration("P1Y") - xs:time("08:01:23")

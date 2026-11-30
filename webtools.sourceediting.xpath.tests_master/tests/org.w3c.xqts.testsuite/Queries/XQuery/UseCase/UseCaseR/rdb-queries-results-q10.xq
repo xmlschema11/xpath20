@@ -9,7 +9,7 @@ declare variable $input-context2 external;
         $user in $input-context2//user_tuple
     where $user/userid = $highbid/userid 
       and $highbid/bid = max($input-context1//bid_tuple[itemno=$highbid/itemno]/bid)
-    order by $highbid/itemno
+    order by exactly-one($highbid/itemno)
     return
         <high_bid>
             { $highbid/itemno }

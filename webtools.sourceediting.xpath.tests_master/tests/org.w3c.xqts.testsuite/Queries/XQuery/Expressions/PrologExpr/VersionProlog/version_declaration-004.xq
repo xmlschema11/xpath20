@@ -1,3 +1,4 @@
+xquery version "1.0";
 (:*******************************************************:)
 (: Test: version_declaration-004.xq          :)
 (: Written By: Pulkita Tyagi                             :)
@@ -8,7 +9,6 @@
 (:          syntax and semantics for the module          :)
 (:*******************************************************:)
 
-xquery version "1.0";
 declare boundary-space preserve;
 declare default order empty greatest;
 declare namespace ns = "http://www.example.org/";

@@ -5,4 +5,4 @@
 declare variable $input-context1 external;
 (: insert-end :)
 
-fn:id(fn:upper-case("id5"), $input-context1/IDS)
+fn:id(fn:upper-case("id5"), $input-context1/IDS[1])

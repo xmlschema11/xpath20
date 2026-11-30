@@ -161,9 +161,9 @@
             <table>
                <tr>
                   <th>ID</th>
-                  <th>Type</th>
                   <th>URI</th>
                   <th>File Name</th>
+                  <th>Description</th>
                </tr>
                <xsl:for-each select="test:test-suite/test:sources/test:schema">
                   <tr>
@@ -178,19 +178,16 @@
                         </A>
                      </td>
                      <td>
-                        <xsl:value-of select="@Type"/>
-                     </td>
-                     <td>
-                        <A>
-                           <xsl:attribute name="href"><xsl:value-of select="@URI"/></xsl:attribute>
-                           <xsl:value-of select="@URI"/>
-                        </A>
+                        <xsl:value-of select="@uri"/>
                      </td>
                      <td>
                         <A>
                            <xsl:attribute name="href"><xsl:value-of select="$SourceOffsetPath"/><xsl:value-of select="@FileName"/></xsl:attribute>
                            <xsl:value-of select="@FileName"/>
                         </A>
+                     </td>
+                     <td>
+                        <xsl:value-of select="test:description"/>
                      </td>
                   </tr>
                </xsl:for-each>
@@ -417,6 +414,24 @@
             </tr>
          </xsl:for-each>
          
+         <tr>
+            <td colspan="3">
+               <B>Reflects Resolution:</B>
+            </td>
+         </tr>
+         <xsl:for-each select="test:reflects-resolution">
+            <tr>
+               <td colspan="3">
+                  <A>
+                     <xsl:attribute name="href">
+                        <xsl:value-of select="."/>
+                     </xsl:attribute>
+                     <xsl:value-of select="substring-after(., '?id=')"/>
+                  </A>
+               </td>
+            </tr>
+         </xsl:for-each>
+         
          <xsl:if test="test:input-query">
             <tr>
                <td colspan="3">
@@ -526,6 +541,10 @@
          <xsl:for-each select="test:input-file">
             <tr>
                <td>
+                  Name:
+                  <xsl:value-of select="@variable"/>
+               </td>
+               <td>
                   Role:
                   <A>
                      <xsl:attribute name="href">#<xsl:value-of select="@role"/></xsl:attribute>
@@ -538,8 +557,6 @@
                      <xsl:attribute name="href">#<xsl:value-of select="."/></xsl:attribute>
                      <xsl:value-of select="."/>
                   </A>
-               </td>
-               <td>
                </td>
             </tr>
          </xsl:for-each>
@@ -619,6 +636,9 @@
                      <xsl:attribute name="href">#<xsl:value-of select="@role"/></xsl:attribute>
                      <xsl:value-of select="@role"/>
                   </A>
+                  <xsl:if test="@spec-version">
+                     <xsl:value-of select="concat(' (Version ', @spec-version, ')')" />
+                  </xsl:if>
                </td>
                <td>
                   Comparator:
@@ -644,6 +664,9 @@
                      <xsl:attribute name="href">http://www.w3.org/TR/xquery/#ERR<xsl:value-of select="."/></xsl:attribute>
                      err:<xsl:value-of select="."/>
                   </A>
+                  <xsl:if test="@spec-version">
+                     <xsl:value-of select="concat(' (Version ', @spec-version, ')')" />
+                  </xsl:if>
                </td>
             </tr>
          </xsl:for-each>

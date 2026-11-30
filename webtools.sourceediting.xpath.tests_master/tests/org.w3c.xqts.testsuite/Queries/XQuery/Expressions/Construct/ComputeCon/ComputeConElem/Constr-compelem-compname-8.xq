@@ -6,4 +6,4 @@
 declare variable $input-context external;
 (: insert-end :)
 
-element {$input-context//*:NCName} {'text'}
+element {$input-context//*:NCName[1]} {'text'}

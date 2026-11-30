@@ -1,7 +1,7 @@
 (:*******************************************************:)
 (: Test: K-FunctionProlog-39                             :)
 (: Written by: Frans Englich                             :)
-(: Date: 2006-10-05T18:29:39+02:00                       :)
+(: Date: 2007-11-22T11:31:22+01:00                       :)
 (: Purpose: Function arguments shadows global variables. :)
 (:*******************************************************:)
 
@@ -10,4 +10,4 @@ declare function local:myFunction($local:myVar)
 {
 	$local:myVar
 };
-$local:myVar eq 1 and local:myFunction(2) eq 2
+$local:myVar, local:myFunction(2)

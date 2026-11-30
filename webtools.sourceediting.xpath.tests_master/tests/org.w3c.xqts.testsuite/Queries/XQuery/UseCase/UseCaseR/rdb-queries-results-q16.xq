@@ -6,7 +6,7 @@ declare variable $input-context2 external;
   {
     for $u in $input-context1//user_tuple
     let $b := $input-context2//bid_tuple[userid = $u/userid]
-    order by $u/userid
+    order by exactly-one($u/userid)
     return
         <user>
             { $u/userid }

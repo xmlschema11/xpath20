@@ -7,4 +7,4 @@ import schema namespace ids="http://www.w3.org/XQueryTest/ididrefs";
 declare variable $input-context1 external;
 (: insert-end :)
 
-(fn:idref("id1", $input-context1/ids:IDS)) is (fn:idref("id2", $input-context1/ids:IDS))
+(fn:idref("id1", $input-context1/ids:IDS[1])) is (fn:idref("id2", $input-context1/ids:IDS[1]))

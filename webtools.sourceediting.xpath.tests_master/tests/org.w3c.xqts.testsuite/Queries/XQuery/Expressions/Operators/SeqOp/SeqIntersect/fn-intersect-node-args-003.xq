@@ -9,4 +9,4 @@
 declare variable $input-context external;
 (: insert-end :) 
  
-$input-context/bib/book[3]/title intersect root($input-context/bib/book[3]/title) 
+$input-context/bib/book[3]/title intersect root(exactly-one($input-context/bib/book[3]/title)) 

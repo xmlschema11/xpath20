@@ -5,7 +5,7 @@ declare variable $input-context external;
 <results>
   {
     for $t in $input-context//(chapter | section)/title
-    where contains($t/text(), "XML")
+    where contains(exactly-one($t/text()), "XML")
     return $t
   }
 </results> 

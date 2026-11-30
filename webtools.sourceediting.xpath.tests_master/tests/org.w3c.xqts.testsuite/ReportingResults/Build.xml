@@ -13,7 +13,9 @@
    
    <property name="results" location="Results.xml" />
    
+   <property name="destination" location="." />
    
+   <property name="title-annotation" value=""/>
    
    
    <target name="createboth">
@@ -29,17 +31,18 @@
          <format property="now" pattern="MM/dd/yyyy HH:mm" />
       </tstamp>
       
-      <style
+      <xslt
          in="${catalog}"
-         out="XQTSReport.html"
-         destdir="."
+         out="${destination}/XQTSReport.html"
+         destdir="${destination}"
          basedir="."
          style="XQTSResults.xsl"
          force="yes">
          <param name="creationDate" expression="${now}"/> 
          <param name="documentAuthor" expression="${user.name}"/> 
          <param name="resultFiles" expression="${results}"/> 
-      </style>     
+         <param name="title-annotation" expression="${title-annotation}"/>
+      </xslt>     
    </target>
    
    
@@ -50,10 +53,10 @@
          <format property="now" pattern="MM/dd/yyyy HH:mm" />
       </tstamp>
       
-      <style
+      <xslt
          in="${catalog}"
-         out="XQTSReportSimple.html"
-         destdir="."
+         out="${destination}/XQTSReportSimple.html"
+         destdir="${destination}"
          basedir="."
          style="XQTSResults.xsl"
          force="yes">
@@ -64,19 +67,26 @@
          <param name="details" expression="false"/>
          <param name="failures" expression="false"/> 
          <param name="test-run-details" expression="false"/>
-      </style>     
+         <param name="title-annotation" expression="${title-annotation}"/>
+      </xslt>     
    </target>
    
    
    
    
    <target name='validate'>
+
+      <!-- vaidate the result files that are in the same directory as the Results.xml file -->
+
       <xmlvalidate
          failonerror="yes"
          lenient="no"
          warn="yes"
          >
-         <fileset dir="." includes="XQTSSampleResult.xml"/>
+         <fileset dir="${results}/.." includes="*.xml">
+            <contains text='http://www.w3.org/2005/02/query-test-XQTSResult' />
+            <containsregexp expression='&lt;([^:]*[:])?test-suite-result' />
+         </fileset>
          <attribute name="http://xml.org/sax/features/validation" value="true"/>
          <attribute name="http://apache.org/xml/features/validation/schema"  value="true"/>
          <attribute name="http://xml.org/sax/features/namespaces" value="true"/>

@@ -15,7 +15,7 @@ declare variable $input-context3 external;
                                              [userid = $u/userid]/itemno)
                 for $i in $input-context1//item_tuple[itemno = $b]
                 let $descr := $i/description/text()
-                order by $descr
+                order by exactly-one($descr)
                 return
                     <bid_on_item>{ $descr }</bid_on_item>
             }

@@ -5,4 +5,4 @@
 declare variable $input-context1 external;
 (: insert-end :)
 
-fn:string-to-codepoints(fn:in-scope-prefixes(<anElement>Some content</anElement>))
+fn:string-to-codepoints(fn:in-scope-prefixes(<anElement>Some content</anElement>)[1])

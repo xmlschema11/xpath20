@@ -1,5 +1,5 @@
 (: Name: fn-resolve-qname-2 :)
-(: Description: Evaluation of fn:resolve-qname function for which the give qname has a prefix but element does not have binding namespace.. :)
+(: Description: Evaluation of fn:resolve-qname function for which the give qname has a prefix but element does not have binding namespace.:)
 (: Element is give as a directly constructed element:)
 
 (: insert-start :)

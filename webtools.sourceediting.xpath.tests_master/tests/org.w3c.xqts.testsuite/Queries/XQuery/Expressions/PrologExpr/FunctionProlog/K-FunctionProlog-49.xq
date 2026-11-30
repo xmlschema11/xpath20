@@ -1,12 +1,12 @@
 (:*******************************************************:)
 (: Test: K-FunctionProlog-49                             :)
 (: Written by: Frans Englich                             :)
-(: Date: 2006-10-05T18:29:39+02:00                       :)
-(: Purpose: empty-sequence() as return type, but body doesn't match when run. :)
+(: Date: 2007-11-22T11:31:22+01:00                       :)
+(: Purpose: It is valid to declare an argument to be of type empty-sequence(). :)
 (:*******************************************************:)
 
-declare function local:myFunction($arg) as empty-sequence()
+declare function local:myFunction($arg as empty-sequence())
 {
 	$arg
 };
-local:myFunction(1)
+empty(local:myFunction(()))

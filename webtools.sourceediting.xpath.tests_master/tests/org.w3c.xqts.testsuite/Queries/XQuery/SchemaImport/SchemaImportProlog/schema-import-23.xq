@@ -6,4 +6,4 @@ import schema namespace atomic="http://www.w3.org/XQueryTest";
 declare variable $input-context1 external;
 (: insert-end :)
 
-fn:seconds-from-dateTime($input-context1//atomic:dateTime)
+fn:seconds-from-dateTime($input-context1//atomic:dateTime[1])

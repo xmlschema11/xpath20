@@ -7,4 +7,4 @@ declare variable $input-context1 external;
 
 
 for $var in ($input-context1/works/employee[1])
-return $var/(hours + hours)
+return $var/(exactly-one(hours) + exactly-one(hours))

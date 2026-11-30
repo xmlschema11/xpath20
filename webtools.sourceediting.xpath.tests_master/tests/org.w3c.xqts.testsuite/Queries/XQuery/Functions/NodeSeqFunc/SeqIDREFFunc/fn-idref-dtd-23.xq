@@ -7,4 +7,4 @@ declare ordering ordered;
 declare variable $input-context1 external;
 (: insert-end :)
 
-<results>{fn:idref("id4", $input-context1/IDS)}</results>
+<results>{fn:idref("id4", $input-context1/IDS[1])}</results>

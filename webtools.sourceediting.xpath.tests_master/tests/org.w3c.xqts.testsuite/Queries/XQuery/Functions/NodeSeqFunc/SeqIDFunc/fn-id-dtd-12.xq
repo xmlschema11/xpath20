@@ -5,4 +5,4 @@
 declare variable $input-context1 external;
 (: insert-end :)
 
-fn:id(fn:substring("1id3",2), $input-context1/IDS)
+fn:id(fn:substring("1id3",2), $input-context1/IDS[1])

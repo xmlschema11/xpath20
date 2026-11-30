@@ -1,7 +1,7 @@
 (:*******************************************************:)
 (: Test: K2-NamespaceURIFromQNameFunc-1                  :)
 (: Written by: Frans Englich                             :)
-(: Date: 2006-08-04T17:13:26Z                            :)
+(: Date: 2007-11-22T11:31:21+01:00                       :)
 (: Purpose: Test that xmlns declarations in direct element constructors are honored in embedded expressions. :)
 (:*******************************************************:)
 declare namespace ns = "http://example.com/ANamespace";

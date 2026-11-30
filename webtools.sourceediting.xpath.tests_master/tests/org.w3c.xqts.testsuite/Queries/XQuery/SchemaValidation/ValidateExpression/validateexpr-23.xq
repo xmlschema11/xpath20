@@ -2,7 +2,7 @@ declare default element namespace "http://www.w3.org/XQueryTestOrderBy";
 
 (: name : validateexpr-23 :)
 (: description : Evaluation of a validate expression, whose operand node is a newly cosntructed top element :)
-(: node for whom there is no declaration.. :)
+(: node for whom there is no declaration.:)
 
 (: insert-start :)
 import schema "http://www.w3.org/XQueryTestOrderBy";

@@ -1,5 +1,5 @@
 (:*******************************************************:)
-(: Test: test1c2-lib.xq                                  :)
+(: Test: test2c1-lib.xq                                  :)
 (: Written By: Mary Holstege                             :)
 (: Date: 2005/12/05 14:47:00                             :)
 (: Purpose: Circular import test                         :)

@@ -8,7 +8,7 @@ declare variable $input-context external;
     for $a in $input-context//ma:Auction
     let $seller_id := $a/ma:Trading_Partners/ma:Seller/*:ID,
         $buyer_id := $a/ma:Trading_Partners/ma:High_Bidder/*:ID
-    where namespace-uri($seller_id) = namespace-uri($buyer_id)
+    where namespace-uri(exactly-one($seller_id)) = namespace-uri($buyer_id)
     return
         $a/ma:AuctionHomepage
   }

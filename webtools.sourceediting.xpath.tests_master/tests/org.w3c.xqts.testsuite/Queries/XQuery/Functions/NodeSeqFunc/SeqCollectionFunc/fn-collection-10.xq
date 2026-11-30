@@ -8,4 +8,4 @@ declare variable $input-context external;
 let $c1 := fn:collection($input-context)
 let $c2 := fn:collection($input-context)
 for $c at $p in $c1
-return $c is $c2[$p]
+return $c is exactly-one($c2[$p])

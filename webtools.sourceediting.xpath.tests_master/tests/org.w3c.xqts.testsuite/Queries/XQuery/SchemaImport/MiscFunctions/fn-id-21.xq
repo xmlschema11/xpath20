@@ -6,4 +6,4 @@ import schema namespace ids="http://www.w3.org/XQueryTest/ididrefs";
 declare variable $input-context1 external;
 (: insert-end :)
 
-fn:id(fn:string-join(("id","1"),""), $input-context1/ids:IDS)
+fn:id(fn:string-join(("id","1"),""), $input-context1/ids:IDS[1])

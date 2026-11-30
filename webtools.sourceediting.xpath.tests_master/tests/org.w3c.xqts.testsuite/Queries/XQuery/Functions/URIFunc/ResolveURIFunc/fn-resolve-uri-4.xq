@@ -6,4 +6,4 @@
 declare variable $input-context1 external;
 (: insert-end :)
 
-fn:string(fn:resolve-uri("examples","http://"))
+fn:string(fn:resolve-uri("examples","http:%%"))

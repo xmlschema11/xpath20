@@ -2,7 +2,7 @@
 (: Description: FLWOR expressions with type declaration. Non-trivial value type promotion: anyAtomicType value type -> anyAtomicType :)
 
 (: insert-start :)
-import schema default element namespace "http://typedecl";
+import schema default element namespace "http://www.example.com/typedecl";
 
 declare variable $input-context external;
 (: insert-end :)

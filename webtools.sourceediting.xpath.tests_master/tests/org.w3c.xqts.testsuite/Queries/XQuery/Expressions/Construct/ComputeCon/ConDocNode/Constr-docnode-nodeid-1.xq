@@ -4,4 +4,4 @@
 
 for $x in <a/>,
     $y in document {$x}
-return $y/a is $x
+return exactly-one($y/a) is $x

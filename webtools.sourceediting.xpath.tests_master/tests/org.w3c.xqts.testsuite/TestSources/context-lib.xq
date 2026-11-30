@@ -9,7 +9,7 @@ module namespace ctx="http://www.w3.org/TestModules/context";
 
 (: insert-start :)
 
-import schema namespace simple="http://www.w3.org/XQueryTest/simple" at "simple.xsd";
+import schema namespace simple="http://www.w3.org/XQueryTest/simple";
 
 (: insert-end :)
 

@@ -6,4 +6,4 @@
 declare variable $input-context external;
 (: insert-end :)
 
-processing-instruction {$input-context//*:NCName} {'text'}
+processing-instruction {$input-context//*:NCName[1]} {'text'}

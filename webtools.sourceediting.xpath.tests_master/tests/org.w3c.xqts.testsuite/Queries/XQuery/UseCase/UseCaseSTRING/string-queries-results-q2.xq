@@ -14,9 +14,9 @@ let $foobar_partners := local:partners("Foobar Corporation")
 for $item in $input-context1//news_item
 where
   some $t in $item//title satisfies
-    (contains($t/text(), "Foobar Corporation")
+    (contains(exactly-one($t/text()), "Foobar Corporation")
     and (some $partner in $foobar_partners satisfies
-      contains($t/text(), $partner/text())))
+      contains(exactly-one($t/text()), $partner/text())))
   or (some $par in $item//par satisfies
    (contains(string($par), "Foobar Corporation")
      and (some $partner in $foobar_partners satisfies

@@ -23,7 +23,7 @@
 
   <groupId>org.eclipse.webtools.sourceediting</groupId>
   <artifactId>org.w3c.xqts.testsuite</artifactId>
-  <version>1.0.2-SNAPSHOT</version>
+  <version>1.0.3-SNAPSHOT</version>
   <packaging>eclipse-plugin</packaging>
   <name>PsychoPath XPath 2.0 Processor: XQuery Test Suite</name>
 </project>

@@ -6,4 +6,4 @@ declare variable $input-context1 external;
 (: insert-end :)
 
 for $var in ($input-context1/works/employee[1])
-return $var/fn:max((hours,hours + 1,22))
+return $var/fn:max((hours,exactly-one(hours) + 1,22))

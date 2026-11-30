@@ -9,5 +9,5 @@ declare variable $input-context1 external;
 (: insert-end :)
 
 for $i in (<a>1</a>,<a>4</a>,<a></a>,<a>7</a>)
-order by $i/text() ascending empty greatest
+order by zero-or-one($i/text()) ascending empty greatest
 return $i

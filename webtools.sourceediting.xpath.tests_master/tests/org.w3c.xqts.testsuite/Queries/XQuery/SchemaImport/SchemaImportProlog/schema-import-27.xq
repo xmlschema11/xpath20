@@ -6,4 +6,4 @@ import schema namespace atomic="http://www.w3.org/XQueryTest";
 declare variable $input-context1 external;
 (: insert-end :)
 
-(($input-context1//atomic:integer) + ($input-context1//atomic:integer)) eq 2.5357935086466E13
+(($input-context1//atomic:integer[1]) + ($input-context1//atomic:integer[1])) eq 2.5357935086466E13

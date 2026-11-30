@@ -1,7 +1,7 @@
 declare default element namespace "http://www.w3.org/XQueryTestOrderBy";
 
 (: name : validateexpr-7 :)
-(: description : Evaluation of a validate expression that results on a PI node with lax mode..:)
+(: description : Evaluation of a validate expression that results on a PI node with lax mode.:)
 
 (: insert-start :)
 import schema "http://www.w3.org/XQueryTestOrderBy";

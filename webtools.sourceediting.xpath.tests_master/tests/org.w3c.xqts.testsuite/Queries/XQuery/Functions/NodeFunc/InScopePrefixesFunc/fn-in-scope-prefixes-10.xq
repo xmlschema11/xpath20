@@ -5,4 +5,4 @@
 declare variable $input-context1 external;
 (: insert-end :)
 
-fn:string-length(fn:in-scope-prefixes(<anElement>Some content</anElement>))
+fn:string-length(fn:in-scope-prefixes(<anElement>Some content</anElement>)[1])

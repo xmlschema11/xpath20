@@ -1,12 +1,12 @@
 (:*******************************************************:)
 (: Test: K-FunctionProlog-44                             :)
 (: Written by: Frans Englich                             :)
-(: Date: 2006-10-05T18:29:39+02:00                       :)
-(: Purpose: Item type error in argument value. xs:decimal doesn't match xs:integer. :)
+(: Date: 2007-11-22T11:31:22+01:00                       :)
+(: Purpose: Cardinality error in argument value.         :)
 (:*******************************************************:)
 
-declare function local:myFunction($arg as item()?, $arg2 as xs:integer)
+declare function local:myFunction($arg as item(), $arg2 as xs:integer)
 {
 	$arg, $arg2
 };
-local:myFunction((), 4.1)
+local:myFunction("3", ())

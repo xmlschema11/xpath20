@@ -9,5 +9,5 @@ declare default element namespace "http://example.org/names";
 declare variable $input-context1 external;
 (: insert-end :)
 
-let $new := <newElement xmlns = "www.mynamespace.com">{element original {"Original Content"}}</newElement>
+let $new := <newElement xmlns = "http://www.example.com/mynamespace">{element original {"Original Content"}}</newElement>
 return $new//*

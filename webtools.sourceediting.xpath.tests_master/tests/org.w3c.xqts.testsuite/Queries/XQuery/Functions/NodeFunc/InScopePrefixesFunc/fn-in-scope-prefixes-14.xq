@@ -5,4 +5,4 @@
 declare variable $input-context1 external;
 (: insert-end :)
 
-xs:string(fn:in-scope-prefixes(<anElement>Some content</anElement>))
+xs:string(fn:in-scope-prefixes(<anElement>Some content</anElement>)[1])

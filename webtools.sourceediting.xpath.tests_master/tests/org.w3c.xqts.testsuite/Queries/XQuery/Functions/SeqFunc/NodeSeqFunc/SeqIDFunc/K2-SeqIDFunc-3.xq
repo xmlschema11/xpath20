@@ -1,7 +1,7 @@
 (:*******************************************************:)
 (: Test: K2-SeqIDFunc-3                                  :)
 (: Written by: Frans Englich                             :)
-(: Date: 2006-08-04T17:13:26Z                            :)
-(: Purpose: A test whose essence is: `(1, 2, 3)[id("ncname")]`. :)
+(: Date: 2007-11-22T11:31:21+01:00                       :)
+(: Purpose: Wrong arguments to fn:id().                  :)
 (:*******************************************************:)
 (1, 2, 3)[id("ncname")]

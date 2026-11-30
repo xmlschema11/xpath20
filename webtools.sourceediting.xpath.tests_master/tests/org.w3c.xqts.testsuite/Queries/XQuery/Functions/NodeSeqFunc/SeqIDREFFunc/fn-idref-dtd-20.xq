@@ -5,4 +5,4 @@
 declare variable $input-context1 external;
 (: insert-end :)
 
-<results>{fn:idref(xs:string("id1"), $input-context1/IDS)}</results>
+<results>{fn:idref(xs:string("id1"), $input-context1/IDS[1])}</results>

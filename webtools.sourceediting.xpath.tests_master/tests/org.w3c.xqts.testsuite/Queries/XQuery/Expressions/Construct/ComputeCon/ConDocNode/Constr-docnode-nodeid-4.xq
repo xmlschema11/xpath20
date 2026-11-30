@@ -4,4 +4,4 @@
 
 for $x in <?pi content?>,
     $y in document {$x}
-return $y/processing-instruction() is $x
+return exactly-one($y/processing-instruction()) is $x

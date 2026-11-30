@@ -4,4 +4,4 @@
 
 for $x in <a/>,
     $y in <elem>{$x}</elem>
-return $y/a is $x
+return exactly-one($y/a) is $x

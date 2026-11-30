@@ -1,7 +1,7 @@
 (:*******************************************************:)
 (: Test: K-Literals-43                                   :)
 (: Written by: Frans Englich                             :)
-(: Date: 2006-10-05T18:29:36+02:00                       :)
+(: Date: 2007-11-22T11:31:20+01:00                       :)
 (: Purpose: 'lte' is not a predefined character reference. :)
 (:*******************************************************:)
 "a string &lte;"

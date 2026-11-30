@@ -1,3 +1,4 @@
+xquery version "1.1";
 (:*******************************************************:)
 (: Test: version_declaration-006.xq          :)
 (: Written By: Pulkita Tyagi                             :)
@@ -8,5 +9,4 @@
 (:          syntax and semantics for the module          :)
 (:*******************************************************:)
 
-xquery version "1.1";
 <bib/>

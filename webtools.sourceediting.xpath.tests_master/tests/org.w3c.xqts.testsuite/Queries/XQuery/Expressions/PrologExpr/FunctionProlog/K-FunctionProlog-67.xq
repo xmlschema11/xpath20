@@ -1,12 +1,13 @@
 (:*******************************************************:)
 (: Test: K-FunctionProlog-67                             :)
 (: Written by: Frans Englich                             :)
-(: Date: 2006-10-05T18:29:39+02:00                       :)
-(: Purpose: A call to a user function where the argument in the callsite corresponding to a used argument contains a type error. :)
+(: Date: 2007-11-22T11:31:22+01:00                       :)
+(: Purpose: A function call that reminds of the range expression. :)
 (:*******************************************************:)
 
-declare function local:myFunction($usedArg)
+declare default function namespace "http://www.w3.org/2005/xquery-local-functions";
+declare function local:is() as xs:integer
 {
-	$usedArg
+	1
 };
-local:myFunction(1 + "a string")
+is() eq 1

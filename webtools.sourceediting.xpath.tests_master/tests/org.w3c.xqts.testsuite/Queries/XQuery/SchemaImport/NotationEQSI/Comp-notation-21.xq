@@ -6,4 +6,4 @@ import schema namespace myns="http://www.example.com/notation";
 declare variable $input-context external;
 (: insert-end :)
 
-fn:string($input-context//*:NOTATION1 eq $input-context//*:NOTATION2)
+fn:string(exactly-one($input-context//*:NOTATION1[1]) eq exactly-one($input-context//*:NOTATION2[1]))

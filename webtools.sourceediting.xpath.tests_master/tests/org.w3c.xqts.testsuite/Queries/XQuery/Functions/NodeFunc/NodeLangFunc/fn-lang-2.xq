@@ -6,4 +6,4 @@
 declare variable $input-context1 external;
 (: insert-end :)
 
-fn:count(fn:lang((), $input-context1/langs/para[1]))
+fn:count(fn:lang((), $input-context1/langs[1]/para[1]))

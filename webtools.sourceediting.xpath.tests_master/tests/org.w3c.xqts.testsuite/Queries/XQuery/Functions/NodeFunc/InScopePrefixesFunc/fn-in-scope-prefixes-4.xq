@@ -5,4 +5,4 @@
 declare variable $input-context1 external;
 (: insert-end :)
 
-fn:in-scope-prefixes(<anElement xmlns:p1 = "http:www.example.coom">some content</anElement>)
+fn:in-scope-prefixes(<anElement xmlns:p1 = "http://www.example.com">some content</anElement>)

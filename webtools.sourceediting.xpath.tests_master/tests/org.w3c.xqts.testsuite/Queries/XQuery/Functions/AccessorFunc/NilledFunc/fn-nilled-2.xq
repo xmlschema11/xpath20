@@ -6,4 +6,4 @@
 declare variable $input-context1 external;
 (: insert-end :)
 
-fn:count(fn:nilled($input-context1/works/employee[2]/child::text()[position()=last()]))
+fn:count(fn:nilled($input-context1/works[1]/employee[2]/child::text()[last()]))

@@ -2,4 +2,4 @@
 (: Written by: Andreas Behm :)
 (: Description: namespace default declaration does not count as attribute :)
 
-fn:count((<elem xmlns="uri"/>)/@*)
+fn:count((<elem xmlns="http://ns.example.com/uri"/>)/@*)

@@ -1,5 +1,5 @@
 (: Name: optiondeclprolog-2 :)
-(: Description: Evaluation of prolog option declaration for which namespace prefix is not defined..:)
+(: Description: Evaluation of prolog option declaration for which namespace prefix is not defined.:)
 
 declare option exq:java-class "math = java.lang.Math";
 

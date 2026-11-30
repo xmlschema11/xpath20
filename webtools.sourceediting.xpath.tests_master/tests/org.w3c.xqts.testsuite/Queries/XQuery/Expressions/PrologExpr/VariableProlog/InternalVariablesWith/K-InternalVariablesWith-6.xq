@@ -1,7 +1,7 @@
 (:*******************************************************:)
 (: Test: K-InternalVariablesWith-6                       :)
 (: Written by: Frans Englich                             :)
-(: Date: 2006-10-05T18:29:39+02:00                       :)
+(: Date: 2007-11-22T11:31:22+01:00                       :)
 (: Purpose: A prolog variable depending on a variable which is not in scope, and the variable is not used. :)
 (:*******************************************************:)
 declare variable $var1 := $var2; 

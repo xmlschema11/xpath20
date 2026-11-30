@@ -5,4 +5,4 @@
 declare variable $input-context1 external;
 (: insert-end :)
 
-fn:substring(fn:in-scope-prefixes(<anElement>Some content</anElement>),2)
+fn:substring(fn:in-scope-prefixes(<anElement>Some content</anElement>)[1],2)

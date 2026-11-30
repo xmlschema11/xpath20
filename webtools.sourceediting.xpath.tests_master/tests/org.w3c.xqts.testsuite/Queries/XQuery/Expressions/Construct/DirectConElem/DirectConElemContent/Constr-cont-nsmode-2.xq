@@ -8,4 +8,4 @@ declare copy-namespaces no-preserve, inherit;
 declare variable $input-context external;
 (: insert-end :)
 
-<y xmlns:inherit="inherit">{$input-context}</y>/x/z
+<y xmlns:inherit="http://www.example.com/inherit">{$input-context}</y>/x/z

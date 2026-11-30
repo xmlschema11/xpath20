@@ -5,4 +5,4 @@
 declare variable $input-context1 external;
 (: insert-end :)
 
-<result>{fn:idref(("id1", "nomatching"), $input-context1/IDS)}</result>
+<result>{fn:idref(("id1", "nomatching"), $input-context1/IDS[1])}</result>

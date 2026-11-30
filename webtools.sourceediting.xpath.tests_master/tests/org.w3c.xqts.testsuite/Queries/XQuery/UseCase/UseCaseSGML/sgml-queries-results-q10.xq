@@ -5,7 +5,7 @@ declare variable $input-context external;
 <result>
   {
     let $x := $input-context//xref[@xrefid = "top4"],
-        $t := $input-context//title[. << $x]
+        $t := $input-context//title[. << exactly-one($x)]
     return $t[last()]
   }
 </result> 

@@ -9,7 +9,7 @@
 declare variable $input-context external;
 (: insert-end :)
 
-declare function local:price ($i) as element()?
+declare function local:price ($i as element()) as element()?
 {
   $i/price
 };

@@ -13,6 +13,38 @@
          <a href="http://www.w3.org/XML/Query/test-suite/">XML Query Test Suite</a>.
       </p>
       
+      <h2>XQTS 1.0.3 (Sept. 2010)</h2>
+      
+      <ul>
+         <li>Added 322 test cases that correspond to the errata that were incorporated into
+            the <a href="http://www.w3.org/TR/2009/PER-xquery-20090421/">XQuery 1.0 (Second Edition) Proposed Edited Recommendation</a>.
+            Each test case contains a "reflects-resolution" element that identifies the Bug Report that is associated with its erratum.
+         </li>
+         <li>Created a catalog file (<a href="XQTSCatalogSecondEdition.xml">XQTSCatalogSecondEdition.xml</a>)
+            that reflects only the test cases that correspond to the errata
+            that were incorporated into
+            the <a href="http://www.w3.org/TR/2009/PER-xquery-20090421/">XQuery 1.0 (Second Edition) Proposed Edited Recommendation</a>.
+         </li>
+         <li>Some XQuery 1.1 test cases have been added to the test suite.
+            These test cases contain output-file or expected-error elements with attribute spec-version="1.1".
+            An output-file or expected-error element without a spec-version attribute applies to all versions of XQuery.
+            When this test suite is being used to test XQuery 1.0, a test case that contains only XQuery 1.1 results may be skipped.
+         </li>
+         <li>For the purposes of testing XQueryX 1.0, a test harness may now skip the
+            execution of a test case when:
+            <ol>
+               <li>the scenario is parse-error, or</li>
+               <li>an XQuery 1.0 expected error is XPST0003, or</li>
+               <li>the XQueryX document does not validate using the XQueryX 1.0 schema</li>
+            </ol>
+         </li>
+         <li>Added 4089 new test cases.
+            Some of these reflect the resolution of XQTS issues
+            (<a href="http://www.w3.org/Bugs/Public/buglist.cgi?query_format=advanced&product=XML+Query+Test+Suite&bug_status=RESOLVED&bug_status=VERIFIED&bug_status=CLOSED&resolution=FIXED&chfieldfrom=2006-11-21&chfieldto=2010-09-10">resolutions resulting in changes since the publication of XQTS 1.0.2</a>).            
+         </li>
+      </ul>
+      
+      
       <h2>XQTS 1.0.2 (Nov. 20, 2006)</h2>
       
       <ul>
@@ -630,137 +662,137 @@
                      <td><a href="http://www.w3.org/Bugs/Public/show_bug.cgi?id=2678">2678</a></td>
                      <td>Can't cast xs:QName to xs:QName.</td>
                   </tr>                                                                        
-               </tr>                                           
-               <tr>
-                  <td><a href="http://www.w3.org/Bugs/Public/show_bug.cgi?id=2548">2548</a></td>
-                  <td>Change namespace binding for anyAtomicType, yearMonthDuration and dayTimeDuration</td>
-               </tr>                                           
-            </table>
-         </blockquote>
-      </li>
-   </ul>
-   
-   
-   <h2>XQTS 0.8.6 (Feb. 15, 2006)</h2>
-   
-   <ul>
-      <li>Added tests for the Module Import,
-         Schema Import,
-         External Variable References with TypeDeclatation, and
-         External Variable References without TypeDeclaration features.
-         The addition of these tests required that we extend our catalog schema.
-         Our guidelines have been updated to reflect these extensions as well.
-      </li>
-      <li>An expected error element can now specify "*", indicating that any error is acceptable.
-      </li>
-      <li>
-         End of line characters have been removed from the ends of files of expected results
-         that use the Text and Fragment comparator.
-      </li>
-      <li>Tests reflect Nov. 3, 2005 XML Query CR documents.
-         <br/>Changes have been made to reflect the resolutions of the following CR issues by the XML
-         Query and XSL WGs:
-         <blockquote>
-            <table>
-               <tr>
-                  <td><a href="http://www.w3.org/Bugs/Public/show_bug.cgi?id=2681">2681</a></td>
-                  <td>Functions taking "." as default argument</td>
-               </tr>
-               <tr>
-                  <td><a href="http://www.w3.org/Bugs/Public/show_bug.cgi?id=2692">2692</a></td>
-                  <td>for $p at $p in EXP return $p</td>
-               </tr>
-               <tr>
-                  <td><a href="http://www.w3.org/Bugs/Public/show_bug.cgi?id=2462">2462</a></td>
-                  <td>Escaping URILiterals</td>
-               </tr>
-               <tr>
-                  <td><a href="http://www.w3.org/Bugs/Public/show_bug.cgi?id=2559">2559</a></td>
-                  <td>Conflicting error codes: FORG0006 vs XPTY0004</td>
-               </tr>
-               <tr>
-                  <td><a href="http://www.w3.org/Bugs/Public/show_bug.cgi?id=2460">2460</a></td>
-                  <td>XQuery error XQST0088</td>
-               </tr>
-               <tr>
-                  <td><a href="http://www.w3.org/Bugs/Public/show_bug.cgi?id=2447">2447</a></td>
-                  <td>Error codes XPST0008 and XPST0081</td>
-               </tr>                                                                                                                                                                                                                                                                                                                                                            
-            </table>
-         </blockquote>
-      </li>
-   </ul>
-   
-   
-   <h2>XQTS 0.8.4 (Jan. 4, 2006)</h2>
-   
-   <ul>
-      <li>Tests reflect Nov. 3, 2005 XML Query CR documents.</li>
-      <li>Added 450 tests.</li>
-      <li>
-         <a href="http://www.w3.org/Bugs/Public/show_bug.cgi?id=1997">Bugzilla Bug 1997</a>
-         noted that some tests require that the input document has
-         been constructed after XML Schema validation.
-         Some of these tests have been re-written to use typed values constructed in the query.
-         For others, we have added expected results for XQuery implementations that do not perform schema
-         validation.
-         Both the output-file and expected-error elements can now have an optional input-document attribute
-         that indicates whether they correspond to typed input documents or untyped input documents.
-      </li>
-   </ul>
-   
-   
-   <h2>XQTS 0.8.2 (Dec. 7, 2005)</h2>
-   
-   <ul>
-      <li>Tests reflect Nov. 3, 2005 XML Query CR documents.</li>
-      <li>Added 612 tests.</li>
-      <li><a href="http://www.w3.org/Bugs/Public/show_bug.cgi?id=2476">Bugzilla Bug 2476</a>
-         suggested that the Text comparator should require that both the actual result and the
-         expected result be wrapped in an arbitrary element and canonicalized
-         before binary comparison takes place.
-         This change was suggested because serialization allows some characters to be 
-         represented multiple ways in the output
-         ("&lt;" could be represented by "&amp;lt;", "&amp;#60;", or "&amp;#x3C;", for example) .
-         With this change, the Text comparator and the Fragment comparator
-         now perform the same comparison.</li>
-   </ul>
-   
-   <h2>XQTS 0.8.0 (Nov. 3, 2005)</h2>
-   
-   <ul>
-      <li>Tests reflect Nov. 3, 2005 XML Query CR documents.</li>
-      <li>Added 135 tests.</li>
-      <li>
-         <a href="http://www.w3.org/Bugs/Public/show_bug.cgi?id=1997">Bugzilla Bug 1997</a>
-         has noted that some tests require that the input document has
-         been constructed after XML Schema validation.
-         This issue will be addressed by the XML Query WG shortly.
-      </li>
-      <li>
-         <a href="http://www.w3.org/Bugs/Public/show_bug.cgi?id=2400">Bugzilla Bug 2400</a>
-         noted that some of the XQueryX tests were not schema valid.
-         This has been corrected.
-      </li>
-   </ul>
-   
-   <h2>XQTS 0.7.0 (Oct. 16, 2005)</h2>
-   
-   <ul>
-      <li>Tests reflect Sept. 15, 2005 XML Query WDs.</li>
-      <li>Added 1069 tests.</li>
-      <li>Added XQueryX tests.</li>
+                  
+                  <tr>
+                     <td><a href="http://www.w3.org/Bugs/Public/show_bug.cgi?id=2548">2548</a></td>
+                     <td>Change namespace binding for anyAtomicType, yearMonthDuration and dayTimeDuration</td>
+                  </tr>                                           
+               </table>
+            </blockquote>
+         </li>
+      </ul>
+      
+      
+      <h2>XQTS 0.8.6 (Feb. 15, 2006)</h2>
+      
       <ul>
-         <li>Test harnesses for XQuery should use the XQueryQueryOffsetPath and
-            XQueryFileExtension attributes in
-            the &lt;test-suite&gt; top-level element to identify the directory and file extension of XQuery tests.
-            Test harnesses for XQueryX should use the XQueryXQueryOffsetPath and
-            XQueryXFileExtension attributes instead.
-         </li>  
-         <li>Added &lt;syntax&gt; element to result document schema, requiring either XQuery or XQueryX.</li>
-         <li>In the future, there will be an XQueryX test case that corresponds to each XQuery test case that
-            is not identified as a parse error.
-            In this release, many of these XQueryX test cases are missing.
+         <li>Added tests for the Module Import,
+            Schema Import,
+            External Variable References with TypeDeclatation, and
+            External Variable References without TypeDeclaration features.
+            The addition of these tests required that we extend our catalog schema.
+            Our guidelines have been updated to reflect these extensions as well.
+         </li>
+         <li>An expected error element can now specify "*", indicating that any error is acceptable.
+         </li>
+         <li>
+            End of line characters have been removed from the ends of files of expected results
+            that use the Text and Fragment comparator.
+         </li>
+         <li>Tests reflect Nov. 3, 2005 XML Query CR documents.
+            <br/>Changes have been made to reflect the resolutions of the following CR issues by the XML
+            Query and XSL WGs:
+            <blockquote>
+               <table>
+                  <tr>
+                     <td><a href="http://www.w3.org/Bugs/Public/show_bug.cgi?id=2681">2681</a></td>
+                     <td>Functions taking "." as default argument</td>
+                  </tr>
+                  <tr>
+                     <td><a href="http://www.w3.org/Bugs/Public/show_bug.cgi?id=2692">2692</a></td>
+                     <td>for $p at $p in EXP return $p</td>
+                  </tr>
+                  <tr>
+                     <td><a href="http://www.w3.org/Bugs/Public/show_bug.cgi?id=2462">2462</a></td>
+                     <td>Escaping URILiterals</td>
+                  </tr>
+                  <tr>
+                     <td><a href="http://www.w3.org/Bugs/Public/show_bug.cgi?id=2559">2559</a></td>
+                     <td>Conflicting error codes: FORG0006 vs XPTY0004</td>
+                  </tr>
+                  <tr>
+                     <td><a href="http://www.w3.org/Bugs/Public/show_bug.cgi?id=2460">2460</a></td>
+                     <td>XQuery error XQST0088</td>
+                  </tr>
+                  <tr>
+                     <td><a href="http://www.w3.org/Bugs/Public/show_bug.cgi?id=2447">2447</a></td>
+                     <td>Error codes XPST0008 and XPST0081</td>
+                  </tr>                                                                                                                                                                                                                                                                                                                                                            
+               </table>
+            </blockquote>
+         </li>
+      </ul>
+      
+      
+      <h2>XQTS 0.8.4 (Jan. 4, 2006)</h2>
+      
+      <ul>
+         <li>Tests reflect Nov. 3, 2005 XML Query CR documents.</li>
+         <li>Added 450 tests.</li>
+         <li>
+            <a href="http://www.w3.org/Bugs/Public/show_bug.cgi?id=1997">Bugzilla Bug 1997</a>
+            noted that some tests require that the input document has
+            been constructed after XML Schema validation.
+            Some of these tests have been re-written to use typed values constructed in the query.
+            For others, we have added expected results for XQuery implementations that do not perform schema
+            validation.
+            Both the output-file and expected-error elements can now have an optional input-document attribute
+            that indicates whether they correspond to typed input documents or untyped input documents.
+         </li>
+      </ul>
+      
+      
+      <h2>XQTS 0.8.2 (Dec. 7, 2005)</h2>
+      
+      <ul>
+         <li>Tests reflect Nov. 3, 2005 XML Query CR documents.</li>
+         <li>Added 612 tests.</li>
+         <li><a href="http://www.w3.org/Bugs/Public/show_bug.cgi?id=2476">Bugzilla Bug 2476</a>
+            suggested that the Text comparator should require that both the actual result and the
+            expected result be wrapped in an arbitrary element and canonicalized
+            before binary comparison takes place.
+            This change was suggested because serialization allows some characters to be 
+            represented multiple ways in the output
+            ("&lt;" could be represented by "&amp;lt;", "&amp;#60;", or "&amp;#x3C;", for example) .
+            With this change, the Text comparator and the Fragment comparator
+            now perform the same comparison.</li>
+      </ul>
+      
+      <h2>XQTS 0.8.0 (Nov. 3, 2005)</h2>
+      
+      <ul>
+         <li>Tests reflect Nov. 3, 2005 XML Query CR documents.</li>
+         <li>Added 135 tests.</li>
+         <li>
+            <a href="http://www.w3.org/Bugs/Public/show_bug.cgi?id=1997">Bugzilla Bug 1997</a>
+            has noted that some tests require that the input document has
+            been constructed after XML Schema validation.
+            This issue will be addressed by the XML Query WG shortly.
+         </li>
+         <li>
+            <a href="http://www.w3.org/Bugs/Public/show_bug.cgi?id=2400">Bugzilla Bug 2400</a>
+            noted that some of the XQueryX tests were not schema valid.
+            This has been corrected.
+         </li>
+      </ul>
+      
+      <h2>XQTS 0.7.0 (Oct. 16, 2005)</h2>
+      
+      <ul>
+         <li>Tests reflect Sept. 15, 2005 XML Query WDs.</li>
+         <li>Added 1069 tests.</li>
+         <li>Added XQueryX tests.</li>
+         <ul>
+            <li>Test harnesses for XQuery should use the XQueryQueryOffsetPath and
+               XQueryFileExtension attributes in
+               the &lt;test-suite&gt; top-level element to identify the directory and file extension of XQuery tests.
+               Test harnesses for XQueryX should use the XQueryXQueryOffsetPath and
+               XQueryXFileExtension attributes instead.
+            </li>  
+            <li>Added &lt;syntax&gt; element to result document schema, requiring either XQuery or XQueryX.</li>
+            <li>In the future, there will be an XQueryX test case that corresponds to each XQuery test case that
+               is not identified as a parse error.
+               In this release, many of these XQueryX test cases are missing.</li>
          </ul>
          <li>Updated Implementation-defined items in the catalog.</li>
       </ul>         

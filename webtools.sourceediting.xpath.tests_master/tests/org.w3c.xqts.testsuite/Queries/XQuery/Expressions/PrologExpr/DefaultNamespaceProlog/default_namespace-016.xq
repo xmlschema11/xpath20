@@ -12,7 +12,7 @@ declare default function namespace "http://example.org";
 declare variable $input-context external;
 (: insert-end :)
 
-declare function title($a_book as element())
+declare function title($a_book as element()) as element()*
 {
 for $i in $a_book return $i/title
 };

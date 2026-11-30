@@ -1,4 +1,4 @@
-<root xmlns="http://typedecl">
+<root xmlns="http://www.example.com/typedecl">
 	<InterleaveType>
 		<integer>10</integer>
 		<decimal>20</decimal>

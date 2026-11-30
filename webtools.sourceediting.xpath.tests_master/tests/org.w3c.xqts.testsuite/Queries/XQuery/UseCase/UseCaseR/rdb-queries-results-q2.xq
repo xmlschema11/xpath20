@@ -7,7 +7,7 @@ declare variable $input-context2 external;
   {
     for $i in $input-context1//item_tuple
     let $b := $input-context2//bid_tuple[itemno = $i/itemno]
-    where contains($i/description, "Bicycle")
+    where contains(exactly-one($i/description), "Bicycle")
     order by $i/itemno
     return
         <item_tuple>

@@ -6,7 +6,7 @@ declare variable $input-context external;
   {
     for $b in $input-context//book
     where $b/publisher = "Addison-Wesley" and $b/@year > 1991
-    order by $b/title
+    order by exactly-one($b/title)
     return
         <book>
             { $b/@year }

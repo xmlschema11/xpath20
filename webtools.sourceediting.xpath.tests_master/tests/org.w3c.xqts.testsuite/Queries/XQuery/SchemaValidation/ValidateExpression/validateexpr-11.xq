@@ -9,6 +9,6 @@ import schema "http://www.w3.org/XQueryTestOrderBy";
 declare variable $input-context1 external;
 (: insert-end :)
 
-let $var := validate lax {$input-context1/DataValues/Strings}
+let $var := validate lax {exactly-one($input-context1/DataValues/Strings)}
 return
   fn:count($var/parent::node())

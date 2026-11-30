@@ -5,4 +5,4 @@
 declare variable $input-context external;
 (: insert-end :)
 
-element {fn:QName( string(($input-context//FolderName)[2]), "people" )}{ "test" }
+element {fn:QName( concat('http://www.example.com/', string(($input-context//FolderName)[2])), "people" )}{ "test" }

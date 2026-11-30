@@ -3,8 +3,8 @@
 (: and multiple embedded comments.                                                      :)
 
 (: insert-start :)
-declare(::)variable(::)$(::)local:var(::)as(::)item((:
-                :))(::)*(::)external;
+declare(::)variable(::)$(::)var(::)as(::)item((:
+                :))(::)*(::):=(::)1;
 (: insert-end :)     
            
 (::)1(::)eq(::)1

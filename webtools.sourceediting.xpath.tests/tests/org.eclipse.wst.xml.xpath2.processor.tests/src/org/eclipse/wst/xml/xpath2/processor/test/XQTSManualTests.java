@@ -19,7 +19,6 @@ import org.eclipse.wst.xml.xpath2.processor.testsuite.core.AxesTest;
 import org.eclipse.wst.xml.xpath2.processor.testsuite.core.QuantExprTest;
 import org.eclipse.wst.xml.xpath2.processor.testsuite.core.ExternalContextExprTest;
 import org.eclipse.wst.xml.xpath2.processor.testsuite.core.InternalContextExprTest;
-import org.eclipse.wst.xml.xpath2.processor.testsuite.core.SeqExprInstanceOfTest;
 import org.eclipse.wst.xml.xpath2.processor.testsuite.core.SeqExprCastableTest;
 import org.eclipse.wst.xml.xpath2.processor.testsuite.core.NameTestTest;
 import org.eclipse.wst.xml.xpath2.processor.testsuite.core.PredicatesTest;
@@ -69,7 +68,6 @@ public class XQTSManualTests {
 		suite.addTestSuite(QuantExprTest.class);
 		suite.addTestSuite(ExternalContextExprTest.class);
 		suite.addTestSuite(InternalContextExprTest.class);
-		suite.addTestSuite(SeqExprInstanceOfTest.class);
 		suite.addTestSuite(SeqExprCastableTest.class);
 		suite.addTestSuite(NameTestTest.class);
 		suite.addTestSuite(PredicatesTest.class);

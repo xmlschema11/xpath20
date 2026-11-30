@@ -5,4 +5,4 @@
 declare variable $input-context1 external;
 (: insert-end :)
 
-fn:contains(fn:in-scope-prefixes(<anElement>Some content</anElement>),"l")
+fn:contains(fn:in-scope-prefixes(<anElement>Some content</anElement>)[1],"l")

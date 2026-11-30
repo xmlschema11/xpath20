@@ -6,4 +6,4 @@ import schema namespace myns="http://www.example.com/notation";
 declare variable $input-context external;
 (: insert-end :)
 
-($input-context//*:NOTATION1 ne $input-context//*:NOTATION2) and fn:true()
+(exactly-one($input-context//*:NOTATION1[1]) ne exactly-one($input-context//*:NOTATION2[1])) and fn:true()

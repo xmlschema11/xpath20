@@ -7,5 +7,5 @@ declare namespace fs="http://www.example.com/filesystem";
 declare variable $input-context external;
 (: insert-end :)
 
-for $test as processing-instruction("filesystem") in ($input-context//fs:Folder)[1]//processing-instruction()
+for $test as processing-instruction() in ($input-context//fs:Folder)[1]//processing-instruction()
 return $test

@@ -7,4 +7,4 @@ import schema namespace ids="http://www.w3.org/XQueryTest/ididrefs";
 declare variable $input-context1 external;
 (: insert-end :)
 
-fn:count(fn:id("p1:id5", $input-context1/ids:IDS))
+fn:count(fn:id("p1:id5", $input-context1/ids:IDS[1]))

@@ -5,4 +5,4 @@
 declare variable $input-context1 external;
 (: insert-end :)
 
-fn:node-name(fn:idref("id2", $input-context1/IDS))
+fn:node-name(fn:idref("id2", $input-context1/IDS[1]))

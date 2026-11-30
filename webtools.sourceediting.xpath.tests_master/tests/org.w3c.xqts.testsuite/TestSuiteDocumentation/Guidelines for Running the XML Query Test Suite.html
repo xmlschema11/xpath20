@@ -1,5 +1,6 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-       "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
@@ -22,19 +23,19 @@ Suite</h1>
 
 <p>This document provides information to implementers who wish to run the
 XQuery Test Suite on their implementation. It includes guidelines how test
-cases can be customized in order to run on an implementation, and describes
-the process of evaluating the results. The documentation of the XML Query
-Test Suite, which defines the structure of the test cases and the catalog,
-can be found in [1]. Guidelines for submitting results to the XML Query
-Working Group can be found in [3].</p>
+cases can be customized in order to run on an implementation, and describes the
+process of evaluating the results. The documentation of the XML Query Test
+Suite, which defines the structure of the test cases and the catalog, can be
+found in [1]. Guidelines for submitting results to the XML Query Working Group
+can be found in [3].</p>
 
 <h1>Obtaining a Test Harness</h1>
 
 <p>Implementers are expected to write their own test harness that implements
 the following tasks:</p>
 <ul>
-  <li>Read test cases from the catalog, apply customization if applicable
-    (see below)</li>
+  <li>Read test cases from the catalog, apply customization if applicable (see
+    below)</li>
   <li>Execute tests, using source files specified in the catalog</li>
   <li>Use appropriate comparator to match result</li>
   <li>Produce categorization of test result (pass, fail etc., see below)</li>
@@ -45,21 +46,21 @@ in the format shown below, that can be sent to the working group.</p>
 
 <h1>Test Suite Customization</h1>
 
-<p>In order to run the test suite on an XQuery implementation, implementers
-may customize the test suite and make a number of well-defined changes to the
-test cases. All changes made to the original test suite must be documented in
-free-text form as part of the result submission. Changes beyond the ones
-listed below must be highlighted.</p>
+<p>In order to run the test suite on an XQuery implementation, implementers may
+customize the test suite and make a number of well-defined changes to the test
+cases. All changes made to the original test suite must be documented in
+free-text form as part of the result submission. Changes beyond the ones listed
+below must be highlighted.</p>
 
 <h2>Accessing Source Documents</h2>
 
-<p>XQuery supports a number of different ways to refer to source data as
-query context. Among these are the context item, external variables, the doc
+<p>XQuery supports a number of different ways to refer to source data as query
+context. Among these are the context item, external variables, the doc
 function, the collection function, implementation-defined functions, or
 parameter passing through host-language binding. Test cases that do not refer
 to any input document (i.e., the catalog does not contain any
-&#x201c;input-file&#x201d; for the &#x201c;test-case&#x201d;) do not need to
-be customized in this way.</p>
+&ldquo;input-file&rdquo; for the &ldquo;test-case&rdquo;) do not need to be
+customized in this way.</p>
 
 <p>The following example is a customizable test case:</p>
 
@@ -88,14 +89,14 @@ $input-context/child</code></pre>
 &lt;/test-case&gt;</code></pre>
 </blockquote>
 
-<p>A test harness may use any of the following customizations of the query
-that is supplied. Note that option 3 and 5 are only applicable for test cases
-that use one source document.</p>
+<p>A test harness may use any of the following customizations of the query that
+is supplied. Note that option 3 and 5 are only applicable for test cases that
+use one source document.</p>
 <ol>
-  <li>Unchanged: use external variables as indicated in the original query.
-    <p>Users of static typing may choose to transform the variable
-    declarations between insert-start and insert-end comments by adding an
-    "as document-node()" clause as illustrated below:</p>
+  <li>Unchanged: use external variables as indicated in the original query. 
+    <p>Users of static typing may choose to transform the variable declarations
+    between insert-start and insert-end comments by adding an "as
+    document-node()" clause as illustrated below:</p>
 
     <blockquote>
       <pre><code>(: Name: Axes001 :)
@@ -110,7 +111,7 @@ $input-context/child</code></pre>
   </li>
   <li>Implicit variable declaration: Remove variable declarations between
     insert-start and insert-end comments. The implementation binds the input
-    context to the variable $input-context.
+    context to the variable $input-context. 
 
     <blockquote>
       <pre><code>(: Name: Axes001 :)
@@ -121,19 +122,19 @@ $input-context/child</code></pre>
   </li>
   <li>Implicit context: Remove variable declarations between insert-start and
     insert-end comments, and replace the variable references with the context
-    item (.).
+    item (.). 
 
     <blockquote>
       <pre><code>(: Name: Axes001 :)
 (: Description: Child Element :)
 
-./child</code></pre>
+ ./child</code></pre>
     </blockquote>
   </li>
   <li>doc function: Remove variable declarations between insert-start and
     insert-end comments, and replace variable references with the
     fn:doc(someURI), where someURI is a URI that the test harness has
-    associated with the input file.
+    associated with the input file. 
 
     <blockquote>
       <pre><code>(: Name: Axes001 :)
@@ -143,8 +144,8 @@ fn:doc("TreeCompass.xml")/child</code></pre>
     </blockquote>
   </li>
   <li>Default collection function: Remove variable declarations between
-    insert-start and insert-end comments, and replace variable references
-    with fn:collection().
+    insert-start and insert-end comments, and replace variable references with
+    fn:collection(). 
 
     <blockquote>
       <pre><code>(: Name: Axes001 :)
@@ -156,7 +157,7 @@ fn:collection()/child</code></pre>
   <li>Collection function: Remove variable declarations between insert-start
     and insert-end comments, and replace variable references with
     fn:collection(someURI) , where someURI is a URI that the test harness has
-    associated with the collection identified by the input file.
+    associated with the collection identified by the input file. 
 
     <blockquote>
       <pre><code>(: Name: Axes001 :)
@@ -166,8 +167,8 @@ fn:collection("file:collection1")/child</code></pre>
     </blockquote>
   </li>
   <li>Implementation-defined function: Remove variable declarations between
-    insert-start and insert-end comments, and replace variable references
-    with an implementation-defined function resolving to the input context.
+    insert-start and insert-end comments, and replace variable references with
+    an implementation-defined function resolving to the input context. 
 
     <blockquote>
       <pre><code>(: Name: Axes001 :)
@@ -180,7 +181,7 @@ impl-fn:impl-udf("TreeCompass")/child</code></pre>
 
 <h2>Test Cases with fn:doc and fn:collection</h2>
 
-<p>Test cases that use the fn:doc and the fn:collection functions need to
+<p>Test cases that use the fn:doc and the fn:collection functions need to be
 customized with a URI that identifies the appropriate data source. The <span
 style="font-family: courier">&lt;input-URI&gt;</span> element will be used to
 identify a data source and indicates that a URI that has been constructed by
@@ -212,10 +213,10 @@ fn:doc($input-context) is fn:doc($input-context)</code></pre>
 &lt;/test-case&gt;</code></pre>
 </blockquote>
 
-<p>This test case can be customized by adding either &#x201c;as
-xs:string&#x201d; or &#x201c;as xs:anyURI&#x201d; to the external variable
-declaration. This test case can also be customized by removing the variable
-declaration and replacing the vraiable reference with a string literal:</p>
+<p>This test case can be customized by adding either &ldquo;as xs:string&rdquo;
+or &ldquo;as xs:anyURI&rdquo; to the external variable declaration. This test
+case can also be customized by removing the variable declaration and replacing
+the variable reference with a string literal:</p>
 
 <blockquote>
   <pre><code>(: Name: fn-doc-5 :)
@@ -252,8 +253,8 @@ count(fn:collection())</code></pre>
 &lt;/test-case&gt;</code></pre>
 </blockquote>
 
-<p>A test case may use &#x201c;.&#x201d; to refer to the context item. This
-can be seen in the following:</p>
+<p>A test case may use &ldquo;.&rdquo; to refer to the context item. This can
+be seen in the following:</p>
 
 <blockquote>
   <pre><code>(: Name: externalcontextitem-22 :)
@@ -262,7 +263,7 @@ can be seen in the following:</p>
 (: insert-start :)
 (: insert-end :)
 
-./works/employee[1]</code></pre>
+ ./works/employee[1]</code></pre>
 </blockquote>
 
 <p>and the corresponding catalog entry:</p>
@@ -291,19 +292,19 @@ from TreeCompass</code></pre>
 
 <h1>External Variables</h1>
 
-<p>External variable tests (with our without types) are designed to use the
-results of executing the query(s) specified by the &lt;input-query&gt;
-element, also known as the input query (please note that there could be more
-than one &lt;input-query&gt; element). The following guidelines are suggested
-to properly execute these tests.</p>
+<p>External variable tests (with or without types) are designed to use the
+results of executing the query(s) specified by the &lt;input-query&gt; element,
+also known as the input query (please note that there could be more than one
+&lt;input-query&gt; element). The following guidelines are suggested to
+properly execute these tests.</p>
 <ol>
   <li>The &lt;input-query&gt; element specifies the query name via the "name"
     attribute and a variable via the "variable" attribute.</li>
   <li>Implementors should execute the input query(s) and bind its results to
     the corresponding "variable" attribute.</li>
-  <li>The main query is specified via the &lt;query&gt; element. The main
-    query will declare one or more external variables, whose names
-    corresponds to the variables defined in the input query.</li>
+  <li>The main query is specified via the &lt;query&gt; element. The main query
+    will declare one or more external variables, whose names corresponds to the
+    variables defined in the input query.</li>
   <li>Implementors should bind the values of the variables defined in the
     input-query(s) to the variable(s) defined in the main query.</li>
   <li>The main query should then be executed.</li>
@@ -331,15 +332,15 @@ will appear within the same comments as the context item as described above.
 Special attention should be given to the following observations during the
 customization process.</p>
 <ol>
-  <li>Module import statements to be customized must have a namespace URI
-    that matches the namespace attribute of a &lt;module&gt; element in the
-    catalog file.</li>
-  <li>The same library may be imported in both the main query and the
-    imported library.</li>
+  <li>Module import statements to be customized must have a namespace URI that
+    matches the namespace attribute of a &lt;module&gt; element in the catalog
+    file.</li>
+  <li>The same library may be imported in both the main query and the imported
+    library.</li>
   <li>Multiple &lt;module&gt; elements (in the Catalog file) entries with the
-    namespace attribute set to the same value must be customized in such a
-    way that they are part of a single library module statement as
-    illustrated below.
+    namespace attribute set to the same value must be customized in such a way
+    that they are part of a single library module statement as illustrated
+    below. 
     <pre><code>Entry from Catalog file
   module namespace="http://www.w3.org/TestModules/test1"&gt;test1-lib&lt;/module&gt;
   module namespace="http://www.w3.org/TestModules/test1"&gt;test1a-lib&lt;/module&gt;
@@ -350,8 +351,8 @@ Import statement from query
 Possible customized statement
   import module namespace test1="http://www.w3.org/TestModules/test1" at "test1-lib.xq", "test1a-lib.xq";</code></pre>
   </li>
-  <li>An imported module may have a schema definition, in which case the
-    schema statement is customized using the procedure as described above</li>
+  <li>An imported module may have a schema definition, in which case the schema
+    statement is customized using the procedure as described above</li>
   <li>The "module/@FileName" attribute (in the &lt;sources&gt; area) does not
     have an extension. That extension can be found under the
     "test-suite/@XQueryFileExtension".</li>
@@ -359,12 +360,12 @@ Possible customized statement
 
 <h2>Location Hints</h2>
 
-<p>The "at" keyword specifies an optional location hint. Location Hints can
-be interpreted or disregarded in an implementation-dependent way. An
+<p>The "at" keyword specifies an optional location hint. Location Hints can be
+interpreted or disregarded in an implementation-dependent way. An
 implementation can choose to use any of the location hints, or none at all.
-Implementors testing a system that would only use one location hint may
-choose rewrite the query to use a URI to a system specific module (which has
-done the merge "by hand").</p>
+Implementors testing a system that would only use one location hint may choose
+rewrite the query to use a URI to a system specific module (which has done the
+merge "by hand").</p>
 
 <h1>Boundary-space Customization</h1>
 
@@ -381,8 +382,8 @@ However, the XQueryX test cases do not include the insert-start/insert-end
 comments surrounding external variable declaration and schema import.
 Therefore, a test harness must find the items to be customized in the XQueryX
 document using the information found in the catalog. The external variable
-declaration and variable references in the XQueryX document typically looks
-as follows:</p>
+declaration and variable references in the XQueryX document typically looks as
+follows:</p>
 
 <blockquote>
   <pre><code>&lt;xqx:varDecl&gt;
@@ -399,45 +400,60 @@ as follows:</p>
 
 <p>In order to check correctness of running a test case, the result of the
 implementation must be compared to the result provided in the test suite. The
-implementations result of the test case must be serialized and compared to
-the expected file(s) provided in the test suite. Serialization should be
-performed as described in XSLT 2.0 and XQuery 1.0 Serialization [4] with
-method="xml". The catalog defines for each test case, which of the following
-five comparators has to be applied:</p>
+implementations result of the test case must be serialized and compared to the
+expected file(s) provided in the test suite. Serialization should be performed
+as described in XSLT 2.0 and XQuery 1.0 Serialization [4] with method="xml".
+The catalog defines for each test case, which of the following five comparators
+has to be applied:</p>
 <ul>
   <li>XML: The test harness must canonicalize both, the actual result and the
-    expected result according to the &#x201c;Canonical XML&#x201d;
-    recommendation [2], which refers to a number of open-source
-    implementations. Byte-comparison can then be applied to the resulting XML
-    documents. If the test harness does this process in a different manner,
-    it must be documented.</li>
+    expected result according to the &ldquo;Canonical XML&rdquo; recommendation
+    [2], which refers to a number of open-source implementations.
+    Byte-comparison can then be applied to the resulting XML documents. If the
+    test harness does this process in a different manner, it must be
+  documented.</li>
   <li>XML fragment: For XML fragments, the same root node must be created for
-    both, implementation result and test suite result. The resulting XML can
-    be compared using XML comparison.</li>
+    both, implementation result and test suite result. The resulting XML can be
+    compared using XML comparison.</li>
   <li>Text: Same comparison as "XML fragment".</li>
   <li>Ignore: no comparison needs to be applied; the result is always true if
-    the implementation successfully executes the test case.</li>
+    the implementation successfully executes the test case. In this case there
+    is no expected file mentioned (for natural reasons), and the contents of
+    the output-file element is empty.</li>
   <li>Inspect: A human is required to make the call about correctness of the
     result according to the description in the test case.</li>
-  <li>Error: The expected result of the test case is nd error, identified as
-    an eight-character error code (e.g., XPST0003). The result of a test is
-    true, if the implementation raises an error. However, raising an error
-    because an implementation does not support the feature is not considered
-    a correct result.</li>
+  <li>Error: The expected result of the test case is an error, identified as an
+    eight-character error code (e.g., XPST0003). The result of a test is true
+    if the implementation raises an error. However, raising an error because an
+    implementation does not support the feature is not considered a correct
+    result.</li>
 </ul>
 
-<p>It is possible that a test case provides multiple expected results. In
-this case, successfully comparing the actual result to one of the provided
-expected results is a "pass".</p>
+<p>It is possible that a test case provides multiple expected results. In this
+case, successfully comparing the actual result to one of the provided expected
+results is a "pass".</p>
 
-<p>Many tests involve operations on floats/doubles and converting those
-results to strings. Even as one explicit value is given, the task force
-realizes that other values may also be acceptable. In such cases submitters
-are encouraged to submit values that may differ. The task force will
-eventually determine if such values are within the acceptable range.</p>
+<p>Many tests involve operations on floats/doubles and converting those results
+to strings. Even as one explicit value is given, the task force realizes that
+other values may also be acceptable. In such cases submitters are encouraged to
+submit values that may differ. The task force will eventually determine if such
+values are within the acceptable range.</p>
+
+<p>Some XQuery 1.1 test cases have been added to the test suite. These test
+cases contain output-file or expected-error elements with attribute
+spec-version="1.1". An output-file or expected-error element without a
+spec-version attribute applies to all versions of XQuery. When this test suite
+is being used to test XQuery 1.0, a test case that contains only XQuery 1.1
+results may be skipped.</p>
+
+<p>In <a href="http://www.w3.org/Bugs/Public/show_bug.cgi?id=9605">Bug
+9605</a>, the WGs agreed that we have been inconsistent in our treatment of
+zero and negative zero. A test harness may substitute "0" for "-0" in expected
+results of a test case before comparing them to its actual results.</p>
 
 <p>The expected files provided in the test suite are serialized forms as
-specified by XML Query Serialization, with the following parameter values:</p>
+specified by XSLT 2.0 and XQuery 1.0 Serialization, with the following
+parameter values:</p>
 
 <table border="0">
   <caption></caption>
@@ -514,14 +530,23 @@ specified by XML Query Serialization, with the following parameter values:</p>
 convert the result using the parameters above in order to perform
 byte-comparison with the provided expected results.</p>
 
+<p>For the purposes of testing XQueryX 1.0, a test harness may now skip the
+execution of a test case when:</p>
+<ol>
+  <li>the scenario is parse-error, or</li>
+  <li>an XQuery 1.0 expected error is XPST0003, or</li>
+  <li>the XQueryX document does not validate using the XQueryX 1.0 schema.</li>
+</ol>
+
+<p></p>
+
 <h1>Reference</h1>
 
 <table border="0">
   <tbody>
     <tr>
       <td valign="top">[1]</td>
-      <td><a href="../XQTSCatalog.xml">XQuery Test Suite
-      Documentation</a></td>
+      <td><a href="../XQTSCatalog.xml">XQuery Test Suite Documentation</a></td>
     </tr>
     <tr>
       <td valign="top">[2]</td>
@@ -545,12 +570,12 @@ byte-comparison with the provided expected results.</p>
 <hr />
 <address>
   <a href="http://www.w3.org/Help/Webmaster">Webmaster</a> · Last modified:
-  $Date: 2009/11/08 00:05:32 $ by $Author: dacarver $
+  $Date: 2010/07/28 17:16:36 $ by $Author: aeisenbe2 $ 
 </address>
 
 <p><a rel="Copyright"
-href="http://www.w3.org/Consortium/Legal/ipr-notice#Copyright">Copyright</a>
-© 1994-2005 <a href="http://www.w3.org/"><acronym
+href="http://www.w3.org/Consortium/Legal/ipr-notice#Copyright">Copyright</a> ©
+1994-2005 <a href="http://www.w3.org/"><acronym
 title="World Wide Web Consortium">W3C</acronym></a><sup>®</sup> (<a
 href="http://www.csail.mit.edu/"><acronym
 title="Massachusetts Institute of Technology">MIT</acronym></a>, <a
@@ -561,8 +586,8 @@ href="http://www.w3.org/Consortium/Legal/ipr-notice#Legal_Disclaimer">liability<
 <a
 href="http://www.w3.org/Consortium/Legal/ipr-notice#W3C_Trademarks">trademark</a>,
 <a rel="Copyright"
-href="http://www.w3.org/Consortium/Legal/copyright-documents">document
-use</a> and <a rel="Copyright"
+href="http://www.w3.org/Consortium/Legal/copyright-documents">document use</a>
+and <a rel="Copyright"
 href="http://www.w3.org/Consortium/Legal/copyright-software">software
 licensing</a> rules apply. Your interactions with this site are in accordance
 with our <a

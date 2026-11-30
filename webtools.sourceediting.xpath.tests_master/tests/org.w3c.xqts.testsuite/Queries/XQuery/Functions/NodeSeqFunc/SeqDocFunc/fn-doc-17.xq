@@ -6,4 +6,4 @@
 declare variable $input-context external;
 (: insert-end :)
 
-fn:doc("invalidURI<>")
+fn:doc("%gg")

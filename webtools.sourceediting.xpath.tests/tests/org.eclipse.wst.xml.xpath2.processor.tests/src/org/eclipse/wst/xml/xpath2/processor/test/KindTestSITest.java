@@ -38,7 +38,7 @@ public class KindTestSITest extends AbstractPsychoPathTest {
 		XSModel schema = getGrammar();
 
 		DynamicContext dc = setupDynamicContext(schema);
-		dc.add_namespace(null, "http://typedecl");
+		dc.add_namespace(null, "http://www.example.com/typedecl");
 		// addUserDefinedSimpleTypes(schema, dc);
 
 		String xpath = "/root/InterleaveType instance of element()";
@@ -73,7 +73,7 @@ public class KindTestSITest extends AbstractPsychoPathTest {
 		XSModel schema = getGrammar();
 
 		DynamicContext dc = setupDynamicContext(schema);
-		dc.add_namespace(null, "http://typedecl");
+		dc.add_namespace(null, "http://www.example.com/typedecl");
 		// addUserDefinedSimpleTypes(schema, dc);
 
 		String xpath = "/root/InterleaveType instance of element(InterleaveType)";
@@ -108,7 +108,7 @@ public class KindTestSITest extends AbstractPsychoPathTest {
 		XSModel schema = getGrammar();
 
 		DynamicContext dc = setupDynamicContext(schema);
-		dc.add_namespace(null, "http://typedecl");
+		dc.add_namespace(null, "http://www.example.com/typedecl");
 		// addUserDefinedSimpleTypes(schema, dc);
 
 		String xpath = "/root/InterleaveType instance of element(integer)";
@@ -146,7 +146,7 @@ public class KindTestSITest extends AbstractPsychoPathTest {
 		XSModel schema = getGrammar();
 
 		DynamicContext dc = setupDynamicContext(schema);
-		dc.add_namespace(null, "http://typedecl");
+		dc.add_namespace(null, "http://www.example.com/typedecl");
 		// addUserDefinedSimpleTypes(schema, dc);
 
 		String xpath = "/root/InterleaveType instance of element(InterleaveType, InterleaveType)";
@@ -176,7 +176,7 @@ public class KindTestSITest extends AbstractPsychoPathTest {
 		XSModel schema = getGrammar();
 
 		DynamicContext dc = setupDynamicContext(schema);
-		dc.add_namespace(null, "http://typedecl");
+		dc.add_namespace(null, "http://www.example.com/typedecl");
 		// addUserDefinedSimpleTypes(schema, dc);
 
 		String xpath = "/root/InterleaveType instance of element(InterleaveType, InterleaveType2)";

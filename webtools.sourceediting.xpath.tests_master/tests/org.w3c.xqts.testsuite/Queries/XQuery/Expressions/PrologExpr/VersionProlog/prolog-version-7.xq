@@ -17,5 +17,5 @@ declare variable $input-context external;
 (: insert-end :)
 
 for $b in $input-context//book
-stable order by xs:decimal($b/price) empty greatest
+stable order by xs:decimal($b/price[1]) empty greatest
 return $b/title

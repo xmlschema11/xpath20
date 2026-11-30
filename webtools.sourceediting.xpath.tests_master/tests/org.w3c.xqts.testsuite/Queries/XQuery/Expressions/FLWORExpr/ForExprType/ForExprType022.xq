@@ -2,7 +2,7 @@
 (: Description: FLWOR expressions with type declaration (attribute type). Simple attribute wildcard :)
 
 (: insert-start :)
-declare default element namespace "http://typedecl";
+declare default element namespace "http://www.example.com/typedecl";
 
 declare variable $input-context external;
 (: insert-end :)

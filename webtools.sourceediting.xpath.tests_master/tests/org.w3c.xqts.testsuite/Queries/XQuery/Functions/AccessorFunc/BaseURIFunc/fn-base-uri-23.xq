@@ -6,4 +6,4 @@
 declare variable $input-context1 external;
 (: insert-end :)
 
-fn:string(fn:base-uri(<anElement xml:base="http:\\example.com\\examples">Element content</anElement>))
+fn:string(fn:base-uri(<anElement xml:base="http://example.com/examples">Element content</anElement>))

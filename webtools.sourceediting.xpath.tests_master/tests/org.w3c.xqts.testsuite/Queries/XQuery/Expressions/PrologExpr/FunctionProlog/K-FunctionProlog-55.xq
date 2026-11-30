@@ -1,8 +1,8 @@
 (:*******************************************************:)
 (: Test: K-FunctionProlog-55                             :)
 (: Written by: Frans Englich                             :)
-(: Date: 2006-10-05T18:29:39+02:00                       :)
-(: Purpose: A more realistic case involving fn:error(), #3. :)
+(: Date: 2007-11-22T11:31:22+01:00                       :)
+(: Purpose: A more realistic case involving fn:error(), #2. :)
 (:*******************************************************:)
 
 declare namespace my = "http://example.com/MyNamespace/";
@@ -15,4 +15,4 @@ declare function my:error($choice, $msg as xs:string) as empty-sequence()
 	else
 		()
 };
-empty((my:error(false(), "msg"), my:error(false(), "The message")))
+my:error(false(), "msg"), my:error(true(), "The message")

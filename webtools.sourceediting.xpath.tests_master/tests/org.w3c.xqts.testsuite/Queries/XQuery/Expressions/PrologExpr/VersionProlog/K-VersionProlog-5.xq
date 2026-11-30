@@ -1,11 +1,11 @@
+		xquery version "1.0" encoding "ISO-8859";
 (:*******************************************************:)
 (: Test: K-VersionProlog-5                               :)
 (: Written by: Frans Englich                             :)
-(: Date: 2006-10-05T18:29:39+02:00                       :)
+(: Date: 2007-11-22T11:31:22+01:00                       :)
 (: Purpose: A prolog containing many different declarations. :)
 (:*******************************************************:)
 
-		xquery version "1.0" encoding "ISO-8859";
 		declare boundary-space preserve;
 		declare default collation "http://www.w3.org/2005/xpath-functions/collation/codepoint";
 		declare base-uri "http://example.com/";

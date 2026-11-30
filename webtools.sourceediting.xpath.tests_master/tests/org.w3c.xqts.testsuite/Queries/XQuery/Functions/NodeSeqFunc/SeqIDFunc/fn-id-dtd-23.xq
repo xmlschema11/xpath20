@@ -7,4 +7,4 @@ declare ordering ordered;
 declare variable $input-context1 external;
 (: insert-end :)
 
-fn:id("id1 id2", $input-context1/IDS)
+fn:id("id1 id2", $input-context1/IDS[1])

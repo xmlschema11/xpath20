@@ -6,4 +6,4 @@
 declare variable $input-context1 external;
 (: insert-end :)
 
-(fn:idref("id1", $input-context1/IDS)) is (fn:idref("id2", $input-context1/IDS))
+(fn:idref("id1", $input-context1/IDS[1])) is (fn:idref("id2", $input-context1/IDS[1]))

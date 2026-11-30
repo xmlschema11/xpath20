@@ -1,12 +1,18 @@
 (:*******************************************************:)
 (: Test: K-FunctionProlog-56                             :)
 (: Written by: Frans Englich                             :)
-(: Date: 2006-10-05T18:29:39+02:00                       :)
-(: Purpose: The type 'none' isn't available to users.    :)
+(: Date: 2007-11-22T11:31:22+01:00                       :)
+(: Purpose: A more realistic case involving fn:error(), #3. :)
 (:*******************************************************:)
 
-declare function local:error() as none
+declare namespace my = "http://example.com/MyNamespace/";
+declare variable $my:error-qname := QName("http://example.com/MyErrorNS", "my:qName");
+
+declare function my:error($choice, $msg as xs:string) as empty-sequence()
 {
-	1
+	if($choice) then
+		error($my:error-qname, concat('No luck: ', $msg))
+	else
+		()
 };
-local:error()
+empty((my:error(false(), "msg"), my:error(false(), "The message")))
