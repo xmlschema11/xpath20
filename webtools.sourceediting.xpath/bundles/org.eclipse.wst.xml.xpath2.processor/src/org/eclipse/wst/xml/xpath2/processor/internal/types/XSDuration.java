@@ -13,6 +13,10 @@
 
 package org.eclipse.wst.xml.xpath2.processor.internal.types;
 
+import java.math.BigDecimal;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 import org.eclipse.wst.xml.xpath2.processor.DynamicContext;
 import org.eclipse.wst.xml.xpath2.processor.DynamicError;
 import org.eclipse.wst.xml.xpath2.processor.ResultSequence;
@@ -31,6 +35,8 @@ import org.eclipse.wst.xml.xpath2.processor.internal.function.CmpLt;
 public class XSDuration extends CtrType implements CmpEq, CmpLt, CmpGt, Cloneable {
 
 	private static final String XS_DURATION = "xs:duration";
+	private static final Pattern LEXICAL = Pattern.compile(
+			"(-)?P(?!$)(?:(\\d+)Y)?(?:(\\d+)M)?(?:(\\d+)D)?(?:T(?!$)(?:(\\d+)H)?(?:(\\d+)M)?(?:(\\d+(?:\\.\\d*)?|\\.\\d+)S)?)?");
 	protected int _year;
 	protected int _month;
 	protected int _days;
@@ -76,12 +82,10 @@ public class XSDuration extends CtrType implements CmpEq, CmpLt, CmpGt, Cloneabl
 		}
 
 		if (_seconds >= 60) {
-			int isec = (int) _seconds;
-			double rem = _seconds - (isec);
-
-			_minutes += isec / 60;
-			_seconds = isec % 60;
-			_seconds += rem;
+			// in BigDecimal, so that the fraction of the seconds stays exact
+			BigDecimal[] minSec = BigDecimal.valueOf(_seconds).divideAndRemainder(BigDecimal.valueOf(60));
+			_minutes += minSec[0].intValue();
+			_seconds = minSec[1].doubleValue();
 		}
 		if (_minutes >= 60) {
 			_hours += _minutes / 60;
@@ -92,6 +96,9 @@ public class XSDuration extends CtrType implements CmpEq, CmpLt, CmpGt, Cloneabl
 			_hours = _hours % 24;
 		}
 
+		// a zero duration has no sign
+		if (_year == 0 && _month == 0 && _days == 0 && _hours == 0 && _minutes == 0 && _seconds == 0)
+			_negative = false;
 	}
 
 	/**
@@ -129,7 +136,7 @@ public class XSDuration extends CtrType implements CmpEq, CmpLt, CmpGt, Cloneabl
 		boolean did_something = false;
 		String tret = "";
 
-		if (negative() && !(days() == 0 && hours() == 0 && seconds() == 0))
+		if (negative())
 			ret += "-";
 
 		ret += "P";
@@ -162,14 +169,7 @@ public class XSDuration extends CtrType implements CmpEq, CmpLt, CmpGt, Cloneabl
 			did_something = true;
 		}
 		if (seconds != 0) {
-			String doubStr = (new Double(seconds).toString());
-			if (doubStr.endsWith(".0")) {
-				// string value of x.0 seconds is xS. e.g, 7.0S is converted to
-				// 7S.
-				tret += doubStr.substring(0, doubStr.indexOf(".0")) + "S";
-			} else {
-				tret += seconds + "S";
-			}
+			tret += BigDecimal.valueOf(seconds).stripTrailingZeros().toPlainString() + "S";
 			did_something = true;
 		} else if (!did_something) {
 				tret += "0S";
@@ -361,103 +361,21 @@ public class XSDuration extends CtrType implements CmpEq, CmpLt, CmpGt, Cloneabl
 	 * @return New XSDayTimeDuration representing the duration of time supplied
 	 */
 	public static XSDuration parseDTDuration(String str) {
-		boolean negative = false;
-		int years = 0;
-		int months = 0;
-		int days = 0;
-		int hours = 0;
-		int minutes = 0;
-		double seconds = 0;
-
-		// string following the P
-		String pstr = "";
-		String tstr = "";
-
-		// get the negative and pstr
-		if (str.startsWith("-P")) {
-			negative = true;
-			pstr = str.substring(2, str.length());
-		} else if (str.startsWith("P")) {
-			negative = false;
-			pstr = str.substring(1, str.length());
-		} else
+		Matcher m = LEXICAL.matcher(str);
+		if (!m.matches())
 			return null;
 
 		try {
-			int index = pstr.indexOf('Y');
-			boolean did_something = false;
-
-			if (index != -1) {
-				String digit = pstr.substring(0, index);
-				years = Integer.parseInt(digit);
-				pstr = pstr.substring(index + 1, pstr.length());
-				did_something = true;
-			}
-
-			index = pstr.indexOf('M');
-			if (index != -1) {
-				String digit = pstr.substring(0, index);
-				months = Integer.parseInt(digit);
-				pstr = pstr.substring(index + 1, pstr.length());
-				did_something = true;
-			}
-
-			// get the days
-			index = pstr.indexOf('D');
-
-			if (index == -1) {
-				if (pstr.startsWith("T")) {
-					tstr = pstr.substring(1, pstr.length());
-				}
-			} else {
-				String digit = pstr.substring(0, index);
-				days = Integer.parseInt(digit);
-				tstr = pstr.substring(index + 1, pstr.length());
-
-				if (tstr.startsWith("T")) {
-					tstr = tstr.substring(1, tstr.length());
-				} else {
-					tstr = "";
-					did_something = true;
-				}
-			}
-
-			// do the T str
-
-			// hour
-			index = tstr.indexOf('H');
-			if (index != -1) {
-				String digit = tstr.substring(0, index);
-				hours = Integer.parseInt(digit);
-				tstr = tstr.substring(index + 1, tstr.length());
-				did_something = true;
-			}
-			// minute
-			index = tstr.indexOf('M');
-			if (index != -1) {
-				String digit = tstr.substring(0, index);
-				minutes = Integer.parseInt(digit);
-				tstr = tstr.substring(index + 1, tstr.length());
-				did_something = true;
-			}
-			// seconds
-			index = tstr.indexOf('S');
-			if (index != -1) {
-				String digit = tstr.substring(0, index);
-				seconds = Double.parseDouble(digit);
-				tstr = tstr.substring(index + 1, tstr.length());
-				did_something = true;
-			}
-			if (!did_something) {
-				return null;
-			}
-
+			return new XSDuration(parse_int(m.group(2)), parse_int(m.group(3)), parse_int(m.group(4)),
+					parse_int(m.group(5)), parse_int(m.group(6)),
+					m.group(7) == null ? 0 : Double.parseDouble(m.group(7)), m.group(1) != null);
 		} catch (NumberFormatException err) {
 			return null;
 		}
+	}
 
-		return new XSDuration(years, months, days, hours, minutes, seconds,
-				negative);
+	private static int parse_int(String digits) {
+		return digits == null ? 0 : Integer.parseInt(digits);
 	}
 
 	public Object clone() throws CloneNotSupportedException {

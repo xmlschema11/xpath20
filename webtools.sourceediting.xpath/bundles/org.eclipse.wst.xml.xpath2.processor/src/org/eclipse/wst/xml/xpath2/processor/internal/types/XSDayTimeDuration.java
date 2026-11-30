@@ -18,6 +18,7 @@ package org.eclipse.wst.xml.xpath2.processor.internal.types;
 
 import java.math.BigDecimal;
 import java.util.Calendar;
+import java.util.regex.Pattern;
 
 import javax.xml.datatype.DatatypeConfigurationException;
 import javax.xml.datatype.DatatypeFactory;
@@ -46,6 +47,7 @@ public class XSDayTimeDuration extends XSDuration implements CmpEq, CmpLt,
 
 
 	private static final String XS_DAY_TIME_DURATION = "xs:dayTimeDuration";
+	private static final Pattern LEXICAL = Pattern.compile("-?P(?!$)(\\d+D)?(T(?!$)(\\d+H)?(\\d+M)?((\\d+(\\.\\d*)?|\\.\\d+)S)?)?");
 
 	/**
 	 * Initialises to the supplied parameters. If more than 24 hours is
@@ -142,6 +144,9 @@ public class XSDayTimeDuration extends XSDuration implements CmpEq, CmpLt,
 	 * @return New XSDayTimeDuration representing the duration of time supplied
 	 */
 	public static XSDuration parseDTDuration(String str) {
+		if (!LEXICAL.matcher(str).matches())
+			return null;
+
 		boolean negative = false;
 		int days = 0;
 		int hours = 0;

@@ -17,6 +17,7 @@
 package org.eclipse.wst.xml.xpath2.processor.internal.types;
 
 import java.math.BigDecimal;
+import java.util.regex.Pattern;
 
 import org.eclipse.wst.xml.xpath2.processor.DynamicContext;
 import org.eclipse.wst.xml.xpath2.processor.DynamicError;
@@ -38,6 +39,7 @@ public class XSYearMonthDuration extends XSDuration implements CmpEq, CmpLt,
 
 
 	private static final String XS_YEAR_MONTH_DURATION = "xs:yearMonthDuration";
+	private static final Pattern LEXICAL = Pattern.compile("-?P(?!$)(\\d+Y)?(\\d+M)?");
 
 	/**
 	 * Initialises using the supplied parameters. If the number of months
@@ -82,6 +84,9 @@ public class XSYearMonthDuration extends XSDuration implements CmpEq, CmpLt,
 	 *         supplied
 	 */
 	public static XSDuration parseYMDuration(String str) {
+		if (!LEXICAL.matcher(str).matches())
+			return null;
+
 		boolean negative = false;
 		int year = 0;
 		int month = 0;

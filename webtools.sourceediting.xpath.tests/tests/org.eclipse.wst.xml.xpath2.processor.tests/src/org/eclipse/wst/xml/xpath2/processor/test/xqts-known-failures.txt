@@ -95,9 +95,6 @@ K2-SeqCollectionFunc-1
 K2-SeqCollectionFunc-2
 fn-collection-3
 
-# Defect of the processor: fn:dateTime with two different timezones does not raise FORG0008
-K-DateTimeFunc-6
-
 # Defect of the processor: fn:doc with documents that have a DTD, are not in UTF-8 or are not well-formed
 K2-SeqDocFunc-7
 K2-SeqDocFunc-8
@@ -168,20 +165,6 @@ K2-NumericMod-61
 K-NumericIntegerDivide-30
 op-numeric-integer-dividedouble2args-4
 op-numeric-integer-dividefloat2args-4
-
-# Defect of the processor: lexical and canonical forms of the durations
-K-SeqExprCast-148
-K-SeqExprCast-152
-K-SeqExprCast-155
-K-SeqExprCast-157
-K-SeqExprCast-163
-K-SeqExprCast-168
-K-SeqExprCast-186
-K-SeqExprCast-197
-K-SeqExprCast-198
-K-SeqExprCast-201
-K-SeqExprCast-207
-K-SeqExprCast-211
 
 # Defect of the processor: lexical form of xs:anyURI
 K2-SeqExprCast-210
