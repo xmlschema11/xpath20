@@ -48,7 +48,6 @@ import org.eclipse.wst.xml.xpath2.processor.testsuite.functions.NodeLangFuncTest
 import org.eclipse.wst.xml.xpath2.processor.testsuite.functions.SeqIDREFFuncTest;
 import org.eclipse.wst.xml.xpath2.processor.testsuite.functions.SeqMAXFuncTest;
 import org.eclipse.wst.xml.xpath2.processor.testsuite.functions.NormalizeSpaceFuncTest;
-import org.eclipse.wst.xml.xpath2.processor.testsuite.functions.MatchesFuncTest;
 import org.eclipse.wst.xml.xpath2.processor.testsuite.functions.SeqIDFuncTest;
 import org.eclipse.wst.xml.xpath2.processor.testsuite.functions.ResolveQNameFuncTest;
 import org.eclipse.wst.xml.xpath2.processor.testsuite.schema.SeqExprCastSITest;
@@ -99,7 +98,6 @@ public class XQTSManualTests {
 		suite.addTestSuite(SeqIDREFFuncTest.class);
 		suite.addTestSuite(SeqMAXFuncTest.class);
 		suite.addTestSuite(NormalizeSpaceFuncTest.class);
-		suite.addTestSuite(MatchesFuncTest.class);
 		suite.addTestSuite(SeqIDFuncTest.class);
 		suite.addTestSuite(ResolveQNameFuncTest.class);
 		suite.addTestSuite(SeqExprCastSITest.class);

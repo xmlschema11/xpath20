@@ -9,6 +9,13 @@
 
 package org.eclipse.wst.xml.xpath2.processor.test;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.regex.PatternSyntaxException;
 
 import junit.framework.TestCase;
@@ -135,6 +142,68 @@ public class RegexTranslatorTest extends TestCase {
 		assertMatches("Q", "[a-z]", "i");
 		assertMatches("\u00C9", "\u00E9", "i");
 		assertMatches("aA", "^(a)\\1$", "i");
+	}
+
+	// The Kelvin sign is a case variant of K, but java.util.regex does not see it in a range
+	public void testCaseVariantsInRanges() {
+		assertMatches("\u212A", "[A-Z]", "i");
+		assertMatches("\u212A", "[J-L]", "i");
+		assertNotMatches("\u212A", "[^A-Z]", "i");
+		assertNotMatches("\u212A", "[A-Z-[K]]", "i");
+		assertNotMatches("\u212A", "[A-Z]", "");
+		assertMatches("\u2126", "[\u0391-\u03A9]", "i");
+		assertNotMatches("\u0130", "[A-Z]", "i");
+	}
+
+	// MISSED_CASE_VARIANTS of RegexTranslator is written by hand: newer Unicode versions may add pairs
+	public void testCaseVariantsOfThisJvm() {
+		Set<Integer> cased = new TreeSet<Integer>();
+		for (int c = 0; c <= Character.MAX_CODE_POINT; c++) {
+			int lower = Character.toLowerCase(c);
+			int upper = Character.toUpperCase(c);
+			if (lower != c || upper != c) {
+				cased.add(c);
+				cased.add(lower);
+				cased.add(upper);
+			}
+		}
+		Map<String, List<Integer>> byLower = new HashMap<String, List<Integer>>();
+		Map<String, List<Integer>> byUpper = new HashMap<String, List<Integer>>();
+		for (int c : cased) {
+			addToGroup(byLower, lowerCase(c), c);
+			addToGroup(byUpper, upperCase(c), c);
+		}
+		for (int c : cased) {
+			Set<Integer> variants = new TreeSet<Integer>(byLower.get(lowerCase(c)));
+			variants.addAll(byUpper.get(upperCase(c)));
+			variants.remove(c);
+			for (int d : variants) {
+				String range = "^[" + toString(d) + "-" + toString(d) + "]$";
+				assertTrue(String.format("U+%04X should match a range with U+%04X: add them to MISSED_CASE_VARIANTS", c, d),
+						matches(toString(c), range, "i"));
+			}
+		}
+	}
+
+	private static void addToGroup(Map<String, List<Integer>> groups, String key, int c) {
+		List<Integer> group = groups.get(key);
+		if (group == null) {
+			group = new ArrayList<Integer>();
+			groups.put(key, group);
+		}
+		group.add(c);
+	}
+
+	private static String toString(int c) {
+		return new String(Character.toChars(c));
+	}
+
+	private static String lowerCase(int c) {
+		return toString(c).toLowerCase(Locale.ROOT);
+	}
+
+	private static String upperCase(int c) {
+		return toString(c).toUpperCase(Locale.ROOT);
 	}
 
 	public void testBlocks() {
