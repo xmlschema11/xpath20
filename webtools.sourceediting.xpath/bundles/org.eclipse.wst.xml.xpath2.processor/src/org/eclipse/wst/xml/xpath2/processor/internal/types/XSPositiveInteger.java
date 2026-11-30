@@ -73,30 +73,9 @@ public class XSPositiveInteger extends XSNonNegativeInteger {
 		if (arg.empty())
 			return rs;
 
-		// the function conversion rules apply here too. Get the argument
-		// and convert it's string value to a positiveInteger.
-		AnyType aat = arg.first();
+		rs.add(new XSPositiveInteger(castInRange(arg, BigInteger.ONE, null)));
 
-		try {
-			BigInteger bigInt = new BigInteger(aat.string_value());
-			
-			// doing the range checking
-			// min value is 1
-			// max value is INF
-			BigInteger min = BigInteger.valueOf(1);
-
-			if (bigInt.compareTo(min) < 0) {
-			   // invalid input
-			   throw DynamicError.cant_cast(null);	
-			}
-			
-			rs.add(new XSPositiveInteger(bigInt));
-			
-			return rs;
-		} catch (NumberFormatException e) {
-			throw DynamicError.cant_cast(null);
-		}
-
+		return rs;
 	}
 
 }

@@ -72,29 +72,9 @@ public class XSByte extends XSShort {
 		if (arg.empty())
 			return rs;
 
-		// the function conversion rules apply here too. Get the argument
-		// and convert it's string value to a byte.
-		AnyType aat = arg.first();
+		rs.add(new XSByte(castInRange(arg, BigInteger.valueOf(-128), BigInteger.valueOf(127))));
 
-		try {
-			BigInteger bigInt = new BigInteger(aat.string_value());
-			
-			// doing the range checking
-			BigInteger min = BigInteger.valueOf(-128L);
-			BigInteger max = BigInteger.valueOf(127L);			
-
-			if (bigInt.compareTo(min) < 0 || bigInt.compareTo(max) > 0) {
-			   // invalid input
-			   throw DynamicError.cant_cast(null);	
-			}
-			
-			rs.add(new XSByte(bigInt));
-			
-			return rs;
-		} catch (NumberFormatException e) {
-			throw DynamicError.cant_cast(null);
-		}
-
+		return rs;
 	}
 
 }

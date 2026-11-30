@@ -72,29 +72,9 @@ public class XSLong extends XSInteger {
 		if (arg.empty())
 			return rs;
 
-		// the function conversion rules apply here too. Get the argument
-		// and convert it's string value to a long.
-		AnyType aat = arg.first();
+		rs.add(new XSLong(castInRange(arg, BigInteger.valueOf(Long.MIN_VALUE), BigInteger.valueOf(Long.MAX_VALUE))));
 
-		try {
-			BigInteger bigInt = new BigInteger(aat.string_value());
-			
-			// doing the range checking
-			BigInteger min = BigInteger.valueOf(-9223372036854775808L);
-			BigInteger max = BigInteger.valueOf(9223372036854775807L);			
-
-			if (bigInt.compareTo(min) < 0 || bigInt.compareTo(max) > 0) {
-			   // invalid input
-			   DynamicError.throw_type_error();	
-			}
-			
-			rs.add(new XSLong(bigInt));
-			
-			return rs;
-		} catch (NumberFormatException e) {
-			throw DynamicError.cant_cast(null);
-		}
-
+		return rs;
 	}
 
 }

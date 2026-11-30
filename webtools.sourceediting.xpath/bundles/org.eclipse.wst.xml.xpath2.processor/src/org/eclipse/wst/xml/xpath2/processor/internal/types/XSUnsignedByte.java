@@ -73,31 +73,9 @@ public class XSUnsignedByte extends XSUnsignedShort {
 		if (arg.empty())
 			return rs;
 
-		// the function conversion rules apply here too. Get the argument
-		// and convert it's string value to a unsignedByte.
-		AnyType aat = arg.first();
+		rs.add(new XSUnsignedByte(castInRange(arg, BigInteger.ZERO, BigInteger.valueOf(255))));
 
-		try {
-			BigInteger bigInt = new BigInteger(aat.string_value());
-			
-			// doing the range checking
-			// min value is 0
-			// max value is 255
-			BigInteger min = BigInteger.valueOf(0);
-			BigInteger max = BigInteger.valueOf(255L);
-
-			if (bigInt.compareTo(min) < 0 || bigInt.compareTo(max) > 0) {
-			   // invalid input
-			   throw DynamicError.cant_cast(null);	
-			}
-			
-			rs.add(new XSUnsignedByte(bigInt));
-			
-			return rs;
-		} catch (NumberFormatException e) {
-			throw DynamicError.cant_cast(null);
-		}
-
+		return rs;
 	}
 
 }

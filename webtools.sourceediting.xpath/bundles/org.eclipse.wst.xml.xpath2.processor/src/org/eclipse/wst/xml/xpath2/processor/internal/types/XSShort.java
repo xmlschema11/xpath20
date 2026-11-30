@@ -71,29 +71,9 @@ public class XSShort extends XSInt {
 		if (arg.empty())
 			return rs;
 
-		// the function conversion rules apply here too. Get the argument
-		// and convert it's string value to a short.
-		AnyType aat = arg.first();
+		rs.add(new XSShort(castInRange(arg, BigInteger.valueOf(-32768), BigInteger.valueOf(32767))));
 
-		try {
-			BigInteger bigInt = new BigInteger(aat.string_value());
-			
-			// doing the range checking
-			BigInteger min = BigInteger.valueOf(-32768L);
-			BigInteger max = BigInteger.valueOf(32767L);			
-
-			if (bigInt.compareTo(min) < 0 || bigInt.compareTo(max) > 0) {
-			   // invalid input
-			   DynamicError.throw_type_error();	
-			}
-			
-			rs.add(new XSShort(bigInt));
-			
-			return rs;
-		} catch (NumberFormatException e) {
-			throw DynamicError.cant_cast(null);
-		}
-
+		return rs;
 	}
 
 }

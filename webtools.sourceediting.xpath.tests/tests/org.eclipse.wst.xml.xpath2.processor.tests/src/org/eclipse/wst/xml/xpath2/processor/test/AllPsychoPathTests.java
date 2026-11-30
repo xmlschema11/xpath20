@@ -40,6 +40,7 @@ public class AllPsychoPathTests {
 		suite.addTestSuite(FloatDoubleTest.class);
 		suite.addTestSuite(UnorderedTest.class);
 		suite.addTestSuite(ReverseStepTest.class);
+		suite.addTestSuite(IntegerSubtypeCastTest.class);
 		//suite.addTestSuite(TestWTPDOMXPath2.class);
 		suite.addTestSuite(KindTestSITest.class);
 		//$JUnit-END$

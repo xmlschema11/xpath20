@@ -73,31 +73,9 @@ public class XSUnsignedInt extends XSUnsignedLong {
 		if (arg.empty())
 			return rs;
 
-		// the function conversion rules apply here too. Get the argument
-		// and convert it's string value to a unsignedInt.
-		AnyType aat = arg.first();
+		rs.add(new XSUnsignedInt(castInRange(arg, BigInteger.ZERO, BigInteger.valueOf(4294967295L))));
 
-		try {
-			BigInteger bigInt = new BigInteger(aat.string_value());
-			
-			// doing the range checking
-			// min value is 0
-			// max value is 4294967295
-			BigInteger min = BigInteger.valueOf(0);
-			BigInteger max = BigInteger.valueOf(4294967295L);
-
-			if (bigInt.compareTo(min) < 0 || bigInt.compareTo(max) > 0) {
-			   // invalid input
-			   throw DynamicError.cant_cast(null);	
-			}
-			
-			rs.add(new XSUnsignedInt(bigInt));
-			
-			return rs;
-		} catch (NumberFormatException e) {
-			throw DynamicError.cant_cast(null);
-		}
-
+		return rs;
 	}
 
 }

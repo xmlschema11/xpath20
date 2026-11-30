@@ -73,30 +73,9 @@ public class XSNonNegativeInteger extends XSInteger {
 		if (arg.empty())
 			return rs;
 
-		// the function conversion rules apply here too. Get the argument
-		// and convert it's string value to a nonNegativeInteger.
-		AnyType aat = arg.first();
+		rs.add(new XSNonNegativeInteger(castInRange(arg, BigInteger.ZERO, null)));
 
-		try {
-			BigInteger bigInt = new BigInteger(aat.string_value());
-			
-			// doing the range checking
-			// min value is, 0
-			// max value is INF
-			BigInteger min = BigInteger.valueOf(0L);			
-
-			if (bigInt.compareTo(min) < 0) {
-			   // invalid input
-			   throw DynamicError.cant_cast(null);	
-			}
-			
-			rs.add(new XSNonNegativeInteger(bigInt));
-			
-			return rs;
-		} catch (NumberFormatException e) {
-			throw DynamicError.cant_cast(null);
-		}
-
+		return rs;
 	}
 
 }

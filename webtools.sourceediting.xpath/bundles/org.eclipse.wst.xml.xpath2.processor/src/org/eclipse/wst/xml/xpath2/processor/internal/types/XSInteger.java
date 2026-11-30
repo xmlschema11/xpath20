@@ -139,6 +139,23 @@ public class XSInteger extends XSDecimal {
 		}
 
 	}
+
+	/**
+	 * A cast to a subtype of xs:integer is a cast to xs:integer followed by a
+	 * check of the range.
+	 * 
+	 * @param min
+	 *            the lowest value of the subtype, or null
+	 * @param max
+	 *            the highest value of the subtype, or null
+	 */
+	protected static BigInteger castInRange(ResultSequence arg, BigInteger min, BigInteger max) throws DynamicError {
+		BigInteger value = ((XSInteger) new XSInteger().constructor(arg).first()).int_value();
+		if (min != null && value.compareTo(min) < 0 || max != null && value.compareTo(max) > 0) {
+			throw DynamicError.cant_cast(null);
+		}
+		return value;
+	}
 	
 	private BigInteger castInteger(AnyType aat) {
 		if (aat instanceof XSBoolean) {
