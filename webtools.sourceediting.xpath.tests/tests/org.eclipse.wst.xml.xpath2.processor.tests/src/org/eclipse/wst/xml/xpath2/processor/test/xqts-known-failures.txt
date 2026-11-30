@@ -41,14 +41,6 @@ K-DayTimeDurationMultiply-1
 K-TimeSubtractDTD-1
 K-YearMonthDurationDivideYMD-1
 
-# Defect of the processor: canonical form of the fractional seconds
-K-SeqExprCast-346
-K-SeqExprCast-347
-K-SeqExprCast-348
-K-SeqExprCast-371
-K-SeqExprCast-372
-K-SeqExprCast-373
-
 # Defect of the processor: castable as hides the errors of its operand
 K2-SeqExprCastable-3
 K2-SeqExprCastable-4

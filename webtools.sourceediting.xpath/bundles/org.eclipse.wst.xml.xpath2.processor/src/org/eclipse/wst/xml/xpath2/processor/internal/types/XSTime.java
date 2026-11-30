@@ -234,17 +234,10 @@ Cloneable {
 		
 
 		ret += ":";
-		int isecond = (int) second();
-		double sec = second();
-
-		if ((sec - (isecond)) == 0.0)
-			ret += XSDateTime.pad_int(isecond, 2);
-		else {
-			if (sec < 10.0)
-				ret += "0" + sec;
-			else
-				ret += sec;
-		}
+		ret += XSDateTime.pad_int(_calendar.get(Calendar.SECOND), 2);
+		int ms = _calendar.get(Calendar.MILLISECOND);
+		if (ms != 0)
+			ret += "." + XSDateTime.pad_int(ms, 3).replaceFirst("0+$", "");
 
 		if (timezoned()) {
 			int hrs = _tz.hours();

@@ -484,9 +484,10 @@ Cloneable {
 		if (!set_item(cal, Calendar.SECOND, (int) t[2]))
 			return null;
 
-		double ms = t[2] - ((int) t[2]);
-		ms *= 1000;
-		if (!set_item(cal, Calendar.MILLISECOND, (int) ms))
+		// from the decimal digits, since t[2] - (int) t[2] can be just below them
+		BigDecimal sec = BigDecimal.valueOf(t[2]);
+		int ms = sec.subtract(new BigDecimal(sec.toBigInteger())).movePointRight(3).intValue();
+		if (!set_item(cal, Calendar.MILLISECOND, ms))
 			return null;
 
 		// get timezone
@@ -713,17 +714,10 @@ Cloneable {
 		ret += pad_int(adjustFortimezone.get(Calendar.MINUTE), 2);
 
 		ret += ":";
-		int isecond = (int) second();
-		double sec = second();
-
-		if ((sec - (isecond)) == 0.0)
-			ret += pad_int(isecond, 2);
-		else {
-			if (sec < 10.0)
-				ret += "0" + sec;
-			else
-				ret += sec;
-		}
+		ret += pad_int(_calendar.get(Calendar.SECOND), 2);
+		int ms = _calendar.get(Calendar.MILLISECOND);
+		if (ms != 0)
+			ret += "." + pad_int(ms, 3).replaceFirst("0+$", "");
 
 		if (timezoned()) {
 			int hrs = _tz.hours();
