@@ -473,7 +473,8 @@ public class XSDecimal extends NumericType {
 	 * @return A XSDecimal representing the closest long of the number stored.
 	 */
 	public NumericType round() {
-		BigDecimal round = _value.setScale(0, BigDecimal.ROUND_UP);
+		// half towards positive infinity
+		BigDecimal round = _value.setScale(0, _value.signum() < 0 ? BigDecimal.ROUND_HALF_DOWN : BigDecimal.ROUND_HALF_UP);
 		return new XSDecimal(round);
 	}
 

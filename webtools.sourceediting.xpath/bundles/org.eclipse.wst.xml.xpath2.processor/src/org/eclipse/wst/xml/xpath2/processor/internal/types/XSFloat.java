@@ -431,9 +431,7 @@ public class XSFloat extends NumericType {
 	 * @return A XSFloat representing the closest long of the number stored.
 	 */
 	public NumericType round() {
-		BigDecimal value = new BigDecimal(float_value());
-		BigDecimal round = value.setScale(0, BigDecimal.ROUND_HALF_UP);
-		return new XSFloat(round.floatValue());
+		return new XSFloat((float) XSDouble.round(_value.floatValue()));
 	}
 
 	/**
@@ -452,9 +450,7 @@ public class XSFloat extends NumericType {
 	 * @return A XSFloat representing the closest long of the number stored.
 	 */
 	public NumericType round_half_to_even(int precision) {
-		BigDecimal value = new BigDecimal(_value.floatValue());
-		BigDecimal round = value.setScale(precision, BigDecimal.ROUND_HALF_EVEN);
-		return new XSFloat(round.floatValue());
+		return new XSFloat((float) XSDouble.round_half_to_even(_value.floatValue(), precision));
 	}
 	
 	protected AnyType convertArg(AnyType arg) throws DynamicError {

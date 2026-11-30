@@ -325,6 +325,25 @@ public class XSInteger extends XSDecimal {
 	public NumericType abs() {
 		return new XSInteger(int_value().abs());
 	}
+
+	// the rounding functions keep an xs:integer argument an xs:integer
+
+	public NumericType ceiling() {
+		return new XSInteger(int_value());
+	}
+
+	public NumericType floor() {
+		return new XSInteger(int_value());
+	}
+
+	public NumericType round() {
+		return new XSInteger(int_value());
+	}
+
+	public NumericType round_half_to_even(int precision) {
+		BigDecimal round = new BigDecimal(int_value()).setScale(precision, BigDecimal.ROUND_HALF_EVEN);
+		return new XSInteger(round.toBigInteger());
+	}
 	
 	/*
 	 * (non-Javadoc)

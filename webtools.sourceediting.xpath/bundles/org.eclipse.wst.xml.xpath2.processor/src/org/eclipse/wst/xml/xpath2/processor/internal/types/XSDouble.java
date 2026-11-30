@@ -499,9 +499,20 @@ public class XSDouble extends NumericType {
 	 * @return A XSDouble representing the closest long of the number stored.
 	 */
 	public NumericType round() {
-		BigDecimal value = new BigDecimal(_value.doubleValue());
-		BigDecimal round = value.setScale(0, BigDecimal.ROUND_HALF_UP);
-		return new XSDouble(round.doubleValue());
+		return new XSDouble(round(_value.doubleValue()));
+	}
+
+	/**
+	 * Rounds half towards positive infinity, keeping NaN, the infinities and
+	 * the sign of zero.
+	 */
+	static double round(double x) {
+		if (Double.isNaN(x) || Double.isInfinite(x) || x == 0)
+			return x;
+		double r = Math.floor(x);
+		if (x - r >= 0.5)
+			r += 1;
+		return r == 0 && x < 0 ? -0.0 : r;
 	}
 
 	/**
@@ -523,8 +534,14 @@ public class XSDouble extends NumericType {
 	 * @return A XSDouble representing the closest long of the number stored.
 	 */
 	public NumericType round_half_to_even(int precision) {
-		BigDecimal value = new BigDecimal(_value.doubleValue());
-		BigDecimal round = value.setScale(precision, BigDecimal.ROUND_HALF_EVEN);
-		return new XSDouble(round.doubleValue());
+		return new XSDouble(round_half_to_even(_value.doubleValue(), precision));
+	}
+
+	static double round_half_to_even(double x, int precision) {
+		if (Double.isNaN(x) || Double.isInfinite(x) || x == 0)
+			return x;
+		BigDecimal round = new BigDecimal(x).setScale(precision, BigDecimal.ROUND_HALF_EVEN);
+		double r = round.doubleValue();
+		return r == 0 && x < 0 ? -0.0 : r;
 	}
 }

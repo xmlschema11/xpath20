@@ -92,6 +92,9 @@ public class FnRoundHalfToEven extends Function {
 		ResultSequence rsArg1 =  (ResultSequence) argIt.next();
 		ResultSequence rsPrecision = (ResultSequence) argIt.next();
 		
+		if (rsArg1.empty())
+			return ResultSequenceFactory.create_new();
+
 		NumericType nt = (NumericType) rsArg1.first();
 		NumericType ntPrecision = (NumericType) rsPrecision.first();
 		
