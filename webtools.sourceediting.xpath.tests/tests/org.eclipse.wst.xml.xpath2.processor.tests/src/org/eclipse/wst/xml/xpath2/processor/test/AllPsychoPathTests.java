@@ -37,6 +37,7 @@ public class AllPsychoPathTests {
 		suite.addTestSuite(DateTimeFunctionTest.class);
 		suite.addTestSuite(PrefixTest.class);
 		suite.addTestSuite(DecimalCastTest.class);
+		suite.addTestSuite(FloatDoubleTest.class);
 		//suite.addTestSuite(TestWTPDOMXPath2.class);
 		suite.addTestSuite(KindTestSITest.class);
 		//$JUnit-END$

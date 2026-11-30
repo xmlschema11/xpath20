@@ -32,7 +32,6 @@ import org.eclipse.wst.xml.xpath2.processor.testsuite.functions.StringLengthFunc
 import org.eclipse.wst.xml.xpath2.processor.testsuite.functions.NodeNumberFuncTest;
 import org.eclipse.wst.xml.xpath2.processor.testsuite.functions.InScopePrefixesFuncTest;
 import org.eclipse.wst.xml.xpath2.processor.testsuite.functions.BaseURIFuncTest;
-import org.eclipse.wst.xml.xpath2.processor.testsuite.functions.SeqDeepEqualFuncTest;
 import org.eclipse.wst.xml.xpath2.processor.testsuite.functions.NodeRootFuncTest;
 import org.eclipse.wst.xml.xpath2.processor.testsuite.functions.ContextCurrentDatetimeFuncTest;
 import org.eclipse.wst.xml.xpath2.processor.testsuite.functions.NameFuncTest;
@@ -84,7 +83,6 @@ public class XQTSManualTests {
 		suite.addTestSuite(NodeNumberFuncTest.class);
 		suite.addTestSuite(InScopePrefixesFuncTest.class);
 		suite.addTestSuite(BaseURIFuncTest.class);
-		suite.addTestSuite(SeqDeepEqualFuncTest.class);
 		suite.addTestSuite(NodeRootFuncTest.class);
 		suite.addTestSuite(ContextCurrentDatetimeFuncTest.class);
 		suite.addTestSuite(NameFuncTest.class);

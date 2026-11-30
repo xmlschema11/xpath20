@@ -150,6 +150,9 @@ public class XSDouble extends NumericType {
 				return new XSDouble(0.0E0);
 			}
 		}
+		if (aat instanceof XSFloat) {
+			return new XSDouble(((XSFloat) aat).float_value());
+		}
 		return parse_double(aat.string_value());
 		
 	}

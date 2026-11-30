@@ -216,6 +216,9 @@ public class XSFloat extends NumericType {
 	 *         otherwise
 	 */
 	public boolean eq(AnyType aa, DynamicContext context) throws DynamicError {
+		// compared with an xs:double, an xs:float is promoted to xs:double
+		if (aa instanceof XSDouble)
+			return new XSDouble(float_value()).eq(aa, context);
 		AnyType carg = convertArg(aa);
 		if (!(carg instanceof XSFloat))
 			DynamicError.throw_type_error();
@@ -247,6 +250,8 @@ public class XSFloat extends NumericType {
 	 *         one stored. False otherwise
 	 */
 	public boolean gt(AnyType arg, DynamicContext context) throws DynamicError {
+		if (arg instanceof XSDouble)
+			return new XSDouble(float_value()).gt(arg, context);
 		AnyType carg = convertArg(arg);
 		XSFloat val = (XSFloat) get_single_type(carg, XSFloat.class);
 		return float_value() > val.float_value();
@@ -261,6 +266,8 @@ public class XSFloat extends NumericType {
 	 *         one stored. False otherwise
 	 */
 	public boolean lt(AnyType arg, DynamicContext context) throws DynamicError {
+		if (arg instanceof XSDouble)
+			return new XSDouble(float_value()).lt(arg, context);
 		AnyType carg = convertArg(arg);
 		XSFloat val = (XSFloat) get_single_type(carg, XSFloat.class);
 		return float_value() < val.float_value();

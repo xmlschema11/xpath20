@@ -179,11 +179,6 @@ public class FnDeepEqual extends AbstractCollationEqualFunction {
 				NumericType numeric = (NumericType) one;
 				if (numeric.eq(two, context)) {
 					return true;
-				} else {
-					XSString value1 = new XSString(one.string_value());
-					if (value1.eq(two, context)) {
-						return true;
-					}
 				}
 			}
 			
