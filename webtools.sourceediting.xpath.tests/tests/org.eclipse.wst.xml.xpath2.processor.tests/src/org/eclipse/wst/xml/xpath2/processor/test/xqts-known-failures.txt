@@ -331,16 +331,3 @@ fn-namespace-uri-3
 
 # Defect of the processor: the root of an absent context item is an empty sequence
 K2-Axes-45
-
-# Defect of the processor: the timezone adjustment functions
-K-AdjDateTimeToTimezoneFunc-6
-K-AdjDateTimeToTimezoneFunc-11
-K-AdjDateTimeToTimezoneFunc-13
-K-AdjDateTimeToTimezoneFunc-14
-K-AdjDateTimeToTimezoneFunc-15
-K-AdjDateToTimezoneFunc-10
-K-AdjDateToTimezoneFunc-12
-K-AdjTimeToTimezoneFunc-9
-K-AdjTimeToTimezoneFunc-11
-K-AdjTimeToTimezoneFunc-13
-K-AdjTimeToTimezoneFunc-16

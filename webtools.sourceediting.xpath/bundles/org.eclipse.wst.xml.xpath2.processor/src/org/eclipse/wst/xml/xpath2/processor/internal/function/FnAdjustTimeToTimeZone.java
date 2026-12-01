@@ -13,14 +13,9 @@
 package org.eclipse.wst.xml.xpath2.processor.internal.function;
 
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Collection;
-import java.util.GregorianCalendar;
 import java.util.Iterator;
-
-import javax.xml.datatype.DatatypeConfigurationException;
-import javax.xml.datatype.DatatypeFactory;
-import javax.xml.datatype.Duration;
-import javax.xml.datatype.XMLGregorianCalendar;
 
 import org.eclipse.wst.xml.xpath2.processor.DynamicContext;
 import org.eclipse.wst.xml.xpath2.processor.DynamicError;
@@ -29,6 +24,7 @@ import org.eclipse.wst.xml.xpath2.processor.ResultSequenceFactory;
 import org.eclipse.wst.xml.xpath2.processor.internal.SeqType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.QName;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDayTimeDuration;
+import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDuration;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSTime;
 
 /**
@@ -88,51 +84,36 @@ public class FnAdjustTimeToTimeZone extends Function {
 		if (arg1.empty()) {
 			return rs;
 		}
-		ResultSequence arg2 = ResultSequenceFactory.create_new();
-		if (argiter.hasNext()) {
-			arg2 = (ResultSequence) argiter.next();
-		}
 		XSTime time = (XSTime) arg1.first();
-		XSDayTimeDuration timezone = null;
-		
-		if (arg2.empty()) {
-			if (time.timezoned()) {
-				XSTime localized = new XSTime(time.calendar(), null);
-				rs.add(localized);
-				return rs;
-			} else {
-				return arg1;
-			}
+
+		// without the second argument, the implicit timezone
+		XSDuration timezone = dc.tz();
+		if (argiter.hasNext()) {
+			ResultSequence arg2 = (ResultSequence) argiter.next();
+			timezone = arg2.empty() ? null : (XSDuration) arg2.first();
 		}
 
+		if (timezone == null) {
+			if (!time.timezoned())
+				return arg1;
+			rs.add(new XSTime(time.calendar(), null));
+			return rs;
+		}
 
-		XMLGregorianCalendar xmlCalendar = null;
-		
-		try {
-			if (time.tz() != null) {
-				xmlCalendar = DatatypeFactory.newInstance().newXMLGregorianCalendar((GregorianCalendar)time.normalizeCalendar(time.calendar(), time.tz()));
-			} else {
-				xmlCalendar = DatatypeFactory.newInstance().newXMLGregorianCalendarTime(time.hour(), time.minute(), (int)time.second(), 0);
-			}
-	
-			timezone = (XSDayTimeDuration) arg2.first();
-			if (timezone.lt(minDuration, dc) || timezone.gt(maxDuration, dc)) {
-				throw DynamicError.invalidTimezone();
-			}
-			
-			if (time.tz() == null) {
-				rs.add(new XSTime(time.calendar(), timezone));
-				return rs;
-			}
-			
-			Duration duration = DatatypeFactory.newInstance().newDuration(timezone.string_value());
-			xmlCalendar.add(duration);
-	
-			rs.add(new XSTime(xmlCalendar.toGregorianCalendar(), timezone));
-		} catch (DatatypeConfigurationException ex) {
+		if (timezone.lt(minDuration, dc) || timezone.gt(maxDuration, dc)) {
 			throw DynamicError.invalidTimezone();
 		}
 
+		if (time.tz() == null) {
+			rs.add(new XSTime(time.calendar(), timezone));
+			return rs;
+		}
+
+		Calendar adjusted = time.adjustCalendar(time.calendar(), time.tz(), timezone);
+		// times are compared on the same date
+		Calendar cal = time.calendar();
+		adjusted.set(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH));
+		rs.add(new XSTime(adjusted, timezone));
 		return rs;
 	}
 
