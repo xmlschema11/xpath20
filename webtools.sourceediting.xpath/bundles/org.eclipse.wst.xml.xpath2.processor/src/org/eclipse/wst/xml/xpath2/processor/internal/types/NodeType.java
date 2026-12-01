@@ -218,7 +218,7 @@ public abstract class NodeType extends AnyType {
 	/*
 	 * Construct the "typed value" from a "string value", given the simpleType of the node.
      */
-	protected ResultSequence getXDMTypedValue(XSTypeDefinition typeDef, ShortList itemValTypes) {
+	protected ResultSequence getXDMTypedValue(XSTypeDefinition typeDef, ShortList itemValTypes) throws DynamicError {
 		
 		ResultSequence rs = ResultSequenceFactory.create_new();
 		
@@ -237,6 +237,9 @@ public abstract class NodeType extends AnyType {
 				if (simpType != null) {
 					// element has a complexType with a simple content
 					rsSimpleContent = getTypedValueForSimpleContent(simpType, itemValTypes);
+				}
+				else if (complexTypeDefinition.getContentType() == XSComplexTypeDefinition.CONTENTTYPE_ELEMENT) {
+					throw DynamicError.no_typedvalue_for_node(null);
 				}
 				else {
 					// element has a complexType with complex content

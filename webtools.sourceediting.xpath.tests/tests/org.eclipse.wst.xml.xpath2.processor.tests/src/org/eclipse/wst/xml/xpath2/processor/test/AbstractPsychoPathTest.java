@@ -650,6 +650,17 @@ public class AbstractPsychoPathTest extends XMLTestCase {
 		assertEquals(false, result.value());
 	}
 
+	protected void assertDynamicError(String code, String xpath, DynamicContext dc, Document domDoc) throws Exception {
+		XPath path = compileXPath(dc, xpath);
+		try {
+			new DefaultEvaluator(dc, domDoc).evaluate(path);
+			fail("Expected " + code + " from '" + xpath + "'");
+		}
+		catch (DynamicError e) {
+			assertEquals(code, e.code());
+		}
+	}
+
 	@SuppressWarnings("unchecked")
 	protected <T extends AnyType> T evaluateSimpleXPath(String xpath, DynamicContext dc, Document doc, Class<T> resultClass) {
 		XPath path;

@@ -132,20 +132,6 @@ public class ElementType extends NodeType {
 		      XSTypeDefinition typeDef = typeInfo.getTypeDefinition();		   
 		      if (typeDef != null) {
 		         rs = getXDMTypedValue(typeDef, typeInfo.getItemValueTypes());
-		    	 /*catch(DynamicError err) {
-		    		if ("FOTY0012".equals(err.code())) {
-		    			// upon encountering an element-only content, perform following additional checks
-		    			if (isDescendantElementValidatedByWildCard(_value)) {
-		    			   // find the typed value, as if it were compleType 'mixed' content model
-		    			   rs.add(new XSUntypedAtomic(string_value()));
-		    			}
-		    			else {
-		    			   // this error indicates that a typed-value cannot be computed, and the dynamic error
-		    			   // FOTY0012 will be shown to the caller of XPath engine. 
-		    			   throw err;
-		    			}
-		    		}
-		    	 } */
 		      }
 		      else {
 			     rs.add(new XSUntypedAtomic(string_value()));  
@@ -155,37 +141,6 @@ public class ElementType extends NodeType {
 
 		return rs;
 	}
-
-	/*
-	 * Check if a descendant element of this element node, is validated by a wild-card.
-	 * Check the following additional conditions:
-	 * a) If validated by a 'skip' wild-card, return 'true'.
-	 * b) If validated by a 'lax' wild-card, but an element declaration for the wild-card didn't exist 
-	 *    in the schema return 'true' else return 'false'.
-	 * c) If validated by a 'strict' wild-card, return 'false'.
-	 */
-	private boolean isDescendantElementValidatedByWildCard(Element elemNode) {
-		boolean isDescElemValByWildCard = false;
-		
-		NodeList childNodes = ((PSVIElementNSImpl) elemNode).getChildNodes();
-		for (int ndIdex = 0; ndIdex < childNodes.getLength(); ndIdex++) {
-			Node node = childNodes.item(ndIdex);
-			if (node.getNodeType() == Node.ELEMENT_NODE) {
-			   PSVIElementNSImpl psviElem = (PSVIElementNSImpl)node;
-			   XSTypeDefinition elemType = psviElem.getTypeDefinition();
-			   if (elemType == null || "anyType".equals(elemType.getName()) || isDescendantElementValidatedByWildCard((Element)node)) {
-				  // this element instance was likely validated by a 'skip', or 'lax' (which didn't 
-				  // find an element declaration) wild-card. otherwise, continue checking other nodes
-				  // in this tree recursively.
-				  isDescElemValByWildCard = true;
-				  break;
-			   }
-			}			
-		}
-		
-		return isDescElemValByWildCard;
-		
-	} // isDescendantElementValidatedByWildCard
 
 	// recursively concatenate TextNode strings
 	/**

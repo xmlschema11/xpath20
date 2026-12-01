@@ -3181,6 +3181,35 @@ public class TestBugs extends AbstractPsychoPathTest {
 		assertXPathTrue("xs:untypedAtomic('1') instance of xs:anyAtomicType", dc, domDoc);
 	}
 
+	public void testTypedValueOfElementOnlyContent() throws Exception {
+		// Bug 393904
+		URL fileURL = bundle.getEntry("/bugTestFiles/bug393904_1.xml");
+		URL schemaURL = bundle.getEntry("/bugTestFiles/bug393904_1.xsd");
+		loadDOMDocument(fileURL, schemaURL);
+		DynamicContext dc = setupDynamicContext(getGrammar(schemaURL));
+
+		assertDynamicError("FOTY0012", "data(/Elem/X)", dc, domDoc);
+		assertDynamicError("FOTY0012", "/Elem/X = '22222'", dc, domDoc);
+		assertXPathTrue("data(/Elem/Y) instance of xs:untypedAtomic", dc, domDoc);
+		assertDynamicError("FOTY0012", "normalize-space(/Elem/X)", dc, domDoc);
+		assertXPathTrue("normalize-space(string(/Elem/X)) eq '2 2 2 2 2'", dc, domDoc);
+	}
+
+	public void testTypedValueOfWildcardContent() throws Exception {
+		// Bug 393904
+		URL fileURL = bundle.getEntry("/bugTestFiles/bug393904_2.xml");
+		URL schemaURL = bundle.getEntry("/bugTestFiles/bug393904_2.xsd");
+		loadDOMDocument(fileURL, schemaURL);
+		DynamicContext dc = setupDynamicContext(getGrammar(schemaURL));
+
+		// the content is element-only also when it is a skip, lax or strict wildcard
+		assertDynamicError("FOTY0012", "data(/X/Y)", dc, domDoc);
+		assertDynamicError("FOTY0012", "data(/X/Z)", dc, domDoc);
+		assertDynamicError("FOTY0012", "data(/X/U)", dc, domDoc);
+		// an element without a declaration is xs:anyType, which is mixed
+		assertXPathTrue("data(/X/Z/z1) instance of xs:untypedAtomic", dc, domDoc);
+	}
+
 	private CollationProvider createLengthCollatorProvider() {
 		return new CollationProvider() {
 			@SuppressWarnings("unchecked")
