@@ -96,8 +96,15 @@ public class FnReplace extends AbstractRegExFunction {
 		
 		try {
 			Matcher matcher = regex(pattern, flags, str1);
-			rs.add(new XSString(matcher.replaceAll(replacement)));
+			if (matcher.pattern().matcher("").find())
+				throw DynamicError.regex_match_zero_length(pattern);
+			String javaReplacement = java_replacement(replacement, matcher.groupCount());
+			if (javaReplacement == null)
+				throw new DynamicError("FORX0004", "Invalid replacement string: " + replacement);
+			rs.add(new XSString(matcher.replaceAll(javaReplacement)));
 			return rs; 
+		} catch (DynamicError ex) {
+			throw ex;
 		} catch (PatternSyntaxException ex) {
 			throw DynamicError.regex_error(ex.getMessage());
 		} catch (IllegalArgumentException ex) {
@@ -111,6 +118,26 @@ public class FnReplace extends AbstractRegExFunction {
 		} catch (Exception ex) {
 			throw new DynamicError("FORX0004", ex.getMessage());
 		}
+	}
+
+	// unlike Java, XPath accepts a backslash only before another one or a dollar,
+	// and replaces $N with "" when N <= 9 is not a group
+	private static String java_replacement(String replacement, int groups) {
+		StringBuffer sb = new StringBuffer();
+		for (int i = 0; i < replacement.length(); i++) {
+			char c = replacement.charAt(i);
+			if (c == '\\' || c == '$') {
+				char next = ++i < replacement.length() ? replacement.charAt(i) : 0;
+				if (c == '$' ? next < '0' || next > '9' : next != '\\' && next != '$')
+					return null;
+				if (c == '$' && next - '0' > groups)
+					continue;
+				sb.append(c);
+				c = next;
+			}
+			sb.append(c);
+		}
+		return sb.toString();
 	}
 
 	/**
