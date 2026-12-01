@@ -298,7 +298,20 @@ public class DefaultDynamicContext extends DefaultStaticContext implements
 	private static Comparator CODEPOINT_COMPARATOR = new Comparator() {
 		
 		public int compare(Object o1, Object o2) {
-			return ((String)o1).compareTo((String)o2);
+			String s1 = (String) o1;
+			String s2 = (String) o2;
+			int n = Math.min(s1.length(), s2.length());
+			for (int i = 0; i < n; i++) {
+				char c1 = s1.charAt(i);
+				char c2 = s2.charAt(i);
+				if (c1 != c2) {
+					// the surrogates come after U+E000 to U+FFFF in code point order
+					if (c1 >= 0xD800 && c2 >= 0xD800)
+						return (c1 < 0xE000) == (c2 < 0xE000) ? c1 - c2 : c1 < 0xE000 ? 1 : -1;
+					return c1 - c2;
+				}
+			}
+			return s1.length() - s2.length();
 		}
 	};
 	

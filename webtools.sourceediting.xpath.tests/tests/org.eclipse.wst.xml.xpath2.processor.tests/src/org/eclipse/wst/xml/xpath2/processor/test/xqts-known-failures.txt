@@ -232,8 +232,5 @@ K-NameTest-4
 K-NameTest-5
 K-NameTest-6
 
-# Defect of the processor: the comparison of strings with characters outside the BMP
-K2-StringLT-1
-
 # Defect of the processor: the root of an absent context item is an empty sequence
 K2-Axes-45
