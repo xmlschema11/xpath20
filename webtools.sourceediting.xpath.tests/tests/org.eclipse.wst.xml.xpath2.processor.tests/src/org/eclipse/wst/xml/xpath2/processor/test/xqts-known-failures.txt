@@ -43,9 +43,6 @@ K2-SeqIDFunc-12
 K2-SeqIDFunc-13
 fn-idref-dtd-12
 
-# Defect of the processor: fn:iri-to-uri
-K2-IRIToURIfunc-8
-
 # Defect of the processor: operators and comparisons with operands of types they do not accept do not raise XPTY0004
 K2-BooleanEqual-1
 K2-TimeAddDTD-1

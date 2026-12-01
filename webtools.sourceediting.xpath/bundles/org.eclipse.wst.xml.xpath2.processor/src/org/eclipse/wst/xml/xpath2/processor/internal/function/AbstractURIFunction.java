@@ -129,8 +129,11 @@ public abstract class AbstractURIFunction extends Function {
 			byte x = buffer.get(i);
 	
 			if (needs_escape(x, escape_delimiters, escape_space)) {
+				int b = x & 0xFF;
 				sb.append("%");
-				sb.append(Integer.toHexString(x & 0xFF).toUpperCase());
+				if (b < 0x10)
+					sb.append('0');
+				sb.append(Integer.toHexString(b).toUpperCase());
 			} else
 				sb.append((char)x);
 		}
