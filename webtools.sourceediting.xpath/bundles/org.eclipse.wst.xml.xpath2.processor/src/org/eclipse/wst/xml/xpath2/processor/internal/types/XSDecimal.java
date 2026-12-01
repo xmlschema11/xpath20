@@ -309,7 +309,8 @@ public class XSDecimal extends NumericType {
 				throw DynamicError.invalidType();
 			}
 		}
-		carg = constructor(carg);
+		// not constructor(), which a subtype overrides with its own range
+		carg = new XSDecimal().constructor(carg);
 		return carg;
 	}	
 

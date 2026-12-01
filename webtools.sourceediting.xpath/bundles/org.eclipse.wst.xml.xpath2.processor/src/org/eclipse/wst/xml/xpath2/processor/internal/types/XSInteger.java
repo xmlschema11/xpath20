@@ -251,7 +251,8 @@ public class XSInteger extends XSDecimal {
 				throw DynamicError.invalidType();
 			}
 		}
-		carg = constructor(carg);
+		// not constructor(), which a subtype overrides with its own range
+		carg = new XSInteger().constructor(carg);
 		return carg;
 	}	
 	

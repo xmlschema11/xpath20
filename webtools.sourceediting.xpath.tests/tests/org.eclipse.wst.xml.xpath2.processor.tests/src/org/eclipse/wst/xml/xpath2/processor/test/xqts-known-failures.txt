@@ -250,10 +250,6 @@ K-NameTest-4
 K-NameTest-5
 K-NameTest-6
 
-# Defect of the processor: the arithmetic on the subtypes of xs:integer keeps the type of an operand
-op-numeric-add-derived-2
-op-numeric-add-derived-5
-
 # Defect of the processor: fn:max and fn:min do not accept a collation argument
 K2-SeqMAXFunc-4
 K2-SeqMAXFunc-6
