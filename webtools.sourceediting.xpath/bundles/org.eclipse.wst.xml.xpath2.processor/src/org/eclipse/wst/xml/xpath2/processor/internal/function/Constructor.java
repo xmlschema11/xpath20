@@ -41,9 +41,6 @@ public class Constructor extends Function {
 		_atomic_type = aat;
 	}
 
-	// XXX IN GENRAL, I THIUNK WE NEED TO PULL SANITY CHECKING OUTSIDE!
-	// PLUS I AM NOT ATOMIZING/ETC ETC HERE!!! BAD CODE
-	// BUG XXX HACK DEATH
 	/**
 	 * Evaluate arguments.
 	 * 
@@ -57,7 +54,7 @@ public class Constructor extends Function {
 		assert args.size() >= min_arity() && args.size() <= max_arity();
 
 		// sanity checks
-		ResultSequence arg = (ResultSequence) args.iterator().next();
+		ResultSequence arg = FnData.atomize((ResultSequence) args.iterator().next());
 
 		if (arg.size() > 1)
 			DynamicError.invalidType();

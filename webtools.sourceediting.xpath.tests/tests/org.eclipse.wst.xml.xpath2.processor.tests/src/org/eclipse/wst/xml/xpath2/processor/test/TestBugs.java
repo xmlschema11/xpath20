@@ -3158,7 +3158,18 @@ public class TestBugs extends AbstractPsychoPathTest {
 	    rs = eval.evaluate(path);
 	    assertEquals(true, ((XSBoolean) rs.first()).value());
 	}
-	
+
+	public void testConstructorAtomizesNodes() throws Exception {
+		URL fileURL = bundle.getEntry("/bugTestFiles/cdata_test1.xml");
+		loadDOMDocument(fileURL);
+
+		DynamicContext dc = setupDynamicContext(getGrammar());
+
+		assertXPathTrue("xs:untypedAtomic(/) eq xs:untypedAtomic('\n  blah\n')", dc, domDoc);
+		assertXPathTrue("xs:string(/Test) eq '\n  blah\n'", dc, domDoc);
+		assertXPathTrue("empty(xs:string(/Test/missing))", dc, domDoc);
+	}
+
 	private CollationProvider createLengthCollatorProvider() {
 		return new CollationProvider() {
 			@SuppressWarnings("unchecked")
