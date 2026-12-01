@@ -624,13 +624,28 @@ public class XPathFlex implements org.eclipse.wst.xml.xpath2.processor.internal.
 	public int colno() { return yycolumn + 1; }
 
 	private Symbol symbol(int type) {
+		checkColon(type);
 		return new Symbol(type, lineno(), colno());
 	}
 	private Symbol symbol(int type, Object value) {
+		checkColon(type);
 		return new Symbol(type, lineno(), colno(), value);
 	}
 
 	private int commentLevel = 0;
+
+	// end of the previous token, and whether it was a colon
+	private int lastEnd = -1;
+	private boolean afterColon = false;
+
+	// a QName or a wildcard cannot have spaces or comments around its colon
+	private void checkColon(int type) {
+		boolean adjacent = yychar == lastEnd;
+		if ((type == XpathSym.COLON || afterColon) && !adjacent)
+			throw new JFlexError("Spaces or comments around the colon of a name at line " + lineno() + " col " + colno());
+		afterColon = type == XpathSym.COLON;
+		lastEnd = yychar + yylength();
+	}
 
 
   /**
@@ -889,6 +904,8 @@ public class XPathFlex implements org.eclipse.wst.xml.xpath2.processor.internal.
 
     while (true) {
       zzMarkedPosL = zzMarkedPos;
+
+      yychar+= zzMarkedPosL-zzStartRead;
 
       boolean zzR = false;
       for (zzCurrentPosL = zzStartRead; zzCurrentPosL < zzMarkedPosL;
