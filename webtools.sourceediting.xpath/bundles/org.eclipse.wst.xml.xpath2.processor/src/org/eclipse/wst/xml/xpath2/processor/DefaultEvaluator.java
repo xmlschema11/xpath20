@@ -927,7 +927,8 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 		try {
 			st.match(rs);
 		} catch (DynamicError err) {
-			report_error(err);
+			// a failed treat as is a dynamic error, not a type error
+			report_error(new DynamicError("XPDY0050", err.getMessage()));
 		}
 
 		return rs;

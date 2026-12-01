@@ -379,14 +379,6 @@ K-AdjTimeToTimezoneFunc-11
 K-AdjTimeToTimezoneFunc-13
 K-AdjTimeToTimezoneFunc-16
 
-# Defect of the processor: treat as raises XPTY0004 instead of XPDY0050
-K2-SeqExprTreat-1
-K-SeqExprTreat-1
-K-SeqExprTreat-2
-K-SeqExprTreat-3
-K-SeqExprTreat-4
-K-SeqExprTreat-10
-
 # Defect of the processor: unary plus and minus of an empty sequence
 K2-NumericUnaryMinus-9
 K2-NumericUnaryPlus-2
