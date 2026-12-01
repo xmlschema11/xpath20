@@ -38,7 +38,7 @@ public class FnContains extends Function {
 	 * Constructor for FnContains.
 	 */
 	public FnContains() {
-		super(new QName("contains"), 2);
+		super(new QName("contains"), 2, 3);
 	}
 
 	/**
@@ -51,7 +51,7 @@ public class FnContains extends Function {
 	 * @return Result of evaluation.
 	 */
 	public ResultSequence evaluate(Collection args) throws DynamicError {
-		return contains(args);
+		return contains(without_codepoint_collation(args, 3, dynamic_context()));
 	}
 
 	/**

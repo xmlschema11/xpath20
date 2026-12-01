@@ -257,22 +257,11 @@ K-NameTest-6
 op-numeric-add-derived-2
 op-numeric-add-derived-5
 
-# Defect of the processor: the collations: the codepoint one is not recognized and unknown ones do not raise FOCH0002
+# Defect of the processor: fn:max and fn:min do not accept a collation argument
 K2-SeqMAXFunc-4
 K2-SeqMAXFunc-6
 K2-SeqMINFunc-4
 K2-SeqMINFunc-5
-K-ContainsFunc-4
-K-ContainsFunc-5
-K-EndsWithFunc-4
-K-EndsWithFunc-5
-K-SeqDeepEqualFunc-4
-K-StartsWithFunc-4
-K-StartsWithFunc-5
-K-SubstringAfterFunc-4
-K-SubstringAfterFunc-5
-K-SubstringBeforeFunc-4
-K-SubstringBeforeFunc-5
 
 # Defect of the processor: the comparison of strings with characters outside the BMP
 K2-StringLT-1

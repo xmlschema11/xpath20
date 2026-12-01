@@ -36,7 +36,7 @@ public class FnStartsWith extends Function {
 	 * Constructor for FnStartsWith.
 	 */
 	public FnStartsWith() {
-		super(new QName("starts-with"), 2);
+		super(new QName("starts-with"), 2, 3);
 	}
 
 	/**
@@ -49,7 +49,7 @@ public class FnStartsWith extends Function {
 	 * @return Result of evaluation.
 	 */
 	public ResultSequence evaluate(Collection args) throws DynamicError {
-		return starts_with(args);
+		return starts_with(without_codepoint_collation(args, 3, dynamic_context()));
 	}
 
 	/**

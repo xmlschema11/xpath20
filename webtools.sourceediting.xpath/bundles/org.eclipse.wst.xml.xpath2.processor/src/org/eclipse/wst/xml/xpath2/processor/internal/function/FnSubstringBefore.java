@@ -38,7 +38,7 @@ public class FnSubstringBefore extends Function {
 	 * Constructor for FnSubstringBefore.
 	 */
 	public FnSubstringBefore() {
-		super(new QName("substring-before"), 2);
+		super(new QName("substring-before"), 2, 3);
 	}
 
 	/**
@@ -51,7 +51,7 @@ public class FnSubstringBefore extends Function {
 	 * @return Result of evaluation.
 	 */
 	public ResultSequence evaluate(Collection args) throws DynamicError {
-		return substring_before(args);
+		return substring_before(without_codepoint_collation(args, 3, dynamic_context()));
 	}
 
 	/**

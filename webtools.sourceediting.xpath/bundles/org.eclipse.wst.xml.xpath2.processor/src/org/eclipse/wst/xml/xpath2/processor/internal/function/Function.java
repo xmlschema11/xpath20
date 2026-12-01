@@ -332,6 +332,40 @@ public abstract class Function {
 		return _fl.dynamic_context();
 	}
 
+	/**
+	 * Checks the optional collation argument of a function that compares the
+	 * codepoints of its strings.
+	 * 
+	 * @param args
+	 *            the arguments, with the collation as the last one when there
+	 *            are max_arguments of them
+	 * @param max_arguments
+	 *            the number of the arguments with the collation
+	 * @param dc
+	 *            the dynamic context, which knows the collations
+	 * @return the arguments without the collation
+	 * @throws DynamicError
+	 *             FOCH0002 for an unknown collation, FOCH0004 for one that is
+	 *             not the codepoint collation
+	 */
+	protected static Collection without_codepoint_collation(Collection args, int max_arguments,
+			DynamicContext dc) throws DynamicError {
+		if (args.size() < max_arguments)
+			return args;
+
+		ArrayList rest = new ArrayList(args);
+		ResultSequence collation = (ResultSequence) rest.remove(rest.size() - 1);
+		if (collation.size() != 1)
+			DynamicError.invalidType();
+		String uri = collation.first().string_value();
+		if (dc.get_collation(uri) == null)
+			throw DynamicError.unsupported_collation(uri);
+		// only the codepoint collation has collation units here
+		if (!DynamicContext.CODEPOINT_COLLATION.equals(uri))
+			throw new DynamicError("FOCH0004", "The collation " + uri + " does not support collation units.");
+		return rest;
+	}
+
 	public boolean is_vararg() {
 		return _min_arity != _max_arity;
 	}

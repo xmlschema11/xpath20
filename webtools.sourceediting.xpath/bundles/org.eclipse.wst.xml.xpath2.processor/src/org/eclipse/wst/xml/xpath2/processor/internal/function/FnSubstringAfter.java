@@ -38,7 +38,7 @@ public class FnSubstringAfter extends Function {
 	 * Constructor for FnSubstringAfter.
 	 */
 	public FnSubstringAfter() {
-		super(new QName("substring-after"), 2);
+		super(new QName("substring-after"), 2, 3);
 	}
 
 	/**
@@ -51,7 +51,7 @@ public class FnSubstringAfter extends Function {
 	 * @return Result of evaluation.
 	 */
 	public ResultSequence evaluate(Collection args) throws DynamicError {
-		return substring_after(args);
+		return substring_after(without_codepoint_collation(args, 3, dynamic_context()));
 	}
 
 	/**

@@ -88,6 +88,8 @@ public class FnDeepEqual extends AbstractCollationEqualFunction {
 			if (arg3.empty())
 				DynamicError.invalidType();
 			collationURI = arg3.first().string_value();
+			if (context.get_collation(collationURI) == null)
+				throw DynamicError.unsupported_collation(collationURI);
 		}
 
 		boolean result = deep_equal(arg1, arg2, context, collationURI);

@@ -36,7 +36,7 @@ public class FnEndsWith extends Function {
 	 * Constructor for FnEndsWith.
 	 */
 	public FnEndsWith() {
-		super(new QName("ends-with"), 2);
+		super(new QName("ends-with"), 2, 3);
 	}
 
 	/**
@@ -49,7 +49,7 @@ public class FnEndsWith extends Function {
 	 * @return Result of evaluation.
 	 */
 	public ResultSequence evaluate(Collection args) throws DynamicError {
-		return ends_with(args);
+		return ends_with(without_codepoint_collation(args, 3, dynamic_context()));
 	}
 
 	/**
