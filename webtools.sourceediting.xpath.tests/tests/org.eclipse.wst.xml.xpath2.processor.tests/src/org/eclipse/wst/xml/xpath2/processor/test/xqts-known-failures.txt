@@ -19,11 +19,6 @@ Comp-notation-21
 # Defect of the processor: fn:prefix-from-QName raises an error for a prefix that is not in the static context
 K-PrefixFromQName-4
 
-# Defect of the processor: fn:collection with invalid URIs raises FODC0002 instead of FODC0004
-K2-SeqCollectionFunc-1
-K2-SeqCollectionFunc-2
-fn-collection-3
-
 # Defect of the processor: fn:doc with documents that have a DTD, are not in UTF-8 or are not well-formed
 K2-SeqDocFunc-7
 K2-SeqDocFunc-8
