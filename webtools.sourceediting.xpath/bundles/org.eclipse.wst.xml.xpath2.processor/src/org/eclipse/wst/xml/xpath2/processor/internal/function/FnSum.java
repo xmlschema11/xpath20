@@ -24,11 +24,13 @@ import org.eclipse.wst.xml.xpath2.processor.ResultSequenceFactory;
 import org.eclipse.wst.xml.xpath2.processor.internal.TypeError;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.AnyAtomicType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.AnyType;
+import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDayTimeDuration;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.QName;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDouble;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDuration;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSFloat;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSInteger;
+import org.eclipse.wst.xml.xpath2.processor.internal.types.XSYearMonthDuration;
 import org.eclipse.wst.xml.xpath2.processor.internal.utils.ScalarTypePromoter;
 import org.eclipse.wst.xml.xpath2.processor.internal.utils.TypePromoter;
 
@@ -65,6 +67,8 @@ public class FnSum extends Function {
 		AnyAtomicType zero = ZERO;
 		if (argIterator.hasNext()) {
 			ResultSequence zeroSequence = (ResultSequence)argIterator.next();
+			if (zeroSequence.empty())
+				return argSequence.empty() ? ResultSequenceFactory.create_new() : sum(argSequence, ZERO);
 			if (zeroSequence.size() != 1)
 				throw new DynamicError(TypeError.invalid_type(null));
 			if (! (zeroSequence.first() instanceof AnyAtomicType))
@@ -95,6 +99,8 @@ public class FnSum extends Function {
 		if ((AnyAtomicType)atomizedInputSeq.first() instanceof XSDuration) {
 			for (Iterator i = atomizedInputSeq.iterator(); i.hasNext();) {
 				AnyAtomicType conv = (AnyAtomicType) i.next();
+				if (!(conv instanceof XSYearMonthDuration || conv instanceof XSDayTimeDuration))
+					throw DynamicError.argument_type_error(conv.getClass());
 				if (total == null) {
 					total = (MathPlus)conv; 
 				} else {

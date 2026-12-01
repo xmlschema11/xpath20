@@ -106,11 +106,6 @@ K-ReplaceFunc-8
 # Defect of the processor: fn:resolve-uri with a relative base URI
 fn-resolve-uri-24
 
-# Defect of the processor: fn:sum of durations and of two empty sequences
-K-SeqSUMFunc-5
-fn-sum-9
-fn-sum-10
-
 # Defect of the processor: function arguments of a wrong type raise FORG0006 instead of XPTY0004
 K2-ConcatFunc-1
 K2-ConcatFunc-2
