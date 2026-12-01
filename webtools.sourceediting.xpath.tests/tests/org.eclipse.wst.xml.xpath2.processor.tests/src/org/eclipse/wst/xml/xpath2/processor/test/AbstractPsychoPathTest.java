@@ -529,6 +529,8 @@ public class AbstractPsychoPathTest extends XMLTestCase {
         LSSerializer serializer = domLS.createLSSerializer();
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
         outputText.setByteStream(outputStream);
+        // the bytes are read back as UTF-8, whatever the encoding of the document
+        outputText.setEncoding("UTF-8");
         
 		String actual = new String();
 		Iterator<NodeType> iterator = rs.iterator();
@@ -538,7 +540,14 @@ public class AbstractPsychoPathTest extends XMLTestCase {
 			if (aat instanceof NodeType) {
 				NodeType nodeType = (NodeType) aat;
 				Node node = nodeType.node_value();
-				serializer.write(node, outputText);
+				if (node.getNodeType() == Node.DOCUMENT_NODE) {
+					// a document node of XPath has no DOCTYPE
+					for (Node child = node.getFirstChild(); child != null; child = child.getNextSibling()) {
+						if (child.getNodeType() != Node.DOCUMENT_TYPE_NODE)
+							serializer.write(child, outputText);
+					}
+				} else
+					serializer.write(node, outputText);
 				queueSpace = false;
 			} else {
 				if (queueSpace) outputText.getByteStream().write(32);

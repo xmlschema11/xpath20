@@ -354,8 +354,14 @@ public class XQTSCatalogTest extends AbstractPsychoPathTest {
 	}
 
 	private static boolean sameXML(String expected, String actual) {
+		return similar("<r>" + expected + "</r>", "<r>" + actual + "</r>")
+				// as whole documents, the whitespace around the root does not count
+				|| similar(expected, actual);
+	}
+
+	private static boolean similar(String expected, String actual) {
 		try {
-			return XMLUnit.compareXML("<r>" + expected + "</r>", "<r>" + actual + "</r>").similar();
+			return XMLUnit.compareXML(expected, actual).similar();
 		} catch (Exception e) {
 			return false;
 		}
