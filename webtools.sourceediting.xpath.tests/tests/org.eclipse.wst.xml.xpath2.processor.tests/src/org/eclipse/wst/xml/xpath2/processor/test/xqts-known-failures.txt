@@ -55,16 +55,6 @@ K-NumericDivide-37
 K-NumericIntegerDivide-43
 K-NumericMod-22
 
-# Defect of the processor: durations multiplied or divided by INF, NaN or zero do not raise FODT0002 or FOCA0005
-K-DayTimeDurationDivide-6
-K-DayTimeDurationMultiply-7
-K-DayTimeDurationMultiply-8
-K-YearMonthDurationDivide-4
-K-YearMonthDurationDivide-5
-K-YearMonthDurationDivide-6
-K-YearMonthDurationMultiply-5
-K-YearMonthDurationMultiply-6
-
 # Defect of the processor: fn:QName and fn:prefix-from-QName do not check their arguments
 K-ExpandedQNameConstructFunc-6
 K-ExpandedQNameConstructFunc-7

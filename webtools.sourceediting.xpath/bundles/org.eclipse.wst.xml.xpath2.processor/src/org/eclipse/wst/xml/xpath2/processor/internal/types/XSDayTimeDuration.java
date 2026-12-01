@@ -312,6 +312,9 @@ public class XSDayTimeDuration extends XSDuration implements CmpEq, CmpLt,
 		if (val.nan()) {
 			throw DynamicError.nan();
 		}
+		if (val.infinite()) {
+			throw DynamicError.overflowUnderflow();
+		}
 
 		double res = value() * val.double_value();
 
@@ -341,7 +344,7 @@ public class XSDayTimeDuration extends XSDuration implements CmpEq, CmpLt,
 				throw DynamicError.nan();
 			}
 			
-			if (!dt.zero()) {
+			if (dt.double_value() != 0) {
 				BigDecimal ret = new BigDecimal(0);
 				
 				if (dt.infinite()) {

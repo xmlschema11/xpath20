@@ -394,7 +394,7 @@ public class XSYearMonthDuration extends XSDuration implements CmpEq, CmpLt,
 		}
 		
 		if (val.infinite()) {
-			throw DynamicError.overflowDateTime();
+			throw DynamicError.overflowUnderflow();
 		}
 		
 		int res = (int) Math.round(monthValue() * val.double_value());
@@ -420,20 +420,22 @@ public class XSYearMonthDuration extends XSDuration implements CmpEq, CmpLt,
 		if (at instanceof XSDouble) {
 			XSDouble dt = (XSDouble) at;
 
-			int ret = 0;
+			if (dt.nan())
+				throw DynamicError.nan();
+			if (dt.double_value() == 0)
+				throw DynamicError.overflowUnderflow();
 
-			if (!dt.zero())
-				ret = (int) Math.round(monthValue() / dt.double_value());
+			int ret = (int) Math.round(monthValue() / dt.double_value());
 
 			return ResultSequenceFactory.create_new(new XSYearMonthDuration(
 					ret));
 		} else if (at instanceof XSDecimal) {
 			XSDecimal dt = (XSDecimal) at;
 			
-			int ret = 0;
-			
-			if (!dt.zero())
-				ret = (int) Math.round(monthValue() / dt.getValue().doubleValue());
+			if (dt.zero())
+				throw DynamicError.overflowUnderflow();
+
+			int ret = (int) Math.round(monthValue() / dt.getValue().doubleValue());
 			
 			return ResultSequenceFactory.create_new(new XSYearMonthDuration(
 					ret));	
