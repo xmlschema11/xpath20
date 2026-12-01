@@ -15,8 +15,12 @@ package org.eclipse.wst.xml.xpath2.processor.internal.function;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.Iterator;
-import java.util.List;
+import java.util.Set;
+import java.util.StringTokenizer;
+
+import javax.xml.XMLConstants;
 
 import org.eclipse.wst.xml.xpath2.processor.DynamicContext;
 import org.eclipse.wst.xml.xpath2.processor.DynamicError;
@@ -24,17 +28,17 @@ import org.eclipse.wst.xml.xpath2.processor.ResultSequence;
 import org.eclipse.wst.xml.xpath2.processor.ResultSequenceFactory;
 import org.eclipse.wst.xml.xpath2.processor.internal.SeqType;
 import org.eclipse.wst.xml.xpath2.processor.internal.TypeError;
+import org.eclipse.wst.xml.xpath2.processor.internal.types.AnyType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.AttrType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.ElementType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.NodeType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.QName;
-import org.eclipse.wst.xml.xpath2.processor.internal.types.XSIDREF;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSString;
 import org.w3c.dom.Attr;
+import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
-import org.w3c.dom.NodeList;
 
 /**
  * Returns the sequence of element nodes that have an ID value matching the value of one
@@ -75,121 +79,70 @@ public class FnID extends Function {
 	public static ResultSequence id(Collection args, DynamicContext context) throws DynamicError {
 		Collection cargs = Function.convert_arguments(args, expected_args());
 
-		ResultSequence rs = ResultSequenceFactory.create_new();
-		
 		Iterator argIt = cargs.iterator();
 		ResultSequence idrefRS = (ResultSequence) argIt.next();
-		String[] idrefst = idrefRS.first().string_value().split(" ");
+		Set ids = new HashSet();
+		for (Iterator i = idrefRS.iterator(); i.hasNext();) {
+			StringTokenizer tokens = new StringTokenizer(((AnyType) i.next()).string_value());
+			while (tokens.hasMoreTokens())
+				ids.add(tokens.nextToken());
+		}
+		Document document = document(argIt.hasNext() ? (ResultSequence) argIt.next() : null, context);
 
-		ArrayList idrefs = createIDRefs(idrefst);
-		ResultSequence nodeArg = null;
-		NodeType nodeType = null;
-		if (argIt.hasNext()) {
-			nodeArg = (ResultSequence) argIt.next();
-			nodeType = (NodeType)nodeArg.first();
-		} else {
-			if (context.context_item() == null) {
+		ResultSequence rs = ResultSequenceFactory.create_new();
+		if (!ids.isEmpty() && document.getDocumentElement() != null)
+			find(document.getDocumentElement(), ids, rs);
+		return rs;
+	}
+
+	/**
+	 * Returns the document to search: the root of the node argument, or of
+	 * the context item when the argument is missing.
+	 */
+	static Document document(ResultSequence nodeArg, DynamicContext context) throws DynamicError {
+		AnyType item;
+		if (nodeArg == null) {
+			item = context.context_item();
+			if (item == null)
 				throw DynamicError.contextUndefined();
-			}
-			if (!(context.context_item() instanceof NodeType)) {
+			if (!(item instanceof NodeType))
 				throw new DynamicError(TypeError.invalid_type(null));
-			}
-			nodeType = (NodeType) context.context_item();
-			if (nodeType.node_value().getOwnerDocument() == null) {
-				throw DynamicError.contextUndefined();
-			}
-		}
-		
-		Node node = nodeType.node_value();
-		if (node.getOwnerDocument() == null) {
-			// W3C Test suite seems to want XPDY0002
-			throw DynamicError.contextUndefined();
-			//throw DynamicError.noContextDoc();
-		}
-		
-		if (hasIDREF(idrefs, node)) {
-			ElementType element = new ElementType((Element) node);
-			rs.add(element);
-		}
-		
-		rs = processAttributes(node, idrefs, rs);
-		rs = processChildNodes(node, idrefs, rs);
+		} else
+			item = nodeArg.first();
 
-		return rs;
+		Node node = ((NodeType) item).node_value();
+		while (true) {
+			Node parent = node.getNodeType() == Node.ATTRIBUTE_NODE ? ((Attr) node).getOwnerElement() : node.getParentNode();
+			if (parent == null)
+				break;
+			node = parent;
+		}
+		if (node.getNodeType() != Node.DOCUMENT_NODE)
+			throw DynamicError.noContextDoc();
+		return (Document) node;
 	}
-	
-	private static ArrayList createIDRefs(String[] idReftokens) {
-		ArrayList xsidRef = new ArrayList();
-		for (int i = 0; i < idReftokens.length; i++) {
-			XSIDREF idref = new XSIDREF(idReftokens[i]);
-			xsidRef.add(idref);
-		}
-		return xsidRef;
-	}
-	
-	private static ResultSequence processChildNodes(Node node, List idrefs, ResultSequence rs) {
-		if (!node.hasChildNodes()) {
-			return rs;
-		}
-		
-		NodeList nodeList = node.getChildNodes();
-		for (int nodecnt = 0; nodecnt < nodeList.getLength(); nodecnt++) {
-			Node childNode = nodeList.item(nodecnt);
-			if (childNode.getNodeType() == Node.ELEMENT_NODE && !isDuplicate(childNode, rs)) {
-				ElementType element = new ElementType((Element)childNode);
-				if (element.isID()) {
-					if (hasIDREF(idrefs, childNode)) {
-						rs.add(element);
-					}
-				} 
-				rs = processAttributes(childNode, idrefs, rs);
-				rs = processChildNodes(childNode, idrefs, rs);
-			}
-		}
-		
-		return rs;
 
+	// an ID selects only the first element that has it, in document order
+	private static void find(Element element, Set ids, ResultSequence rs) {
+		boolean found = new ElementType(element).isID() && ids.remove(element.getTextContent().trim());
+		NamedNodeMap attributes = element.getAttributes();
+		for (int i = 0; i < attributes.getLength(); i++) {
+			Attr attribute = (Attr) attributes.item(i);
+			if (isID(attribute) && ids.remove(attribute.getValue().trim()))
+				found = true;
+		}
+		if (found)
+			rs.add(new ElementType(element));
+
+		for (Node child = element.getFirstChild(); child != null && !ids.isEmpty(); child = child.getNextSibling()) {
+			if (child.getNodeType() == Node.ELEMENT_NODE)
+				find((Element) child, ids, rs);
+		}
 	}
-	
-	private static ResultSequence processAttributes(Node node, List idrefs, ResultSequence rs) {
-		if (!node.hasAttributes()) {
-			return rs;
-		}
-		
-		NamedNodeMap attributeList = node.getAttributes();
-		for (int atsub = 0; atsub < attributeList.getLength(); atsub++) {
-			Attr atNode = (Attr) attributeList.item(atsub);
-			NodeType atType = new AttrType(atNode);
-			if (atType.isID()) {
-				if (hasIDREF(idrefs, atNode)) {
-					if (!isDuplicate(node, rs)) {
-						ElementType element = new ElementType((Element)node);
-						rs.add(element);
-					}
-				}
-			}
-		}
-		return rs;
-	}
-	
-	private static boolean hasIDREF(List idrefs, Node node) {
-		for (int i = 0; i < idrefs.size(); i++) {
-			XSIDREF idref = (XSIDREF) idrefs.get(i);
-			if (idref.string_value().equals(node.getNodeValue())) {
-				return true;
-			}
-		}
-		return false;
-	}
-	
-	private static boolean isDuplicate(Node node, ResultSequence rs) {
-		Iterator it = rs.iterator();
-		while (it.hasNext()) {
-			if (it.next().equals(node)) {
-				return true;
-			}
-		}
-		return false;
+
+	private static boolean isID(Attr attribute) {
+		return new AttrType(attribute).isID()
+				|| XMLConstants.XML_NS_URI.equals(attribute.getNamespaceURI()) && "id".equals(attribute.getLocalName());
 	}
 
 	/**
