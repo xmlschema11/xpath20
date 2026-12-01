@@ -89,10 +89,6 @@ K2-IRIToURIfunc-8
 K-SeqMAXFunc-23
 K-SeqMINFunc-23
 
-# Defect of the processor: fn:number of values that are not numbers
-K-NodeNumberFunc-13
-K-NodeNumberFunc-15
-
 # Defect of the processor: fn:replace accepts invalid replacement strings
 K2-ReplaceFunc-1
 K2-ReplaceFunc-2

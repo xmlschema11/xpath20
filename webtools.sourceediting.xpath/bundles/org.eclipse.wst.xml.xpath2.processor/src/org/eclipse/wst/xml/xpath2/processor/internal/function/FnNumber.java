@@ -26,9 +26,13 @@ import org.eclipse.wst.xml.xpath2.processor.internal.TypeError;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.AnyAtomicType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.AnyType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.NodeType;
+import org.eclipse.wst.xml.xpath2.processor.internal.types.NumericType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.QName;
+import org.eclipse.wst.xml.xpath2.processor.internal.types.XSBoolean;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDouble;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSFloat;
+import org.eclipse.wst.xml.xpath2.processor.internal.types.XSString;
+import org.eclipse.wst.xml.xpath2.processor.internal.types.XSUntypedAtomic;
 
 /**
  * Returns the value indicated by $arg or, if $arg is not specified, the context
@@ -108,9 +112,14 @@ public class FnNumber extends Function {
 				  } else {
 					  return new XSDouble((double)value); 
 				  }
-			  } else {
+			  } else if (at instanceof XSBoolean) {
+				 return new XSDouble(((XSBoolean) at).value() ? 1 : 0);
+			  } else if (at instanceof NumericType || at instanceof XSString || at instanceof XSUntypedAtomic) {
 				 XSDouble d = XSDouble.parse_double(at.string_value());
 				 return d != null ? d : new XSDouble(Double.NaN);
+			  } else {
+				 // the other types cannot be cast to xs:double
+				 return new XSDouble(Double.NaN);
 			  }
 			}
 			else if (at instanceof NodeType) {
