@@ -388,9 +388,7 @@ public class XSDecimal extends NumericType {
 
 		if (val.zero())
 			throw DynamicError.div_zero(null);
-		BigInteger _ivalue = _value.toBigInteger();
-		BigInteger ival =  val.getValue().toBigInteger();
-		BigInteger result = _ivalue.divide(ival);
+		BigInteger result = _value.divideToIntegralValue(val.getValue()).toBigInteger();
 		return ResultSequenceFactory.create_new(new 
 				           XSInteger(result));
 	}
@@ -409,6 +407,9 @@ public class XSDecimal extends NumericType {
 
 		XSDecimal val = (XSDecimal) get_single_type(carg, XSDecimal.class);
 		
+		if (val.zero())
+			throw DynamicError.div_zero(null);
+
 		// BigDecimal result = _value.remainder(val.getValue());
 		BigDecimal result = remainder(_value, val.getValue()); 
 		

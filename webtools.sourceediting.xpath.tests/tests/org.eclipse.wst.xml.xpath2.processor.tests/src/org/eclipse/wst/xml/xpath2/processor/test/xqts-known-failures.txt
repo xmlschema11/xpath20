@@ -121,14 +121,6 @@ K-SeqExprCast-145
 K-SeqInsertBeforeFunc-4
 K-SeqRemoveFunc-16
 
-# Defect of the processor: idiv and mod
-K2-NumericMod-59
-K2-NumericMod-60
-K2-NumericMod-61
-K-NumericIntegerDivide-30
-op-numeric-integer-dividedouble2args-4
-op-numeric-integer-dividefloat2args-4
-
 # Defect of the processor: lexical form of xs:anyURI
 K2-SeqExprCast-210
 K2-SeqExprCast-422
@@ -322,7 +314,6 @@ K-dateTimesSubtract-6
 
 # Defect of the processor: range expressions do not check and cast their operands
 K-NumericEqual-45
-K-RangeExpr-36
 
 # Defect of the processor: spaces and comments are accepted inside a QName or a wildcard
 K2-Axes-5

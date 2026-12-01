@@ -359,11 +359,11 @@ public class XSFloat extends NumericType {
 		if (this.nan() || val.nan())
 			throw DynamicError.numeric_overflow("Dividend or divisor is NaN");
 
+		if (val.float_value() == 0)
+			throw DynamicError.div_zero(null);
+
 		if (this.infinite())
 			throw DynamicError.numeric_overflow("Dividend is infinite");
-
-		if (val.zero())
-			throw DynamicError.div_zero(null);
 
 		BigDecimal result = BigDecimal.valueOf((new Float((float_value() / 
 				                                 val.float_value()))).longValue());

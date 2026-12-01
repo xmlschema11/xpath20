@@ -427,11 +427,11 @@ public class XSDouble extends NumericType {
 		if (this.nan() || val.nan())
 			throw DynamicError.numeric_overflow("Dividend or divisor is NaN");
 
+		if (val.double_value() == 0)
+			throw DynamicError.div_zero(null);
+
 		if (this.infinite())
 			throw DynamicError.numeric_overflow("Dividend is infinite");
-
-		if (val.zero())
-			throw DynamicError.div_zero(null);
 
 		BigDecimal result = new BigDecimal((double_value() / val.double_value()));
 		return ResultSequenceFactory.create_new(new XSInteger(result.toBigInteger()));

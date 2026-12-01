@@ -302,6 +302,8 @@ public class XSInteger extends XSDecimal {
 		ResultSequence carg = convertResultSequence(arg);
 
 		XSInteger val = (XSInteger) get_single_type(carg, XSInteger.class);
+		if (val.zero())
+			throw DynamicError.div_zero(null);
 		BigInteger result = int_value().remainder(val.int_value()); 
 		
 		return ResultSequenceFactory.create_new(new XSInteger(result));
