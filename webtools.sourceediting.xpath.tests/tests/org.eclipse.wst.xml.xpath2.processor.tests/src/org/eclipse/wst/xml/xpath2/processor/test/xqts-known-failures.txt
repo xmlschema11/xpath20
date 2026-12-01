@@ -111,20 +111,6 @@ K-SeqExprCast-145
 K-SeqInsertBeforeFunc-4
 K-SeqRemoveFunc-16
 
-# Defect of the processor: lexical forms of xs:dateTime and xs:time: hour 24 and timezones
-K2-SeqExprCast-448
-K2-SeqExprCast-449
-K2-SeqExprCast-450
-K2-SeqExprCast-451
-K2-SeqExprCast-452
-K2-SeqExprCast-454
-K2-SeqExprCast-455
-K-SeqExprCast-315
-K-SeqExprCast-316
-K-SeqExprCast-350
-K-SeqExprCast-351
-K-SeqExprCast-352
-
 # Defect of the processor: operators and comparisons with operands of types they do not accept do not raise XPTY0004
 K2-BooleanEqual-1
 K2-TimeAddDTD-1
@@ -347,7 +333,6 @@ fn-namespace-uri-3
 K2-Axes-45
 
 # Defect of the processor: the timezone adjustment functions
-K2-AdjDateTimeToTimezoneFunc-1
 K-AdjDateTimeToTimezoneFunc-6
 K-AdjDateTimeToTimezoneFunc-11
 K-AdjDateTimeToTimezoneFunc-13

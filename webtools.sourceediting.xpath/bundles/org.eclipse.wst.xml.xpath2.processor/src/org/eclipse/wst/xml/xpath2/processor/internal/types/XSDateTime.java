@@ -309,9 +309,9 @@ Cloneable {
 
 		ret[2] = Double.parseDouble(token);
 
-		if (ret[0] == 24.0) {
-			ret[0] = 00.0;
-		}
+		// 24:00:00 is the only time with the hour 24
+		if (ret[0] == 24.0 && (ret[1] != 0 || ret[2] != 0))
+			return null;
 
 		// XXX sanity check args...
 		return ret;
@@ -341,6 +341,8 @@ Cloneable {
 		if (str.equals("Z")) {
 			return ret;
 		}
+		if (!str.matches("[+-][0-9]{2}:[0-9]{2}"))
+			return null;
 
 		// get initial plus/minus
 		if (str.startsWith("+"))
@@ -475,7 +477,8 @@ Cloneable {
 		if (t == null)
 			return null;
 
-		if (!set_item(cal, Calendar.HOUR_OF_DAY, (int) t[0]))
+		boolean end_of_day = t[0] == 24.0;
+		if (!set_item(cal, Calendar.HOUR_OF_DAY, end_of_day ? 0 : (int) t[0]))
 			return null;
 
 		if (!set_item(cal, Calendar.MINUTE, (int) t[1]))
@@ -489,6 +492,9 @@ Cloneable {
 		int ms = sec.subtract(new BigDecimal(sec.toBigInteger())).movePointRight(3).intValue();
 		if (!set_item(cal, Calendar.MILLISECOND, ms))
 			return null;
+		// 24:00:00 is the first instant of the next day
+		if (end_of_day)
+			cal.add(Calendar.DAY_OF_MONTH, 1);
 
 		// get timezone
 		int tz[] = null;
