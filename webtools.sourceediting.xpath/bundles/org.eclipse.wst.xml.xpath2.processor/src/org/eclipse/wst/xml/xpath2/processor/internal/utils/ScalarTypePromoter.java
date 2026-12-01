@@ -20,18 +20,24 @@ public class ScalarTypePromoter extends NumericTypePromoter {
 	protected boolean checkCombination(Class newType) {
 
 		Class targetType = getTargetType();
-		if (targetType == XSDayTimeDuration.class || targetType == XSYearMonthDuration.class) {
+		// a duration can only be added to a duration of the same type
+		if (is_summable_duration(targetType) || is_summable_duration(newType)) {
 			return targetType == newType;	
 		}
 		return super.checkCombination(newType);
 	}
 
 	protected Class substitute(Class typeToConsider) {
-		if (typeToConsider == XSDayTimeDuration.class || typeToConsider == XSYearMonthDuration.class) {
+		if (is_summable_duration(typeToConsider)) {
 			return typeToConsider;
 		}
 
 		return super.substitute(typeToConsider);
+	}
+
+	// xs:duration itself cannot be summed, only its two subtypes
+	private static boolean is_summable_duration(Class type) {
+		return type == XSDayTimeDuration.class || type == XSYearMonthDuration.class;
 	}
 	
 }

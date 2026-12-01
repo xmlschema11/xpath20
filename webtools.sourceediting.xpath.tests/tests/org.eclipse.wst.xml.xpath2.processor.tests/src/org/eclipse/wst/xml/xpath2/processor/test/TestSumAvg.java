@@ -47,6 +47,11 @@ public class TestSumAvg extends AbstractPsychoPathTest {
 		assertDynamicError("avg( ('a', 1.2, 1) )", "FORG0006");
 		assertDynamicError("sum( (xs:dayTimeDuration('P1DT2H'), 123) )", "FORG0006");
 		assertDynamicError("avg( (xs:dayTimeDuration('P1DT2H'), 123) )", "FORG0006");
+		assertDynamicError("sum( (123, xs:dayTimeDuration('P1DT2H')) )", "FORG0006");
+		assertDynamicError("avg( (123, xs:yearMonthDuration('P1Y')) )", "FORG0006");
+		assertDynamicError("sum( (xs:yearMonthDuration('P1Y'), xs:dayTimeDuration('P1D')) )", "FORG0006");
+		assertDynamicError("sum( xs:duration('P1D') )", "FORG0006");
+		assertDynamicError("avg( (xs:duration('P1D'), xs:duration('P2D')) )", "FORG0006");
 		
 		assertDynamicError("sum( (xs:untypedAtomic('1'), 1.2, '2.1') )", "FORG0006");
 		assertDynamicError("avg( (xs:untypedAtomic('1'), 1.2, '2.1') )", "FORG0006");
