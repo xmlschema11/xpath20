@@ -102,7 +102,11 @@ public class FnMin extends Function {
 	private static boolean less(AnyType a, AnyType b, String collation, DynamicContext context) throws DynamicError {
 		if (a instanceof XSString && b instanceof XSString)
 			return FnCompare.compare_string(collation, (XSString) a, (XSString) b, context).signum() < 0;
-		return ((CmpLt) a).lt(b, context);
+		try {
+			return ((CmpLt) a).lt(b, context);
+		} catch (DynamicError e) {
+			throw argument_error(e, a);
+		}
 	}
 
 }

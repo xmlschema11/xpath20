@@ -258,7 +258,7 @@ public class XSDouble extends NumericType {
 		ResultSequence crs = constructor(rs);
 		
 		if (crs.empty()) {
-			throw DynamicError.throw_type_error();
+			throw DynamicError.invalidType();
 		}
 		AnyType cat = crs.first();
 
@@ -335,7 +335,7 @@ public class XSDouble extends NumericType {
 		AnyType at = get_single_arg(carg);
 		
 		if (!(at instanceof XSDouble))
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 		XSDouble val = (XSDouble) at;
 
 		return ResultSequenceFactory.create_new(new XSDouble(double_value()
@@ -350,7 +350,7 @@ public class XSDouble extends NumericType {
 			AnyType type = (AnyType) it.next();
 			if (type.string_type().equals("xs:untypedAtomic") ||
 				type.string_type().equals("xs:string")) {
-				throw DynamicError.throw_type_error();
+				throw DynamicError.invalidType();
 			}
 		}
 

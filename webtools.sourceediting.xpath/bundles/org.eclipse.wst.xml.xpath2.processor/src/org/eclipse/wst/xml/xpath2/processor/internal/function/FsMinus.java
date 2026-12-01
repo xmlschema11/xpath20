@@ -73,7 +73,7 @@ public class FsMinus extends Function {
 			throws DynamicError {
 		// make sure we got only one arg
 		if (args.size() != 1)
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 		ResultSequence arg = (ResultSequence) args.iterator().next();
 
 		if (arg.empty())
@@ -81,10 +81,10 @@ public class FsMinus extends Function {
 
 		// make sure we got only one numeric atom
 		if (arg.size() != 1)
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 		AnyType at = arg.first();
 		if (!(at instanceof NumericType))
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 
 		NumericType nt = (NumericType) at;
 

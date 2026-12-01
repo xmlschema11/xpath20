@@ -144,7 +144,7 @@ public class FsEq extends Function {
 			two = new XSString(two.string_value());
 
 		if (!(one instanceof CmpEq))
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 
 		CmpEq cmpone = (CmpEq) one;
 
@@ -281,7 +281,7 @@ public class FsEq extends Function {
 
 		// sanity check args and get them
 		if (args.size() != 2)
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 
 		Iterator argiter = args.iterator();
 
@@ -332,7 +332,7 @@ public class FsEq extends Function {
 
 		// sanity check args + convert em
 		if (args.size() != 2)
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 
 		Collection cargs = value_convert_args(args);
 
@@ -347,7 +347,7 @@ public class FsEq extends Function {
 		ResultSequence arg2 = (ResultSequence) argi.next();
 
 		if (arg2.size() != 1)
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 
 		AnyType other = arg2.first();
 		if (arg instanceof NumericType && other instanceof NumericType) {
@@ -357,7 +357,7 @@ public class FsEq extends Function {
 		}
 
 		if (!(type.isInstance(arg)))
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 
 		try {
 			Class margsdef[] = { AnyType.class, DynamicContext.class };

@@ -90,7 +90,7 @@ MathPlus, MathMinus, MathTimes, MathDiv, MathIDiv, MathMod {
 
 	protected AnyType get_single_arg(ResultSequence rs) throws DynamicError {
 		if (rs.size() != 1)
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 
 		return rs.first();
 	}
@@ -110,7 +110,7 @@ MathPlus, MathMinus, MathTimes, MathDiv, MathIDiv, MathMod {
 			throws DynamicError {
 
 		if (!type.isInstance(at))
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 
 		return at;
 	}
@@ -130,12 +130,12 @@ MathPlus, MathMinus, MathTimes, MathDiv, MathIDiv, MathMod {
 	public static AnyType get_single_type(ResultSequence rs, Class type)
 			throws DynamicError {
 		if (rs.size() != 1)
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 
 		AnyType at = rs.first();
 
 		if (!type.isInstance(at))
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 
 		return at;
 	}

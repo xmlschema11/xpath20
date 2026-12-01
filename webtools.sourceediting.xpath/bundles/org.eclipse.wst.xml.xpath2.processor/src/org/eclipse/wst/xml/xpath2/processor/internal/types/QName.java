@@ -125,7 +125,7 @@ public class QName extends CtrType implements CmpEq {
 		ResultSequence rs = ResultSequenceFactory.create_new();
 
 		if (arg.empty())
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 
 		AnyAtomicType aat = (AnyAtomicType) arg.first();
 

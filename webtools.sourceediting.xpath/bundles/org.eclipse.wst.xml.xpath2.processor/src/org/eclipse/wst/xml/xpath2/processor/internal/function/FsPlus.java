@@ -162,7 +162,7 @@ public class FsPlus extends Function {
 
 		// make sure we got only one arg
 		if (args.size() != 1)
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 		ResultSequence arg = (ResultSequence) args.iterator().next();
 
 		if (arg.empty())
@@ -170,10 +170,10 @@ public class FsPlus extends Function {
 
 		// make sure we got only one numeric atom
 		if (arg.size() != 1)
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 		AnyType at = arg.first();
 		if (!(at instanceof NumericType))
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 
 		// no-op
 		return arg;
@@ -198,7 +198,7 @@ public class FsPlus extends Function {
 
 		// sanity check args + convert em
 		if (args.size() != 2)
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 
 		Collection cargs = convert_args(args);
 
@@ -222,7 +222,7 @@ public class FsPlus extends Function {
 		}
 
 		if (!(type.isInstance(arg)))
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 
 		// here is da ownage
 		try {

@@ -69,12 +69,12 @@ public class FsConvertOperand extends Function {
 		ResultSequence expected = (ResultSequence) iter.next();
 
 		if (expected.size() != 1)
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 
 		AnyType at = expected.first();
 
 		if (!(at instanceof AnyAtomicType))
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 
 		AnyAtomicType exp_aat = (AnyAtomicType) at;
 

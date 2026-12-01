@@ -404,13 +404,13 @@ Cloneable {
 	 */
 	public ResultSequence minus(ResultSequence arg) throws DynamicError {
 		if (arg.size() != 1)
-			throw DynamicError.throw_type_error();
+			throw DynamicError.invalidType();
 
 		AnyType at = arg.first();
 
 		if (!(at instanceof XSDate) && !(at instanceof XSYearMonthDuration)
 				&& !(at instanceof XSDayTimeDuration)) {
-			throw DynamicError.throw_type_error();
+			throw DynamicError.invalidType();
 		}
 
 		if (at instanceof XSDate) {
@@ -498,7 +498,7 @@ Cloneable {
 	 */
 	public ResultSequence plus(ResultSequence arg) throws DynamicError {
 		if (arg.size() != 1)
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 
 		AnyType at = arg.first();
 
@@ -527,7 +527,7 @@ Cloneable {
 				clear_time(res.calendar());
 				return ResultSequenceFactory.create_new(res);
 			} else {
-				DynamicError.throw_type_error();
+				DynamicError.invalidType();
 				return null; // unreach
 			}
 		} catch (CloneNotSupportedException err) {

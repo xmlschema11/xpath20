@@ -362,12 +362,12 @@ Cloneable {
 	 */
 	public ResultSequence minus(ResultSequence arg) throws DynamicError {
 		if (arg.size() != 1)
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 
 		AnyType at = arg.first();
 		
 		if (!(at instanceof XSTime) && !(at instanceof XSDayTimeDuration)) {
-			throw DynamicError.throw_type_error();
+			throw DynamicError.invalidType();
 		}
 
 		if (at instanceof XSTime) {

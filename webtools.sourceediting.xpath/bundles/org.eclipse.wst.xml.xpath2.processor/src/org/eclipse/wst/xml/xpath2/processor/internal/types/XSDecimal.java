@@ -225,7 +225,7 @@ public class XSDecimal extends NumericType {
 			
 			ResultSequence crs = constructor(rs);
 			if (crs.empty()) {
-				throw DynamicError.throw_type_error();
+				throw DynamicError.invalidType();
 			}
 		
 			AnyType cat = crs.first();
@@ -291,7 +291,7 @@ public class XSDecimal extends NumericType {
 		ResultSequence carg = convertResultSequence(arg);
 		AnyType at = get_single_arg(carg);
 		if (!(at instanceof XSDecimal))
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 		XSDecimal dt = (XSDecimal) at;
 
 		// own it
@@ -329,7 +329,7 @@ public class XSDecimal extends NumericType {
 
 		AnyType at = get_single_arg(carg);
 		if (!(at instanceof XSDecimal))
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 		XSDecimal dt = (XSDecimal) at;
 
 		return ResultSequenceFactory.create_new(new XSDecimal(_value.subtract(dt.getValue())));

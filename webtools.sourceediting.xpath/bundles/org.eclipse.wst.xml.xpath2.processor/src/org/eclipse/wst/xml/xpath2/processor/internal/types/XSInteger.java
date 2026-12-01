@@ -230,7 +230,7 @@ public class XSInteger extends XSDecimal {
 		ResultSequence carg = convertResultSequence(arg);
 		AnyType at = get_single_arg(carg);
 		if (!(at instanceof XSInteger))
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 		
 		XSInteger val = (XSInteger)at;
 

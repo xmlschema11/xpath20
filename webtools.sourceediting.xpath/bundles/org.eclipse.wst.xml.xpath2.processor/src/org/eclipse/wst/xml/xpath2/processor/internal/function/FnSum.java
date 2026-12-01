@@ -104,7 +104,7 @@ public class FnSum extends Function {
 				if (total == null) {
 					total = (MathPlus)conv; 
 				} else {
-					total = (MathPlus)total.plus(ResultSequenceFactory.create_new(conv)).first();
+					total = plus(total, conv);
 				}
 			}
 		}
@@ -121,11 +121,19 @@ public class FnSum extends Function {
 				if (total == null) {
 					total = (MathPlus)conv; 
 				} else {
-					total = (MathPlus)total.plus(ResultSequenceFactory.create_new(conv)).first();
+					total = plus(total, conv);
 				}
 			}
 		}
 		
 		return ResultSequenceFactory.create_new((AnyType) total);
+	}
+
+	static MathPlus plus(MathPlus total, AnyAtomicType item) throws DynamicError {
+		try {
+			return (MathPlus) total.plus(ResultSequenceFactory.create_new(item)).first();
+		} catch (DynamicError e) {
+			throw argument_error(e, item);
+		}
 	}
 }

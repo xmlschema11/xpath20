@@ -92,7 +92,7 @@ public class FnAvg extends Function {
 			if (total == null) {
 				total = (MathPlus)conv; 
 			} else {
-				total = (MathPlus)total.plus(ResultSequenceFactory.create_new(conv)).first();
+				total = FnSum.plus(total, conv);
 			}
 		}
 

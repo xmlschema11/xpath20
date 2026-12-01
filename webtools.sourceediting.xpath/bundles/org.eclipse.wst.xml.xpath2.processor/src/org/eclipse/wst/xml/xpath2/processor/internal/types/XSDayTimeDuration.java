@@ -328,7 +328,7 @@ public class XSDayTimeDuration extends XSDuration implements CmpEq, CmpLt,
 	 */
 	public ResultSequence div(ResultSequence arg) throws DynamicError {
 		if (arg.size() != 1)
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 
 		AnyType at = arg.first();
 
@@ -382,7 +382,7 @@ public class XSDayTimeDuration extends XSDuration implements CmpEq, CmpLt,
 
 			return ResultSequenceFactory.create_new(new XSDecimal(res));
 		} else {
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 			return null; // unreach
 		}
 	}

@@ -221,7 +221,7 @@ public class XSFloat extends NumericType {
 			return new XSDouble(float_value()).eq(aa, context);
 		AnyType carg = convertArg(aa);
 		if (!(carg instanceof XSFloat))
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 
 		XSFloat f = (XSFloat) carg;
 		if (nan() && f.nan()) {
@@ -285,7 +285,7 @@ public class XSFloat extends NumericType {
 		ResultSequence carg = convertResultSequence(arg);
 		AnyType at = get_single_arg(carg);
 		if (!(at instanceof XSFloat))
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 		XSFloat val = (XSFloat) at;
 
 		return ResultSequenceFactory.create_new(new XSFloat(float_value()
@@ -305,7 +305,7 @@ public class XSFloat extends NumericType {
 		ResultSequence carg = constructor(arg);
 		AnyType at = get_single_arg(carg);
 		if (!(at instanceof XSFloat))
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 		XSFloat val = (XSFloat) at;
 
 		return ResultSequenceFactory.create_new(new XSFloat(float_value()
@@ -468,7 +468,7 @@ public class XSFloat extends NumericType {
 			AnyType type = (AnyType) it.next();
 			if (type.string_type().equals("xs:untypedAtomic") ||
 				type.string_type().equals("xs:string")) {
-				throw DynamicError.throw_type_error();
+				throw DynamicError.invalidType();
 			}
 		}
 

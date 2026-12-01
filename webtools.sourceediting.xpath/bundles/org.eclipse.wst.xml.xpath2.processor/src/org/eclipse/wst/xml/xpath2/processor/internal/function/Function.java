@@ -332,6 +332,11 @@ public abstract class Function {
 		return _fl.dynamic_context();
 	}
 
+	// a function raises FORG0006 for an item that its operator rejects with XPTY0004
+	static DynamicError argument_error(DynamicError e, AnyType item) {
+		return "XPTY0004".equals(e.code()) ? DynamicError.argument_type_error(item.getClass()) : e;
+	}
+
 	/**
 	 * Checks the optional collation argument of a function that compares the
 	 * codepoints of its strings.

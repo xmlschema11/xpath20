@@ -147,7 +147,7 @@ public class XSAnyURI extends CtrType implements CmpEq, CmpGt, CmpLt {
 				return true;
 			}
 		} else {
-			throw DynamicError.throw_type_error();
+			throw DynamicError.invalidType();
 		}
 
 		return false;
@@ -160,7 +160,7 @@ public class XSAnyURI extends CtrType implements CmpEq, CmpGt, CmpLt {
 	 */
 	public boolean gt(AnyType arg, DynamicContext context) throws DynamicError {
 		if (!(arg instanceof XSAnyURI || arg instanceof XSString)) {
-			throw DynamicError.throw_type_error();	
+			throw DynamicError.invalidType();	
 		}
 		
 		String anyURI = this.string_value();
@@ -180,7 +180,7 @@ public class XSAnyURI extends CtrType implements CmpEq, CmpGt, CmpLt {
 	 */
 	public boolean lt(AnyType arg, DynamicContext context) throws DynamicError {
 		if (!(arg instanceof XSAnyURI || arg instanceof XSString)) {
-			throw DynamicError.throw_type_error();
+			throw DynamicError.invalidType();
 		}
 		
 		String anyURI = this.string_value();
