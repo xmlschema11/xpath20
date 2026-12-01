@@ -16,11 +16,6 @@ Comp-notation-19
 Comp-notation-20
 Comp-notation-21
 
-# Defect of the processor: div, idiv and mod are accepted right after a number
-K-NumericDivide-37
-K-NumericIntegerDivide-43
-K-NumericMod-22
-
 # Defect of the processor: fn:prefix-from-QName raises an error for a prefix that is not in the static context
 K-PrefixFromQName-4
 

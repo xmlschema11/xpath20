@@ -184,6 +184,8 @@ NCName		= ( {Letter} | "_") ( {NCNameChar} )*
 {Digits}		{ return symbol(XpathSym.INTEGER, new BigInteger(yytext())); }
 {DoubleLiteral}		{ return symbol(XpathSym.DOUBLE, new Double(yytext())); }
 {DecimalLiteral}	{ return symbol(XpathSym.DECIMAL, new BigDecimal(yytext())); }
+// a number must be separated from a following name, as in 10 div 3
+({Digits} | {DecimalLiteral} | {DoubleLiteral}) {Letter}	{ throw new JFlexError("Missing space between a number and a name at line " + lineno() + " col " + colno() + ": " + yytext()); }
 {NCName}		{ return symbol(XpathSym.NCNAME, yytext()); }
 
 
