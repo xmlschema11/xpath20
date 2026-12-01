@@ -87,11 +87,11 @@ public class FnSubsequence extends Function {
 
 		at = new XSDouble(at.string_value());
 
-		int start = (int) ((XSDouble) at).double_value();
-        int effectiveNoItems = 0; // no of items beyond index >= 1 that are added to the result
-        
-	    if (length != null) {
-	    	// the 3rd argument is present
+		// the positions p with round(start) <= p < round(start) + round(length)
+		double start = Math.floor(((XSDouble) at).double_value() + 0.5);
+		double end = Double.POSITIVE_INFINITY;
+
+		if (length != null) {
 			if (length.size() != 1)
 				DynamicError.throw_type_error();
 			at = length.first();
@@ -99,41 +99,15 @@ public class FnSubsequence extends Function {
 				DynamicError.throw_type_error();
 			}
 			at = new XSDouble(at.string_value());
-			int len = (int) ((XSDouble) at).double_value();
-			if (len < 0) {
-				DynamicError.throw_type_error();	
-			}
-
-			if (start <= 0) {				
-				effectiveNoItems = start + len - 1;	
-				start = 1;
-			}
-			else {
-				effectiveNoItems = len;
-			}
+			end = start + Math.floor(((XSDouble) at).double_value() + 0.5);
 		}
-	    else {
-	    	// 3rd argument is absent
-	    	if (start <= 0) {
-	    		start = 1;
-	    		effectiveNoItems = seq.size(); 
-	    	}
-	    	else {
-	    		effectiveNoItems = seq.size() - start + 1; 
-	    	}
-	    }
-		
-		int pos = 1; // index running parallel to the iterator
-		int addedItems = 0;
-		if (effectiveNoItems > 0) {
-			for (Iterator seqIter = seq.iterator(); seqIter.hasNext();) {
-				at = (AnyType) seqIter.next();
-				if (start <= pos && addedItems < effectiveNoItems) {				
-					rs.add(at);
-					addedItems++;
-				}
-				pos++;
-			}
+
+		int pos = 1;
+		for (Iterator seqIter = seq.iterator(); seqIter.hasNext();) {
+			at = (AnyType) seqIter.next();
+			if (pos >= start && pos < end)
+				rs.add(at);
+			pos++;
 		}
 		
 		return rs;

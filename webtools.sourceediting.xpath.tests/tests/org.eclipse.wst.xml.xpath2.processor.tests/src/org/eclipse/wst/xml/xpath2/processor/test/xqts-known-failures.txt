@@ -106,13 +106,6 @@ K-ReplaceFunc-8
 # Defect of the processor: fn:resolve-uri with a relative base URI
 fn-resolve-uri-24
 
-# Defect of the processor: fn:subsequence with positions that are not integers or are negative
-K2-SeqSubsequenceFunc-5
-K2-SeqSubsequenceFunc-7
-K-SeqSubsequenceFunc-5
-K-SeqSubsequenceFunc-12
-K-SeqSubsequenceFunc-13
-
 # Defect of the processor: fn:sum of durations and of two empty sequences
 K-SeqSUMFunc-5
 fn-sum-9
