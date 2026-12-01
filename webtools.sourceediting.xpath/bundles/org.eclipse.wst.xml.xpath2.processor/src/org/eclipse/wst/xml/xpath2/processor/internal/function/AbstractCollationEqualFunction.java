@@ -21,6 +21,7 @@ import org.eclipse.wst.xml.xpath2.processor.internal.types.AnyAtomicType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.AnyType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.NumericType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.QName;
+import org.eclipse.wst.xml.xpath2.processor.internal.types.XSAnyURI;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSBoolean;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDateTime;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDouble;
@@ -178,7 +179,8 @@ public abstract class AbstractCollationEqualFunction extends Function {
 			}
 		}
 
-		if (at instanceof XSString && item instanceof XSString) {
+		// xs:anyURI is promoted to xs:string
+		if ((at instanceof XSString || at instanceof XSAnyURI) && (item instanceof XSString || item instanceof XSAnyURI)) {
 			return true;
 		}
 		
