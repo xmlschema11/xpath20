@@ -33,8 +33,10 @@ import org.eclipse.wst.xml.xpath2.processor.internal.types.AnyType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.CtrType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.NumericType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.QName;
+import org.eclipse.wst.xml.xpath2.processor.internal.types.XSAnyURI;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSBoolean;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDecimal;
+import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDuration;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDouble;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSFloat;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSInteger;
@@ -356,6 +358,8 @@ public class FsEq extends Function {
 			other = promoted[1];
 		}
 
+		if (!comparable(arg, other, type == CmpEq.class))
+			DynamicError.invalidType();
 		if (!(type.isInstance(arg)))
 			DynamicError.invalidType();
 
@@ -390,6 +394,23 @@ public class FsEq extends Function {
 	 * The numeric type promotion: both numbers get the type of the one that
 	 * comes last in xs:decimal, xs:float and xs:double.
 	 */
+	// the pairs of types that the value comparisons accept
+	private static boolean comparable(AnyType a, AnyType b, boolean equality) {
+		if (a instanceof NumericType || b instanceof NumericType)
+			return a instanceof NumericType && b instanceof NumericType;
+		if (is_string(a) || is_string(b))
+			return is_string(a) && is_string(b);
+		// eq compares any two durations, lt and gt only two of the same type
+		if (equality && a instanceof XSDuration && b instanceof XSDuration)
+			return true;
+		return a.getClass() == b.getClass();
+	}
+
+	// xs:anyURI is promoted to xs:string
+	private static boolean is_string(AnyType a) {
+		return a instanceof XSString || a instanceof XSAnyURI;
+	}
+
 	private static AnyType[] promote_numbers(AnyType a, AnyType b) throws DynamicError {
 		if (a instanceof XSDouble || b instanceof XSDouble)
 			return new AnyType[] { cast(new XSDouble(), a), cast(new XSDouble(), b) };

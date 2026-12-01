@@ -15,21 +15,3 @@ Comp-notation-14
 Comp-notation-19
 Comp-notation-20
 Comp-notation-21
-
-# Defect of the processor: comparisons accept operands of types that they cannot compare
-K2-BooleanEqual-1
-K-DurationEQ-33
-K-DurationEQ-34
-K-DurationEQ-35
-K-DurationEQ-36
-K-GenCompEq-50
-K-GenCompEq-52
-K-GenCompNE-37
-K-ValCompTypeChecking-18
-K-ValCompTypeChecking-19
-K-ValCompTypeChecking-20
-K-ValCompTypeChecking-21
-K-ValCompTypeChecking-22
-K-ValCompTypeChecking-23
-K-ValCompTypeChecking-27
-K-ValCompTypeChecking-28
