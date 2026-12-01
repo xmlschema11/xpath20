@@ -30,9 +30,7 @@ K-NumericDivide-37
 K-NumericIntegerDivide-43
 K-NumericMod-22
 
-# Defect of the processor: fn:QName and fn:prefix-from-QName do not check their arguments
-K-ExpandedQNameConstructFunc-6
-K-ExpandedQNameConstructFunc-7
+# Defect of the processor: fn:prefix-from-QName raises an error for a prefix that is not in the static context
 K-PrefixFromQName-4
 
 # Defect of the processor: fn:collection with invalid URIs raises FODC0002 instead of FODC0004

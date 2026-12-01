@@ -85,6 +85,9 @@ public class FnQName extends Function {
 		QName qn = QName.parse_QName(name);
 		if (qn == null)
 			throw DynamicError.lexical_error(null);
+		// a prefix needs a namespace
+		if (qn.prefix() != null && (ns == null || "".equals(ns)))
+			throw DynamicError.lexical_error(null);
 		
 		if (ns != null && !"".equals(ns)) {
 		   qn.set_namespace(ns);
