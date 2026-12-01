@@ -27,6 +27,7 @@ import org.eclipse.wst.xml.xpath2.processor.internal.types.AnyType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.QName;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDouble;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSFloat;
+import org.eclipse.wst.xml.xpath2.processor.internal.types.XSString;
 import org.eclipse.wst.xml.xpath2.processor.internal.utils.ComparableTypePromoter;
 import org.eclipse.wst.xml.xpath2.processor.internal.utils.TypePromoter;
 
@@ -41,7 +42,7 @@ public class FnMax extends Function {
 	 * Constructor for FnMax.
 	 */
 	public FnMax() {
-		super(new QName("max"), 1);
+		super(new QName("max"), 1, 2);
 	}
 
 	/**
@@ -71,6 +72,7 @@ public class FnMax extends Function {
 	public static ResultSequence max(Collection args, DynamicContext context) throws DynamicError {
 
 		ResultSequence arg = get_arg(args, CmpGt.class);
+		String collation = get_collation(args, context);
 		if (arg.empty())
 			return ResultSequenceFactory.create_new();
 
@@ -87,7 +89,7 @@ public class FnMax extends Function {
 				nan = true;
 				continue;
 			}
-			if (max == null || ((CmpGt)conv).gt((AnyType)max, context)) {
+			if (max == null || greater(conv, (AnyType) max, collation, context)) {
 				max = (CmpGt)conv;
 			}
 		}
@@ -110,10 +112,30 @@ public class FnMax extends Function {
 	 */
 	public static ResultSequence get_arg(Collection args, Class op)
 			throws DynamicError {
-		assert args.size() == 1;
-
 		ResultSequence arg = (ResultSequence) args.iterator().next();
 
 		return arg;
+	}
+
+	static String get_collation(Collection args, DynamicContext context) throws DynamicError {
+		if (args.size() < 2)
+			return context.default_collation_name();
+
+		Iterator iter = args.iterator();
+		iter.next();
+		ResultSequence collation = (ResultSequence) iter.next();
+		if (collation.size() != 1)
+			throw DynamicError.invalidType();
+		String uri = collation.first().string_value();
+		if (context.get_collation(uri) == null)
+			throw DynamicError.unsupported_collation(uri);
+		return uri;
+	}
+
+	// only the strings are compared with the collation
+	private static boolean greater(AnyType a, AnyType b, String collation, DynamicContext context) throws DynamicError {
+		if (a instanceof XSString && b instanceof XSString)
+			return FnCompare.compare_string(collation, (XSString) a, (XSString) b, context).signum() > 0;
+		return ((CmpGt) a).gt(b, context);
 	}
 }

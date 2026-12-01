@@ -247,12 +247,6 @@ K-NameTest-4
 K-NameTest-5
 K-NameTest-6
 
-# Defect of the processor: fn:max and fn:min do not accept a collation argument
-K2-SeqMAXFunc-4
-K2-SeqMAXFunc-6
-K2-SeqMINFunc-4
-K2-SeqMINFunc-5
-
 # Defect of the processor: the comparison of strings with characters outside the BMP
 K2-StringLT-1
 

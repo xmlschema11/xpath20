@@ -27,6 +27,7 @@ import org.eclipse.wst.xml.xpath2.processor.internal.types.AnyType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.QName;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDouble;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSFloat;
+import org.eclipse.wst.xml.xpath2.processor.internal.types.XSString;
 import org.eclipse.wst.xml.xpath2.processor.internal.utils.ComparableTypePromoter;
 import org.eclipse.wst.xml.xpath2.processor.internal.utils.TypePromoter;
 
@@ -41,7 +42,7 @@ public class FnMin extends Function {
 	 * Constructor for FnMin.
 	 */
 	public FnMin() {
-		super(new QName("min"), 1);
+		super(new QName("min"), 1, 2);
 	}
 
 	/**
@@ -71,6 +72,7 @@ public class FnMin extends Function {
 	public static ResultSequence min(Collection args, DynamicContext context) throws DynamicError {
 
 		ResultSequence arg = FnMax.get_arg(args, CmpLt.class);
+		String collation = FnMax.get_collation(args, context);
 		if (arg.empty())
 			return ResultSequenceFactory.create_new();
 
@@ -87,13 +89,20 @@ public class FnMin extends Function {
 				nan = true;
 				continue;
 			}
-			if (min == null || ((CmpLt)conv).lt((AnyType)min, context)) {
+			if (min == null || less(conv, (AnyType) min, collation, context)) {
 				min = (CmpLt)conv;
 			}
 		}
 		if (nan)
 			return ResultSequenceFactory.create_new(tp.promote(new XSFloat(Float.NaN)));
 		return ResultSequenceFactory.create_new((AnyType) min);
+	}
+
+	// only the strings are compared with the collation
+	private static boolean less(AnyType a, AnyType b, String collation, DynamicContext context) throws DynamicError {
+		if (a instanceof XSString && b instanceof XSString)
+			return FnCompare.compare_string(collation, (XSString) a, (XSString) b, context).signum() < 0;
+		return ((CmpLt) a).lt(b, context);
 	}
 
 }
