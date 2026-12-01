@@ -115,6 +115,9 @@ public class FnResolveURI extends Function {
 		String resolved = null;
 		try {
 			URI baseURI = new URI(base);
+			// a relative URI can be resolved only against an absolute one
+			if (!baseURI.isAbsolute() && !new URI(relative).isAbsolute())
+				throw DynamicError.errorResolvingURI();
 			resolved = baseURI.resolve(relative).toString();
 		} catch (Exception ex) {
 			throw DynamicError.errorResolvingURI();
