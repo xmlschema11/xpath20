@@ -16,11 +16,6 @@ Comp-notation-19
 Comp-notation-20
 Comp-notation-21
 
-# Defect of the processor: a comment that does not end is accepted
-K2-Steps-9
-K-XQueryComment-14
-K-XQueryComment-15
-
 # Defect of the processor: div, idiv and mod are accepted right after a number
 K-NumericDivide-37
 K-NumericIntegerDivide-43

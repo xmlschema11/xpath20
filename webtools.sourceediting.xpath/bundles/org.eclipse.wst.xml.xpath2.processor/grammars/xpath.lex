@@ -209,4 +209,5 @@ NCName		= ( {Letter} | "_") ( {NCNameChar} )*
 		          	yybegin(YYINITIAL);
 			}
 	.|\n		{ /* ignore */ }
+	<<EOF>>		{ throw new JFlexError("Unterminated comment"); }
 }

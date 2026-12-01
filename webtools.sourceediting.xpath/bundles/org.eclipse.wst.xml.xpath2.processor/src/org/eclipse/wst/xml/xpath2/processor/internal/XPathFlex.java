@@ -1367,7 +1367,14 @@ public class XPathFlex implements org.eclipse.wst.xml.xpath2.processor.internal.
           if (zzInput == YYEOF && zzStartRead == zzCurrentPos) {
             zzAtEOF = true;
             zzDoEOF();
+            switch (zzLexicalState) {
+            case COMMENT: {
+              throw new JFlexError("Unterminated comment");
+            }
+            case 336: break;
+            default:
               { return new org.eclipse.wst.xml.xpath2.processor.internal.cup.Symbol(XpathSym.EOF); }
+            }
           } 
           else {
             zzScanError(ZZ_NO_MATCH);
