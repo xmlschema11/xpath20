@@ -532,7 +532,8 @@ public class DefaultStaticContext implements StaticContext {
 
 		short method = 0;
 
-		return td.derivedFromType(et, method);
+		// a node that was not validated has no type
+		return td != null && td.derivedFromType(et, method);
 	}
 
 	/**

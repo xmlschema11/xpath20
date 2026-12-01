@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="root">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="head" maxOccurs="unbounded"/>
+        <xs:element ref="strict" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="head" type="xs:string" nillable="true"/>
+  <xs:element name="member" type="xs:string" substitutionGroup="head" nillable="true"/>
+  <xs:element name="strict" type="xs:string"/>
+  <xs:element name="strictMember" type="xs:string" substitutionGroup="strict" nillable="true"/>
+</xs:schema>

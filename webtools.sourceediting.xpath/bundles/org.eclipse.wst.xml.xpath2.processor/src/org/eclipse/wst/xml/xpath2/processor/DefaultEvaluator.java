@@ -35,7 +35,10 @@ import java.util.List;
 import java.util.ListIterator;
 
 import org.apache.xerces.impl.dv.XSSimpleType;
+import org.apache.xerces.xs.ElementPSVI;
 import org.apache.xerces.xs.XSComplexTypeDefinition;
+import org.apache.xerces.xs.XSConstants;
+import org.apache.xerces.xs.XSElementDeclaration;
 import org.apache.xerces.xs.XSSimpleTypeDefinition;
 import org.apache.xerces.xs.XSTypeDefinition;
 import org.eclipse.wst.xml.xpath2.processor.ast.XPath;
@@ -1969,19 +1972,16 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 		ResultSequence rs = kind_test((ResultSequence) ((Pair) _param)._two,
 				ElementType.class);
 
-		// match the name
-		// XXX substitution groups
 		QName name = e.name();
-		for (Iterator i = rs.iterator(); i.hasNext();) {
-			if (!name_test((ElementType) i.next(), name, "element"))
-
-				i.remove();
-		}
-
-		// check the type
 		XSTypeDefinition et = _dc.element_type_definition(name);
 		for (Iterator i = rs.iterator(); i.hasNext();) {
 			NodeType node = (NodeType) i.next();
+
+			XSElementDeclaration head = substitution_head(node, name);
+			if (head == null && !name_test(node, name, "element")) {
+				i.remove();
+				continue;
+			}
 
 			if (!_dc.derives_from(node, et)) {
 				i.remove();
@@ -1989,12 +1989,33 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 			}
 
 			XSBoolean nilled = (XSBoolean) node.nilled().first();
-			// XXX or, in schema it is nillable
-			if (nilled.value())
+			if (nilled.value() && (head == null || !head.getNillable()))
 				i.remove();
 		}
 
 		return rs;
+	}
+
+	// the global declaration of name, if the node was validated against it
+	// or against a member of its substitution group
+	private static XSElementDeclaration substitution_head(NodeType node, QName name) {
+		Node n = node.node_value();
+		if (!(n instanceof ElementPSVI))
+			return null;
+
+		for (XSElementDeclaration decl = ((ElementPSVI) n).getElementDeclaration(); decl != null; decl = decl
+				.getSubstitutionGroupAffiliation()) {
+			if (decl.getScope() == XSConstants.SCOPE_GLOBAL && name.local().equals(decl.getName())
+					&& same_namespace(name.namespace(), decl.getNamespace()))
+				return decl;
+		}
+		return null;
+	}
+
+	private static boolean same_namespace(String a, String b) {
+		if (a == null || a.length() == 0)
+			return b == null || b.length() == 0;
+		return a.equals(b);
 	}
 
 	private boolean predicate_truth(ResultSequence rs) {

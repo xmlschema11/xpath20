@@ -3225,6 +3225,20 @@ public class TestBugs extends AbstractPsychoPathTest {
 		assertDynamicError("1 div 0", dc, "http://www.w3.org/2005/xqt-errors", "FOAR0001");
 	}
 
+	public void testSchemaElementSubstitutionGroup() throws Exception {
+		URL fileURL = bundle.getEntry("/bugTestFiles/schemaElementTest.xml");
+		URL schemaURL = bundle.getEntry("/bugTestFiles/schemaElementTest.xsd");
+		loadDOMDocument(fileURL, schemaURL);
+
+		DynamicContext dc = setupDynamicContext(getGrammar(schemaURL));
+
+		assertXPathTrue("count(/root/schema-element(head)) eq 4", dc, domDoc);
+		assertXPathTrue("count(/root/schema-element(member)) eq 2", dc, domDoc);
+		assertXPathTrue("count(/root/schema-element(strict)) eq 2", dc, domDoc);
+		assertXPathTrue("count(/root/schema-element(strictMember)) eq 2", dc, domDoc);
+		assertXPathTrue("empty(/schema-element(head))", dc, domDoc);
+	}
+
 	private void assertDynamicError(String xpath, DynamicContext dc, String namespace, String code) throws Exception {
 		XPath path = compileXPath(dc, xpath);
 		try {

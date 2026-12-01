@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <head>a</head>
+  <member>b</member>
+  <head xsi:nil="true"/>
+  <member xsi:nil="true"/>
+  <strict>c</strict>
+  <strictMember>d</strictMember>
+  <strictMember xsi:nil="true"/>
+</root>
