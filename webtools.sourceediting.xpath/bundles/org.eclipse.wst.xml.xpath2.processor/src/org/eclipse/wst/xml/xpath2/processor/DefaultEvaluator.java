@@ -1145,11 +1145,14 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 	}
 
 	private ResultSequence root_self_node() {
-		Axis axis = new SelfAxis();
-		ResultSequence rs;
+		AnyType ci = _dc.context_item();
+		if (ci == null)
+			report_error(DynamicError.contextUndefined());
+		if (!(ci instanceof NodeType))
+			report_error(TypeError.ci_not_node(ci.string_type()));
 
-		// XXX the cast!!!
-		rs = axis.iterate((NodeType) _dc.context_item(), _dc);
+		Axis axis = new SelfAxis();
+		ResultSequence rs = axis.iterate((NodeType) ci, _dc);
 
 		rs = kind_test(rs, NodeType.class);
 
