@@ -63,10 +63,6 @@ K-SeqIndexOfFunc-17
 # Defect of the processor: fn:iri-to-uri
 K2-IRIToURIfunc-8
 
-# Defect of the processor: fn:max and fn:min with NaN and a xs:untypedAtomic that is not a number
-K-SeqMAXFunc-23
-K-SeqMINFunc-23
-
 # Defect of the processor: fn:replace accepts invalid replacement strings
 K2-ReplaceFunc-1
 K2-ReplaceFunc-2

@@ -77,17 +77,22 @@ public class FnMin extends Function {
 		CmpLt min = null;
 		TypePromoter tp = new ComparableTypePromoter();
 		tp.considerSequence(arg);
+		boolean nan = false;
 
 		for (Iterator iter = arg.iterator(); iter.hasNext();) {
 			AnyAtomicType conv = convertInputItem(tp, (AnyType) iter.next());
 			
 			if (conv instanceof XSDouble && ((XSDouble)conv).nan() || conv instanceof XSFloat && ((XSFloat)conv).nan()) {
-				return ResultSequenceFactory.create_new(tp.promote(new XSFloat(Float.NaN)));
+				// the other items are still converted, since they can raise an error
+				nan = true;
+				continue;
 			}
 			if (min == null || ((CmpLt)conv).lt((AnyType)min, context)) {
 				min = (CmpLt)conv;
 			}
 		}
+		if (nan)
+			return ResultSequenceFactory.create_new(tp.promote(new XSFloat(Float.NaN)));
 		return ResultSequenceFactory.create_new((AnyType) min);
 	}
 
