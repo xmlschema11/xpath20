@@ -28,6 +28,7 @@ import org.apache.xerces.xs.ItemPSVI;
 import org.apache.xerces.xs.XSAttributeDeclaration;
 import org.apache.xerces.xs.XSElementDeclaration;
 import org.apache.xerces.xs.XSModel;
+import org.apache.xerces.xs.XSObjectList;
 import org.apache.xerces.xs.XSTypeDefinition;
 import org.eclipse.wst.xml.xpath2.processor.ResultSequence;
 import org.eclipse.wst.xml.xpath2.processor.StaticContext;
@@ -396,6 +397,28 @@ public class DefaultStaticContext implements StaticContext {
 	}
 
 	/**
+	 * Returns the top-level declaration of an element.
+	 *
+	 * @param elem
+	 *            name of the element.
+	 * @return the declaration, or null if there is none.
+	 */
+	public XSElementDeclaration element_declaration(QName elem) {
+		return _schema.getElementDeclaration(elem.local(), elem.namespace());
+	}
+
+	/**
+	 * Returns the members of the substitution group of an element.
+	 *
+	 * @param head
+	 *            top-level declaration of the head of the group.
+	 * @return the declarations of the members, which may be null.
+	 */
+	public XSObjectList substitution_group(XSElementDeclaration head) {
+		return _schema.getSubstitutionGroup(head);
+	}
+
+	/**
 	 * Checks if an attribute is in the in-scope schema definitions.
 	 * 
 	 * @param attr
@@ -494,7 +517,7 @@ public class DefaultStaticContext implements StaticContext {
             }
 		}
 		else {
-			isDerivedFrom = untyped_derives_from(at, et);
+			isDerivedFrom = untyped_derives_from(at, et.namespace(), et.local());
 		}
 
 		return isDerivedFrom;
@@ -502,11 +525,10 @@ public class DefaultStaticContext implements StaticContext {
 	}
 
 	// an element without a type is xs:untyped, an attribute xs:untypedAtomic
-	private static boolean untyped_derives_from(NodeType at, QName et) {
-		if (!XMLConstants.W3C_XML_SCHEMA_NS_URI.equals(et.namespace()))
+	private static boolean untyped_derives_from(NodeType at, String namespace, String local) {
+		if (!XMLConstants.W3C_XML_SCHEMA_NS_URI.equals(namespace))
 			return false;
 
-		String local = et.local();
 		if ("anyType".equals(local))
 			return true;
 		if (at instanceof ElementType)
@@ -530,10 +552,12 @@ public class DefaultStaticContext implements StaticContext {
 		ItemPSVI psvi = (ItemPSVI) at.node_value();
 		XSTypeDefinition td = psvi.getTypeDefinition();
 
+		if (td == null)
+			return untyped_derives_from(at, et.getNamespace(), et.getName());
+
 		short method = 0;
 
-		// a node that was not validated has no type
-		return td != null && td.derivedFromType(et, method);
+		return td.derivedFromType(et, method);
 	}
 
 	/**

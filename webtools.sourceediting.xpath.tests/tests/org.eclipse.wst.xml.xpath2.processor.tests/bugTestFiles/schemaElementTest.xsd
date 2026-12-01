@@ -5,6 +5,24 @@
       <xs:sequence>
         <xs:element ref="head" maxOccurs="unbounded"/>
         <xs:element ref="strict" maxOccurs="unbounded"/>
+        <xs:element ref="blocked"/>
+        <xs:element ref="blockedMember"/>
+        <xs:element name="local">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="member" type="xs:string"/>
+              <xs:element name="head" type="xs:string" nillable="true"/>
+              <xs:element name="strict" type="xs:string" nillable="true"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="skipped">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:any processContents="skip" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -12,4 +30,7 @@
   <xs:element name="member" type="xs:string" substitutionGroup="head" nillable="true"/>
   <xs:element name="strict" type="xs:string"/>
   <xs:element name="strictMember" type="xs:string" substitutionGroup="strict" nillable="true"/>
+  <xs:element name="blocked" type="xs:string" block="substitution"/>
+  <xs:element name="blockedMember" type="xs:string" substitutionGroup="blocked"/>
+  <xs:element name="any"/>
 </xs:schema>

@@ -7,4 +7,15 @@
   <strict>c</strict>
   <strictMember>d</strictMember>
   <strictMember xsi:nil="true"/>
+  <blocked>e</blocked>
+  <blockedMember>f</blockedMember>
+  <local>
+    <member>g</member>
+    <head xsi:nil="true"/>
+    <strict xsi:nil="true"/>
+  </local>
+  <skipped>
+    <any>h</any>
+    <head>i</head>
+  </skipped>
 </root>

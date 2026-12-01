@@ -35,10 +35,9 @@ import java.util.List;
 import java.util.ListIterator;
 
 import org.apache.xerces.impl.dv.XSSimpleType;
-import org.apache.xerces.xs.ElementPSVI;
 import org.apache.xerces.xs.XSComplexTypeDefinition;
-import org.apache.xerces.xs.XSConstants;
 import org.apache.xerces.xs.XSElementDeclaration;
+import org.apache.xerces.xs.XSObjectList;
 import org.apache.xerces.xs.XSSimpleTypeDefinition;
 import org.apache.xerces.xs.XSTypeDefinition;
 import org.eclipse.wst.xml.xpath2.processor.ast.XPath;
@@ -1972,13 +1971,13 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 		ResultSequence rs = kind_test((ResultSequence) ((Pair) _param)._two,
 				ElementType.class);
 
-		QName name = e.name();
-		XSTypeDefinition et = _dc.element_type_definition(name);
+		XSElementDeclaration head = _dc.element_declaration(e.name());
+		XSObjectList members = _dc.substitution_group(head);
+		XSTypeDefinition et = head.getTypeDefinition();
 		for (Iterator i = rs.iterator(); i.hasNext();) {
 			NodeType node = (NodeType) i.next();
 
-			XSElementDeclaration head = substitution_head(node, name);
-			if (head == null && !name_test(node, name, "element")) {
+			if (!has_name(node, head) && !has_name_of_member(node, members)) {
 				i.remove();
 				continue;
 			}
@@ -1989,27 +1988,24 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 			}
 
 			XSBoolean nilled = (XSBoolean) node.nilled().first();
-			if (nilled.value() && (head == null || !head.getNillable()))
+			if (nilled.value() && !head.getNillable())
 				i.remove();
 		}
 
 		return rs;
 	}
 
-	// the global declaration of name, if the node was validated against it
-	// or against a member of its substitution group
-	private static XSElementDeclaration substitution_head(NodeType node, QName name) {
-		Node n = node.node_value();
-		if (!(n instanceof ElementPSVI))
-			return null;
-
-		for (XSElementDeclaration decl = ((ElementPSVI) n).getElementDeclaration(); decl != null; decl = decl
-				.getSubstitutionGroupAffiliation()) {
-			if (decl.getScope() == XSConstants.SCOPE_GLOBAL && name.local().equals(decl.getName())
-					&& same_namespace(name.namespace(), decl.getNamespace()))
-				return decl;
+	private static boolean has_name_of_member(NodeType node, XSObjectList members) {
+		for (int i = 0; members != null && i < members.getLength(); i++) {
+			if (has_name(node, (XSElementDeclaration) members.item(i)))
+				return true;
 		}
-		return null;
+		return false;
+	}
+
+	private static boolean has_name(NodeType node, XSElementDeclaration decl) {
+		QName name = node.node_name();
+		return decl.getName().equals(name.local()) && same_namespace(name.namespace(), decl.getNamespace());
 	}
 
 	private static boolean same_namespace(String a, String b) {

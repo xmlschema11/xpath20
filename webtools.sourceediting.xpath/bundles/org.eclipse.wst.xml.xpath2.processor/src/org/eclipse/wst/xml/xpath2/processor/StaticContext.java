@@ -15,6 +15,8 @@ package org.eclipse.wst.xml.xpath2.processor;
 
 import java.util.Map;
 
+import org.apache.xerces.xs.XSElementDeclaration;
+import org.apache.xerces.xs.XSObjectList;
 import org.apache.xerces.xs.XSTypeDefinition;
 import org.eclipse.wst.xml.xpath2.processor.internal.function.FunctionLibrary;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.AnyAtomicType;
@@ -84,6 +86,24 @@ public interface StaticContext {
 	 * @return element's type definition
 	 */
 	public XSTypeDefinition element_type_definition(QName elem);
+
+	/**
+	 * the top-level declaration of an element
+	 *
+	 * @param elem
+	 *            is the elem of the qname
+	 * @return element's declaration, or null if there is none
+	 */
+	public XSElementDeclaration element_declaration(QName elem);
+
+	/**
+	 * the members of the substitution group of an element
+	 *
+	 * @param head
+	 *            is the top-level declaration of the head of the group
+	 * @return the declarations of the members, which may be null
+	 */
+	public XSObjectList substitution_group(XSElementDeclaration head);
 
 	/**
 	 * is the attribute declared?

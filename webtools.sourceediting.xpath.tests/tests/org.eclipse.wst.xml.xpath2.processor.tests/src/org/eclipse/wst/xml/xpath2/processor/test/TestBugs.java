@@ -3237,6 +3237,19 @@ public class TestBugs extends AbstractPsychoPathTest {
 		assertXPathTrue("count(/root/schema-element(strict)) eq 2", dc, domDoc);
 		assertXPathTrue("count(/root/schema-element(strictMember)) eq 2", dc, domDoc);
 		assertXPathTrue("empty(/schema-element(head))", dc, domDoc);
+
+		// block="substitution" leaves the group empty
+		assertXPathTrue("count(/root/schema-element(blocked)) eq 1", dc, domDoc);
+		assertXPathTrue("count(/root/schema-element(blockedMember)) eq 1", dc, domDoc);
+
+		// local elements match by name, with the nillable of the top-level declaration
+		assertXPathTrue("count(/root/local/schema-element(head)) eq 2", dc, domDoc);
+		assertXPathTrue("count(/root/local/schema-element(member)) eq 1", dc, domDoc);
+		assertXPathTrue("empty(/root/local/schema-element(strict))", dc, domDoc);
+
+		// an element that was not validated is xs:untyped
+		assertXPathTrue("count(/root/skipped/schema-element(any)) eq 1", dc, domDoc);
+		assertXPathTrue("empty(/root/skipped/schema-element(head))", dc, domDoc);
 	}
 
 	private void assertDynamicError(String xpath, DynamicContext dc, String namespace, String code) throws Exception {
