@@ -26,9 +26,13 @@ package org.eclipse.wst.xml.xpath2.processor.internal.types;
 import java.util.Comparator;
 import java.util.TreeSet;
 
+import javax.xml.XMLConstants;
+
 import org.apache.xerces.impl.dv.XSSimpleType;
+import org.apache.xerces.xs.ItemPSVI;
 import org.apache.xerces.xs.ShortList;
 import org.apache.xerces.xs.XSComplexTypeDefinition;
+import org.apache.xerces.xs.XSConstants;
 import org.apache.xerces.xs.XSObjectList;
 import org.apache.xerces.xs.XSSimpleTypeDefinition;
 import org.apache.xerces.xs.XSTypeDefinition;
@@ -53,6 +57,8 @@ public abstract class NodeType extends AnyType {
 	
 	protected static final String SCHEMA_TYPE_IDREF = "IDREF";
 	protected static final String SCHEMA_TYPE_ID = "ID";
+	// the namespace that DOM gives to the attribute types of a DTD
+	private static final String DTD_TYPES_NS = "http://www.w3.org/TR/REC-xml";
 	private Node _node;
 
 	public static final Comparator NODE_COMPARATOR = new Comparator() {
@@ -348,18 +354,31 @@ public abstract class NodeType extends AnyType {
 	public abstract boolean isIDREF();
 
 	/**
-	 * Utility method to check to see if a particular TypeInfo matches.
+	 * Checks if a type is the given built-in type of XML Schema, a type
+	 * derived from it (also a list of it), or the DTD type with that name.
 	 */
 	protected boolean isType(TypeInfo typeInfo, String typeName) {
-		if (typeInfo != null) {
-			String typeInfoName = typeInfo.getTypeName();
-			if (typeInfoName != null) {
-				if (typeInfo.getTypeName().equalsIgnoreCase(typeName)) {
-					return true;
-				}
-			} 
+		if (typeInfo == null)
+			return false;
+
+		if (DTD_TYPES_NS.equals(typeInfo.getTypeNamespace())) {
+			String name = typeInfo.getTypeName();
+			return typeName.equals(name) || SCHEMA_TYPE_IDREF.equals(typeName) && "IDREFS".equals(name);
 		}
-		return false;
+
+		if (!(_node instanceof ItemPSVI))
+			return false;
+
+		XSTypeDefinition type = ((ItemPSVI) _node).getTypeDefinition();
+		XSSimpleTypeDefinition simpleType = type instanceof XSComplexTypeDefinition
+				? ((XSComplexTypeDefinition) type).getSimpleType()
+				: (XSSimpleTypeDefinition) type;
+		if (simpleType == null)
+			return false;
+		if (simpleType.getVariety() == XSSimpleTypeDefinition.VARIETY_LIST)
+			simpleType = simpleType.getItemType();
+
+		return simpleType.derivedFrom(XMLConstants.W3C_XML_SCHEMA_NS_URI, typeName, XSConstants.DERIVATION_RESTRICTION);
 	}
 	
 	public boolean equals(Object obj) {

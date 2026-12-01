@@ -20,6 +20,7 @@ import java.util.Iterator;
 import java.util.Set;
 import java.util.StringTokenizer;
 
+import org.apache.xerces.util.XMLChar;
 import org.eclipse.wst.xml.xpath2.processor.DynamicContext;
 import org.eclipse.wst.xml.xpath2.processor.DynamicError;
 import org.eclipse.wst.xml.xpath2.processor.ResultSequence;
@@ -35,7 +36,6 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
-import org.w3c.dom.TypeInfo;
 
 /**
  * 
@@ -79,8 +79,9 @@ public class FnIDREF extends Function {
 		ResultSequence idRS = (ResultSequence) argIt.next();
 		Set ids = new HashSet();
 		for (Iterator i = idRS.iterator(); i.hasNext();) {
-			String id = ((AnyType) i.next()).string_value().trim();
-			if (id.length() > 0)
+			String id = ((AnyType) i.next()).string_value();
+			// a string that is not an NCName cannot be an ID
+			if (XMLChar.isValidNCName(id))
 				ids.add(id);
 		}
 		Document document = FnID.document(argIt.hasNext() ? (ResultSequence) argIt.next() : null, context);
@@ -99,7 +100,7 @@ public class FnIDREF extends Function {
 		NamedNodeMap attributes = element.getAttributes();
 		for (int i = 0; i < attributes.getLength(); i++) {
 			Attr attribute = (Attr) attributes.item(i);
-			if (isIDREF(attribute) && refersTo(attribute.getValue(), ids))
+			if (new AttrType(attribute).isIDREF() && refersTo(attribute.getValue(), ids))
 				rs.add(new AttrType(attribute));
 		}
 
@@ -107,12 +108,6 @@ public class FnIDREF extends Function {
 			if (child.getNodeType() == Node.ELEMENT_NODE)
 				find((Element) child, ids, rs);
 		}
-	}
-
-	private static boolean isIDREF(Attr attribute) {
-		TypeInfo type = attribute.getSchemaTypeInfo();
-		String name = type == null ? null : type.getTypeName();
-		return "IDREF".equals(name) || "IDREFS".equals(name);
 	}
 
 	private static boolean refersTo(String idrefs, Set ids) {

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:simpleType name="ID">
+    <xs:restriction base="xs:string"/>
+  </xs:simpleType>
+  <xs:simpleType name="IDREF">
+    <xs:restriction base="xs:string"/>
+  </xs:simpleType>
+  <xs:simpleType name="ShortID">
+    <xs:restriction base="xs:ID">
+      <xs:maxLength value="8"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ShortIDREF">
+    <xs:restriction base="xs:IDREF">
+      <xs:maxLength value="8"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ShortIDREFList">
+    <xs:list itemType="ShortIDREF"/>
+  </xs:simpleType>
+  <xs:element name="root">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="item" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:attribute name="id" type="ShortID"/>
+            <xs:attribute name="fake" type="ID"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="ref" type="ShortIDREF"/>
+        <xs:element name="refs" type="xs:IDREFS"/>
+        <xs:element name="list" type="ShortIDREFList"/>
+        <xs:element name="fakeRef" type="IDREF"/>
+        <xs:element name="plain">
+          <xs:complexType>
+            <xs:attribute name="to" type="xs:IDREF"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

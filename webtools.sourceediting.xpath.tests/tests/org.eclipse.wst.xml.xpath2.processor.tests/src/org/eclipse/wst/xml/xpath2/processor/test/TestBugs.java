@@ -3252,6 +3252,26 @@ public class TestBugs extends AbstractPsychoPathTest {
 		assertXPathTrue("empty(/root/skipped/schema-element(head))", dc, domDoc);
 	}
 
+	public void testIdAndIdrefTypes() throws Exception {
+		URL fileURL = bundle.getEntry("/bugTestFiles/idTypesTest.xml");
+		URL schemaURL = bundle.getEntry("/bugTestFiles/idTypesTest.xsd");
+		loadDOMDocument(fileURL, schemaURL);
+
+		DynamicContext dc = setupDynamicContext(getGrammar(schemaURL));
+
+		// a type derived from xs:ID, but not a type that is only named ID
+		assertXPathTrue("id('b')/@id eq 'b'", dc, domDoc);
+		assertXPathTrue("empty(id('c'))", dc, domDoc);
+
+		// types derived from xs:IDREF, lists of them and xs:IDREFS, but not a type that is only named IDREF
+		assertXPathTrue("string-join(for $n in idref('a') return name($n), ' ') eq 'ref refs to'", dc, domDoc);
+		assertXPathTrue("string-join(for $n in idref('b') return name($n), ' ') eq 'refs list'", dc, domDoc);
+
+		// the argument is not a list, and its spaces are significant
+		assertXPathTrue("empty(idref(' a '))", dc, domDoc);
+		assertXPathTrue("empty(idref('a b'))", dc, domDoc);
+	}
+
 	private void assertDynamicError(String xpath, DynamicContext dc, String namespace, String code) throws Exception {
 		XPath path = compileXPath(dc, xpath);
 		try {

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item id="a"/>
+  <item id="b" fake="c"/>
+  <ref>a</ref>
+  <refs>a b</refs>
+  <list>b</list>
+  <fakeRef>a</fakeRef>
+  <plain to="a"/>
+</root>
