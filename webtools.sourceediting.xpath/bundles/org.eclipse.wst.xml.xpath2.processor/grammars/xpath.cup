@@ -425,8 +425,6 @@ NameTest            ::= QName:n    {: RESULT = new NameTest(n); :}
 		      ;
 
 Wildcard            ::= STAR 		    {: RESULT = new QName("*","*"); :}
-// XXX: some1 disambiguate the grammar
-// i.e. give higher precedence to a QName rather than to a wildcard
                       | NCName:n COLON STAR {: RESULT = new QName(n, "*"); :}
                       | STAR COLON NCName:n {: RESULT = new QName("*", n); :}
 		      ;

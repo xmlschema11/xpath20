@@ -113,12 +113,7 @@ public class XSString extends CtrType implements CmpEq, CmpGt, CmpLt {
 
 	// comparisons
 
-	// 666 indicates death [compare returned empty seq]
 	private int do_compare(AnyType arg, DynamicContext dc) throws DynamicError {
-
-		// XXX: This can't happen, I guess
-		if (arg == null) return 666;
-
 		XSString comparand = arg instanceof XSString ? (XSString)arg : new XSString(arg.string_value());
 		
 		BigInteger result = FnCompare.compare_string(dc.default_collation_name(), this, comparand, dc);
@@ -141,11 +136,6 @@ public class XSString extends CtrType implements CmpEq, CmpGt, CmpLt {
 		}
 		int cmp = do_compare(arg, context);
 
-		// XXX im not sure what to do here!!! because eq has to return
-		// something i fink....
-		if (cmp == 666)
-			assert false;
-
 		return cmp == 0;
 	}
 
@@ -161,8 +151,6 @@ public class XSString extends CtrType implements CmpEq, CmpGt, CmpLt {
 	public boolean gt(AnyType arg, DynamicContext context) throws DynamicError {
 		int cmp = do_compare(arg, context);
 
-		assert cmp != 666;
-
 		return cmp > 0;
 	}
 
@@ -177,8 +165,6 @@ public class XSString extends CtrType implements CmpEq, CmpGt, CmpLt {
 	 */
 	public boolean lt(AnyType arg, DynamicContext context) throws DynamicError {
 		int cmp = do_compare(arg, context);
-
-		assert cmp != 666;
 
 		return cmp < 0;
 	}

@@ -2075,8 +2075,6 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 		// go through all elements
 		while (true) {
 			// do the predicate
-			// XXX saxon doesn't allow for predicates to have
-			// commas... but XPath 2.0 spec seems to do
 			ResultSequence res = do_expr(exprs.iterator());
 
 			// if predicate is true, the context item is definitely

@@ -375,12 +375,10 @@ Cloneable {
 		return thiscal.after(thatcal);
 	}
 
-	// XXX this is incorrect [epoch]
 	/**
-	 * Currently unsupported method. Retrieves the date in milliseconds since
-	 * the begining of epoch
+	 * Retrieves the number of seconds since the beginning of the epoch.
 	 * 
-	 * @return Number of milliseconds since the begining of the epoch
+	 * @return Number of seconds since the beginning of the epoch
 	 */
 	public double value() {
 		return calendar().getTimeInMillis() / 1000.0;
