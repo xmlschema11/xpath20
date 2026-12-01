@@ -21,10 +21,6 @@ K2-Steps-9
 K-XQueryComment-14
 K-XQueryComment-15
 
-# Defect of the processor: castable as hides the errors of its operand
-K2-SeqExprCastable-3
-K2-SeqExprCastable-4
-
 # Defect of the processor: div, idiv and mod are accepted right after a number
 K-NumericDivide-37
 K-NumericIntegerDivide-43

@@ -942,10 +942,11 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 	 * @return a new function
 	 */
 	public Object visit(CastableExpr cexp) {
+		// only the errors of the cast make the result false, not those of the operand
+		ResultSequence rs = (ResultSequence) cexp.left().accept(this);
 		boolean castable = false;
 		try {
-			CastExpr ce = new CastExpr((Expr) cexp.left(), (SingleType) cexp.right());
-			visit(ce);
+			cast(rs, (SingleType) cexp.right());
 			castable = true;
 		} catch (Throwable t) {
 			castable = false;
@@ -962,10 +963,11 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 	 * @return a new function
 	 */
 	public Object visit(CastExpr cexp) {
-
 		ResultSequence rs = (ResultSequence) cexp.left().accept(this);
-		SingleType st = (SingleType) cexp.right();
+		return cast(rs, (SingleType) cexp.right());
+	}
 
+	private Object cast(ResultSequence rs, SingleType st) {
 		try {
 		   rs = FnData.atomize(rs);
 		}
