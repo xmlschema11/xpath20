@@ -3213,6 +3213,30 @@ public class TestBugs extends AbstractPsychoPathTest {
 		assertStaticError("XPST0008", "/X/@attr instance of attribute(*, foo)", dc);
 	}
 
+	public void testErrorNamespace() throws Exception {
+		URL fileURL = bundle.getEntry("/bugTestFiles/fnindexof.xml");
+		loadDOMDocument(fileURL);
+
+		DynamicContext dc = setupDynamicContext(getGrammar());
+
+		assertDynamicError("error(QName('http://www.example.com/err', 'my:bad'), 'Bad')", dc,
+				"http://www.example.com/err", "bad");
+		assertDynamicError("error()", dc, "http://www.w3.org/2005/xqt-errors", "FOER0000");
+		assertDynamicError("1 div 0", dc, "http://www.w3.org/2005/xqt-errors", "FOAR0001");
+	}
+
+	private void assertDynamicError(String xpath, DynamicContext dc, String namespace, String code) throws Exception {
+		XPath path = compileXPath(dc, xpath);
+		try {
+			new DefaultEvaluator(dc, domDoc).evaluate(path);
+			fail("Expected " + code + " from '" + xpath + "'");
+		}
+		catch (DynamicError e) {
+			assertEquals(namespace, e.namespace());
+			assertEquals(code, e.code());
+		}
+	}
+
 	private CollationProvider createLengthCollatorProvider() {
 		return new CollationProvider() {
 			@SuppressWarnings("unchecked")

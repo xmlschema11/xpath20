@@ -43,6 +43,11 @@ public class DynamicError extends XPathException {
 	private TypeError _te;
 
 	/**
+	 * The namespace of the error code.
+	 */
+	private String _namespace = "http://www.w3.org/2005/xqt-errors";
+
+	/**
 	 * Constructor for Dynamic Error.
 	 * 
 	 * @param code
@@ -77,6 +82,16 @@ public class DynamicError extends XPathException {
 		if (_te != null)
 			return _te.code();
 		return _code;
+	}
+
+	/**
+	 * Returns the namespace of the code.
+	 *
+	 * @return the namespace of the code given to fn:error, or the one of the
+	 *         errors defined by the specifications.
+	 */
+	public String namespace() {
+		return _namespace;
 	}
 
 	/**
@@ -169,8 +184,9 @@ public class DynamicError extends XPathException {
 		if (desc != null)
 			error = desc + " (reported by fn:error)";
 
-		// XXX: Need to pass the namespace also...
-		return new DynamicError(code, error);
+		DynamicError e = new DynamicError(code, error);
+		e._namespace = ns;
+		return e;
 	}
 
 	/**
@@ -186,7 +202,6 @@ public class DynamicError extends XPathException {
 		if (err != null)
 			error = err + " (reported by fn:error)";
 
-		// XXX: Need to pass the namespace also...
 		return new DynamicError("FOER0000", error);
 	}
 	
