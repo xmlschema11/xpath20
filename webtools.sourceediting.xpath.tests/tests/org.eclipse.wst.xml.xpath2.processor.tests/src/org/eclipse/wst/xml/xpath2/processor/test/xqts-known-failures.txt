@@ -45,11 +45,6 @@ K-YearMonthDurationDivideYMD-1
 K2-SeqExprCastable-3
 K2-SeqExprCastable-4
 
-# Defect of the processor: comparisons of xs:duration values
-K-DurationEQ-4
-K-DurationEQ-23
-K-DurationEQ-24
-
 # Defect of the processor: div, idiv and mod are accepted right after a number
 K-NumericDivide-37
 K-NumericIntegerDivide-43

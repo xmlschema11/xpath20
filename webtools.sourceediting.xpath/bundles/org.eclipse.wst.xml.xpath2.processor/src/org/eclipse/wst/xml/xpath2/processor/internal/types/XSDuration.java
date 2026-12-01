@@ -233,7 +233,13 @@ public class XSDuration extends CtrType implements CmpEq, CmpLt, CmpGt, Cloneabl
 		XSDuration val = (XSDuration) NumericType.get_single_type(arg,
 				XSDuration.class);
 
-		return value() == val.value();
+		return month_value(this) == month_value(val) && value() == val.value();
+	}
+
+	// value() has only the days and the time
+	private static int month_value(XSDuration d) {
+		int months = d.year() * 12 + d.month();
+		return d.negative() ? -months : months;
 	}
 
 	/**
