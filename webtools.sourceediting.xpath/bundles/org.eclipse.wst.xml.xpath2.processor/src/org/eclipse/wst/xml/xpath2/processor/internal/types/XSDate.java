@@ -25,7 +25,6 @@ import java.util.TimeZone;
 import javax.xml.datatype.DatatypeConfigurationException;
 import javax.xml.datatype.DatatypeFactory;
 import javax.xml.datatype.Duration;
-import javax.xml.datatype.XMLGregorianCalendar;
 
 import org.eclipse.wst.xml.xpath2.processor.DynamicContext;
 import org.eclipse.wst.xml.xpath2.processor.DynamicError;
@@ -434,22 +433,23 @@ Cloneable {
 
 		try {
 			XSDate res = (XSDate) clone();
-			try {
-				XMLGregorianCalendar xmlCal = DatatypeFactory.newInstance()
-						.newXMLGregorianCalendar(
-								(GregorianCalendar) calendar());
-				Duration dtduration = DatatypeFactory.newInstance()
-						.newDuration(val.string_value());
-				xmlCal.add(dtduration.negate());
-				res = new XSDate(xmlCal.toGregorianCalendar(), res.tz());
-			} catch (DatatypeConfigurationException ex) {
-
-			}
+			int days = val.negative() ? val.days() : -val.days();
+			res.calendar().add(Calendar.DAY_OF_MONTH, days);
+			res.calendar().add(Calendar.MILLISECOND, (int) Math.round(-val.time_value() * 1000.0));
+			clear_time(res.calendar());
 			return ResultSequenceFactory.create_new(res);
 		} catch (CloneNotSupportedException ex) {
 
 		}
 		return null;
+	}
+
+	// a date has no time of day, also after adding a duration that has one
+	private static void clear_time(Calendar cal) {
+		cal.set(Calendar.HOUR_OF_DAY, 0);
+		cal.set(Calendar.MINUTE, 0);
+		cal.set(Calendar.SECOND, 0);
+		cal.set(Calendar.MILLISECOND, 0);
 	}
 
 	private ResultSequence minusXSYearMonthDuration(AnyType at) {
@@ -523,7 +523,8 @@ Cloneable {
 				res.calendar().add(Calendar.DAY_OF_MONTH, days);
 
 				res.calendar().add(Calendar.MILLISECOND,
-						(int) (val.time_value() * 1000.0));
+						(int) Math.round(val.time_value() * 1000.0));
+				clear_time(res.calendar());
 				return ResultSequenceFactory.create_new(res);
 			} else {
 				DynamicError.throw_type_error();

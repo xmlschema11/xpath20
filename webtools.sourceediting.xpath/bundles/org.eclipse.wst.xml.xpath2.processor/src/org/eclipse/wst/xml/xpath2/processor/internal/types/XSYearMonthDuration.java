@@ -442,9 +442,12 @@ public class XSYearMonthDuration extends XSDuration implements CmpEq, CmpLt,
 		} else if (at instanceof XSYearMonthDuration) {
 			XSYearMonthDuration md = (XSYearMonthDuration) at;
 
-			double res = (double) monthValue() / md.monthValue();
+			if (md.monthValue() == 0)
+				throw DynamicError.div_zero(null);
 
-			return ResultSequenceFactory.create_new(new XSDecimal(new BigDecimal(res)));
+			BigDecimal res = new BigDecimal(monthValue()).divide(new BigDecimal(md.monthValue()), 18, BigDecimal.ROUND_HALF_EVEN);
+
+			return ResultSequenceFactory.create_new(new XSDecimal(res));
 		} else {
 			DynamicError.throw_type_error();
 			return null; // unreach

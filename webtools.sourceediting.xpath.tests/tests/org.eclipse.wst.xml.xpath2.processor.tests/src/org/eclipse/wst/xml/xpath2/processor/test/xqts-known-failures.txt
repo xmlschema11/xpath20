@@ -32,15 +32,6 @@ K-YearMonthDurationAddDT-2
 K-YearMonthDurationMultiply-2
 K-YearMonthDurationMultiply-3
 
-# Defect of the processor: arithmetic on durations, dates and times gives wrong values
-K-DateAddDTD-1
-K-DateSubtractDTD-1
-K-DayTimeDurationAdd-3
-K-DayTimeDurationDivide-1
-K-DayTimeDurationMultiply-1
-K-TimeSubtractDTD-1
-K-YearMonthDurationDivideYMD-1
-
 # Defect of the processor: castable as hides the errors of its operand
 K2-SeqExprCastable-3
 K2-SeqExprCastable-4

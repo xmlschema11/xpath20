@@ -17,12 +17,7 @@
 package org.eclipse.wst.xml.xpath2.processor.internal.types;
 
 import java.math.BigDecimal;
-import java.util.Calendar;
 import java.util.regex.Pattern;
-
-import javax.xml.datatype.DatatypeConfigurationException;
-import javax.xml.datatype.DatatypeFactory;
-import javax.xml.datatype.Duration;
 
 import org.eclipse.wst.xml.xpath2.processor.DynamicError;
 import org.eclipse.wst.xml.xpath2.processor.ResultSequence;
@@ -78,7 +73,8 @@ public class XSDayTimeDuration extends XSDuration implements CmpEq, CmpLt,
 	 *            Number of seconds in the duration of time
 	 */
 	public XSDayTimeDuration(double secs) {
-		super(0, 0, 0, 0, 0, Math.abs(secs), secs < 0);
+		// to microseconds, so that the errors of the arithmetic on doubles go away
+		super(0, 0, 0, 0, 0, BigDecimal.valueOf(Math.abs(secs)).setScale(6, BigDecimal.ROUND_HALF_EVEN).doubleValue(), secs < 0);
 	}
 
 	/**
@@ -375,24 +371,14 @@ public class XSDayTimeDuration extends XSDuration implements CmpEq, CmpLt,
 			}
 			
 			return ResultSequenceFactory.create_new(new XSDayTimeDuration(
-					ret.intValue()));	
+					ret.doubleValue()));	
 		} else if (at instanceof XSDayTimeDuration) {
 			XSDuration md = (XSDuration) at;
 
-			BigDecimal res = null;
-			try {
-                Duration thisDuration  = DatatypeFactory.newInstance().newDuration(string_value());
-				Duration mdduration = DatatypeFactory.newInstance().newDuration(md.string_value());
-				double thistime = thisDuration.getTimeInMillis(Calendar.getInstance());
-				double thattime = mdduration.getTimeInMillis(Calendar.getInstance());
-				res = new BigDecimal(thistime);
-				BigDecimal l = new BigDecimal(thattime);
-				res = res.divide(l, 18, BigDecimal.ROUND_HALF_EVEN);
-			} catch (DatatypeConfigurationException ex) {
-				
-			}
+			if (md.value() == 0)
+				throw DynamicError.div_zero(null);
 
-//			double res = value() / md.value();
+			BigDecimal res = BigDecimal.valueOf(value()).divide(BigDecimal.valueOf(md.value()), 18, BigDecimal.ROUND_HALF_EVEN);
 
 			return ResultSequenceFactory.create_new(new XSDecimal(res));
 		} else {

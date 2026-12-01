@@ -24,7 +24,6 @@ import java.util.TimeZone;
 import javax.xml.datatype.DatatypeConfigurationException;
 import javax.xml.datatype.DatatypeFactory;
 import javax.xml.datatype.Duration;
-import javax.xml.datatype.XMLGregorianCalendar;
 
 import org.eclipse.wst.xml.xpath2.processor.DynamicContext;
 import org.eclipse.wst.xml.xpath2.processor.DynamicError;
@@ -384,23 +383,22 @@ Cloneable {
 	private ResultSequence minusXSDayTimeDuration(AnyType at) {
 		XSDuration val = (XSDuration) at;
 
-		XSTime res = null;
 		try {
-			res = (XSTime) clone();
+			XSTime res = (XSTime) clone();
+			add_time(res.calendar(), -val.time_value());
+			return ResultSequenceFactory.create_new(res);
 		} catch (CloneNotSupportedException err) {
 			return null;
 		}
+	}
 
-		try {
-			XMLGregorianCalendar xmlCal = DatatypeFactory.newInstance().newXMLGregorianCalendar((GregorianCalendar)calendar());
-			Duration dtduration = DatatypeFactory.newInstance().newDuration(val.string_value());
-			xmlCal.add(dtduration.negate());
-			res = new XSTime(xmlCal.toGregorianCalendar(), res.tz());
-		} catch (DatatypeConfigurationException ex) {
-			
-		}
-
-		return ResultSequenceFactory.create_new(res);
+	// times are compared on the same date, so the date does not change
+	private static void add_time(Calendar cal, double seconds) {
+		int year = cal.get(Calendar.YEAR);
+		int month = cal.get(Calendar.MONTH);
+		int day = cal.get(Calendar.DAY_OF_MONTH);
+		cal.add(Calendar.MILLISECOND, (int) Math.round(seconds * 1000.0));
+		cal.set(year, month, day);
 	}
 
 	private ResultSequence minusXSTimeDuration(AnyType at) {
@@ -431,11 +429,8 @@ Cloneable {
 				.get_single_type(arg, XSDayTimeDuration.class);
 
 		try {
-			double ms = val.time_value() * 1000.0;
-
 			XSTime res = (XSTime) clone();
-
-			res.calendar().add(Calendar.MILLISECOND, (int) ms);
+			add_time(res.calendar(), val.time_value());
 
 			return ResultSequenceFactory.create_new(res);
 		} catch (CloneNotSupportedException err) {
