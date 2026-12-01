@@ -373,7 +373,3 @@ K-AdjTimeToTimezoneFunc-9
 K-AdjTimeToTimezoneFunc-11
 K-AdjTimeToTimezoneFunc-13
 K-AdjTimeToTimezoneFunc-16
-
-# Defect of the processor: unary plus and minus of an empty sequence
-K2-NumericUnaryMinus-9
-K2-NumericUnaryPlus-2

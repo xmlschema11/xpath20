@@ -163,6 +163,9 @@ public class FsPlus extends Function {
 			DynamicError.throw_type_error();
 		ResultSequence arg = (ResultSequence) args.iterator().next();
 
+		if (arg.empty())
+			return arg;
+
 		// make sure we got only one numeric atom
 		if (arg.size() != 1)
 			DynamicError.throw_type_error();
