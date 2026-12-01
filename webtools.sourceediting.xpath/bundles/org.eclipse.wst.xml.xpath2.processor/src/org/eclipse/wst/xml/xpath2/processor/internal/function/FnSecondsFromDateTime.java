@@ -81,7 +81,7 @@ public class FnSecondsFromDateTime extends Function {
 
 		double res = dt.second();
 
-		rs.add(new XSDecimal(new BigDecimal(res)));
+		rs.add(new XSDecimal(BigDecimal.valueOf(res)));
 
 		return rs;
 	}
