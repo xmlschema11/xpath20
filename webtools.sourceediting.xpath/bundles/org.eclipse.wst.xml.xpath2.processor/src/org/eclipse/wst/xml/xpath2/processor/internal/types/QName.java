@@ -129,7 +129,16 @@ public class QName extends CtrType implements CmpEq {
 
 		AnyAtomicType aat = (AnyAtomicType) arg.first();
 
-		if (!(aat instanceof XSString) && !(aat instanceof QName))
+		// a QName keeps its namespace, which its string value does not have
+		if (aat instanceof QName) {
+			QName source = (QName) aat;
+			QName qname = new QName(source.prefix(), source.local());
+			qname.set_namespace(source.namespace());
+			rs.add(qname);
+			return rs;
+		}
+
+		if (!(aat instanceof XSString))
 			throw DynamicError.invalidType();
 		
 		String sarg = aat.string_value();

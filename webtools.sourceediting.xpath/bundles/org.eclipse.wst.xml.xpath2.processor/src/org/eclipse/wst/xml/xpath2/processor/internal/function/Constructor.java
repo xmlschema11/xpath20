@@ -18,8 +18,10 @@ import java.util.Collection;
 
 import org.eclipse.wst.xml.xpath2.processor.DynamicError;
 import org.eclipse.wst.xml.xpath2.processor.ResultSequence;
+import org.eclipse.wst.xml.xpath2.processor.StaticContext;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.CtrType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.QName;
+import org.eclipse.wst.xml.xpath2.processor.internal.types.XSString;
 
 /**
  * Constructor class for functions.
@@ -61,7 +63,22 @@ public class Constructor extends Function {
 			DynamicError.invalidType();
 
 		// do it
-		return _atomic_type.cast(arg);
+		ResultSequence rs = _atomic_type.cast(arg);
+		if (_atomic_type instanceof QName && arg.first() instanceof XSString)
+			resolve_namespace((QName) rs.first());
+		return rs;
+	}
+
+	// a string becomes a QName with the namespaces of the static context
+	private void resolve_namespace(QName qname) throws DynamicError {
+		StaticContext sc = static_context();
+		String prefix = qname.prefix();
+		if (prefix == null)
+			qname.set_namespace(sc.default_namespace());
+		else if (sc.prefix_exists(prefix))
+			qname.set_namespace(sc.resolve_prefix(prefix));
+		else
+			throw DynamicError.invalidPrefix();
 	}
 
 }

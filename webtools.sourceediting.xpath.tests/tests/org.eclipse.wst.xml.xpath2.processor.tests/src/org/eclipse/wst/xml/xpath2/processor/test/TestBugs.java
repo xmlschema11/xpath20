@@ -2575,7 +2575,19 @@ public class TestBugs extends AbstractPsychoPathTest {
 		String actual = result.string_value();
 		assertEquals("true", actual);
 	}
-	
+
+	public void testQNameFromQName() throws Exception {
+		URL fileURL = bundle.getEntry("/bugTestFiles/resQName.xml");
+		loadDOMDocument(fileURL);
+
+		DynamicContext dc = setupDynamicContext(getGrammar());
+
+		assertXPathTrue("namespace-uri-from-QName(xs:QName(QName('http://www.example.com/q', 'p:l'))) eq 'http://www.example.com/q'", dc, domDoc);
+		assertXPathTrue("namespace-uri-from-QName(QName('http://www.example.com/q', 'p:l') cast as xs:QName) eq 'http://www.example.com/q'", dc, domDoc);
+		assertXPathTrue("prefix-from-QName(xs:QName(QName('http://www.example.com/q', 'p:l'))) eq 'p'", dc, domDoc);
+		assertXPathTrue("xs:QName(QName('', 'l')) eq QName('', 'l')", dc, domDoc);
+	}
+
 	public void testBug_namespaceUriFromQName_1() throws Exception {
 		// improving implementation of fn:namespace-uri-from-QName
 		

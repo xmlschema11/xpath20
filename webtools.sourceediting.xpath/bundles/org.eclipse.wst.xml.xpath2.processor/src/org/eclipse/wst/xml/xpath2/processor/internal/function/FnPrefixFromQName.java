@@ -74,15 +74,8 @@ public class FnPrefixFromQName extends Function {
 		QName qname = (QName) arg1.first();
 
 		String prefix = qname.prefix();
-		
-
-		if (prefix != null) {
-			if (dc.prefix_exists(prefix)) {
-				  rs.add(new XSNCName(prefix));
-			} else {
-				throw DynamicError.invalidPrefix();
-			}
-		} 
+		if (prefix != null)
+			rs.add(new XSNCName(prefix));
 
 		return rs;
 	}

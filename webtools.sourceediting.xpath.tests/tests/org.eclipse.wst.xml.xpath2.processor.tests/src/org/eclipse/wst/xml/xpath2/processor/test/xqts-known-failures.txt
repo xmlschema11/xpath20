@@ -16,9 +16,6 @@ Comp-notation-19
 Comp-notation-20
 Comp-notation-21
 
-# Defect of the processor: fn:prefix-from-QName raises an error for a prefix that is not in the static context
-K-PrefixFromQName-4
-
 # Defect of the processor: operators and comparisons with operands of types they do not accept do not raise XPTY0004
 K2-BooleanEqual-1
 K2-TimeAddDTD-1
