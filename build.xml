@@ -16,8 +16,6 @@
 
     <property name="engine.dir" location="webtools.sourceediting.xpath/bundles/org.eclipse.wst.xml.xpath2.processor"/>
     <property name="tests.dir" location="webtools.sourceediting.xpath.tests/tests/org.eclipse.wst.xml.xpath2.processor.tests"/>
-    <!-- the input and expected output files of the W3C test suite -->
-    <property name="xqts.parent.dir" location="webtools.sourceediting.xpath.tests_master/tests"/>
     <property name="test-support.dir" location="test-support/src"/>
 
     <property name="build.dir" location="build"/>
@@ -248,8 +246,8 @@
                 <pathelement location="${tests.classes}"/>
                 <path refid="tests.classpath"/>
             </classpath>
-            <!-- see test-support/src; the first directory has the newer version of the test files -->
-            <sysproperty key="bundle.dirs" path="${tests.dir}/..${path.separator}${xqts.parent.dir}"/>
+            <!-- see test-support/src: the tests and the W3C test suite are in this directory -->
+            <sysproperty key="bundle.dirs" path="${tests.dir}/.."/>
             <sysproperty key="java.protocol.handler.pkgs" value="standalone.protocols"/>
             <formatter type="brief" usefile="false"/>
             <formatter type="xml"/>
