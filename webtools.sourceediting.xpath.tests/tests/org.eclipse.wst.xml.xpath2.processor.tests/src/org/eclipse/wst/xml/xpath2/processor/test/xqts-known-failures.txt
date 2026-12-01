@@ -249,9 +249,6 @@ K-dateTimesSubtract-4
 K-dateTimesSubtract-5
 K-dateTimesSubtract-6
 
-# Defect of the processor: range expressions do not check and cast their operands
-K-NumericEqual-45
-
 # Defect of the processor: spaces and comments are accepted inside a QName or a wildcard
 K2-Axes-5
 K2-Axes-6

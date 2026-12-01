@@ -30,6 +30,7 @@ import org.eclipse.wst.xml.xpath2.processor.internal.SeqType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.AnyAtomicType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.AnyType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.AttrType;
+import org.eclipse.wst.xml.xpath2.processor.internal.types.CtrType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.ElementType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.NumericType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.QName;
@@ -227,6 +228,10 @@ public abstract class Function {
 					if (expected_aat instanceof XSString) {
 					   XSString strType = new XSString(item.string_value());
 					   converted = ResultSequenceFactory.create_new(strType);
+					}
+					else if (expected_aat instanceof CtrType) {
+					   // the function conversion rules cast it to the expected type
+					   converted = ((CtrType) expected_aat).constructor(ResultSequenceFactory.create_new(item));
 					}
 					else {
 					   converted = ResultSequenceFactory.create_new(item);
