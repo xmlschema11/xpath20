@@ -256,11 +256,5 @@ K2-SeqMINFunc-5
 # Defect of the processor: the comparison of strings with characters outside the BMP
 K2-StringLT-1
 
-# Defect of the processor: the functions that take the context item do not check that it is a node
-K-NilledFunc-1
-fn-base-uri-2
-fn-local-name-2
-fn-namespace-uri-3
-
 # Defect of the processor: the root of an absent context item is an empty sequence
 K2-Axes-45

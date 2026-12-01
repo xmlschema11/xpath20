@@ -86,6 +86,8 @@ public class FnBaseUri extends Function {
 		  // get base-uri from the context item.
 		  AnyType contextItem = d_context.context_item();
 		  if (contextItem != null) {
+			if (!(contextItem instanceof NodeType))
+				DynamicError.invalidType();
 			rs = getBaseUri(contextItem);
 		  }
 		  else {

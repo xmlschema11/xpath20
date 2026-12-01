@@ -76,6 +76,9 @@ public class FnLocalName extends Function {
 			if (context.context_item() == null)
 				throw DynamicError.contextUndefined();
 			else {
+				// the context item must be a node
+				if (!(context.context_item() instanceof NodeType))
+					DynamicError.invalidType();
 				arg1 = ResultSequenceFactory.create_new();
 				arg1.add(context.context_item());
 			}

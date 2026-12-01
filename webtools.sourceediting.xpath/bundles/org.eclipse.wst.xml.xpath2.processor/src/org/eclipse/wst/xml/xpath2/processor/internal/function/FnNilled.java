@@ -33,7 +33,7 @@ public class FnNilled extends Function {
 	 * Constructor for FnNilled.
 	 */
 	public FnNilled() {
-		super(new QName("nilled"), 0, 1);
+		super(new QName("nilled"), 1);
 	}
 
 	/**
