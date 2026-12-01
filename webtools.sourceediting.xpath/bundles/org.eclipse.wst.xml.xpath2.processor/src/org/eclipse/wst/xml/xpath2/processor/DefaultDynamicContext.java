@@ -36,6 +36,7 @@ import java.util.TimeZone;
 import org.apache.xerces.xs.XSModel;
 import org.eclipse.wst.xml.xpath2.processor.internal.DefaultStaticContext;
 import org.eclipse.wst.xml.xpath2.processor.internal.Focus;
+import org.eclipse.wst.xml.xpath2.processor.internal.function.AbstractURIFunction;
 import org.eclipse.wst.xml.xpath2.processor.internal.function.Function;
 import org.eclipse.wst.xml.xpath2.processor.internal.function.FunctionLibrary;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.AnyType;
@@ -224,12 +225,13 @@ public class DefaultDynamicContext extends DefaultStaticContext implements
 	 */
 	public URI resolve_uri(String uri) {
 		try {
-			URI realURI = URI.create(uri);
+			// the characters that a URI cannot have are escaped, as fn:iri-to-uri does
+			URI realURI = URI.create(AbstractURIFunction.escape_uri(uri, false, true));
 			if (realURI.isAbsolute()) {
 				return realURI;
 			} else {
 				URI baseURI = URI.create(base_uri().string_value());
-				return baseURI.resolve(uri);
+				return baseURI.resolve(realURI);
 			}
 		} catch (IllegalArgumentException iae) {
 			return null;
@@ -252,6 +254,9 @@ public class DefaultDynamicContext extends DefaultStaticContext implements
 		} catch (MalformedURLException e) {
 			return null;
 		} catch (IOException e) {
+			return null;
+		} catch (IllegalArgumentException e) {
+			// a URI that is not of a URL, like http:%5C
 			return null;
 		}
 	}

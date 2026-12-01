@@ -160,17 +160,13 @@ public class XercesLoader implements DOMLoader {
 			}
 			return builder.parse(in);
 		} catch (SAXException e) {
-			//throw new DOMLoaderException("SAX exception: " + e.getMessage());
-			e.printStackTrace();
+			throw new DOMLoaderException("SAX exception: " + e.getMessage());
 		} catch (ParserConfigurationException e) {
 			throw new DOMLoaderException("Parser configuration exception: "
 					+ e.getMessage());
 		} catch (IOException e) {
 			throw new DOMLoaderException("IO exception: " + e.getMessage());
 		}
-		
-		return null;
-
 	}
 
 	/**

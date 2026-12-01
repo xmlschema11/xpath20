@@ -19,17 +19,12 @@ Comp-notation-21
 # Defect of the processor: fn:prefix-from-QName raises an error for a prefix that is not in the static context
 K-PrefixFromQName-4
 
-# Defect of the processor: fn:doc with documents that have a DTD, are not in UTF-8 or are not well-formed
-K2-SeqDocFunc-7
-K2-SeqDocFunc-8
+# Defect of the test: the serialization of a document with a DTD, in UTF-16 or with a comment before the root
 fn-doc-25
 fn-doc-26
-fn-doc-27
-fn-doc-28
 fn-doc-29
 fn-doc-30
 fn-doc-31
-fn-doc-35
 
 # Defect of the processor: operators and comparisons with operands of types they do not accept do not raise XPTY0004
 K2-BooleanEqual-1

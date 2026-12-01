@@ -24,7 +24,6 @@ import org.eclipse.wst.xml.xpath2.processor.DynamicError;
 import org.eclipse.wst.xml.xpath2.processor.ResultSequence;
 import org.eclipse.wst.xml.xpath2.processor.ResultSequenceFactory;
 import org.eclipse.wst.xml.xpath2.processor.internal.SeqType;
-import org.eclipse.wst.xml.xpath2.processor.internal.types.AnyType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.QName;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSString;
 
@@ -119,9 +118,11 @@ public abstract class AbstractURIFunction extends Function {
 			return rs;
 		}
 				
-		AnyType aat = arg1.first();
-		String str = aat.string_value();
+		rs.add(new XSString(escape_uri(arg1.first().string_value(), escape_delimiters, escape_space)));
+		return rs;
+	}
 
+	public static String escape_uri(String str, boolean escape_delimiters, boolean escape_space) {
 		ByteBuffer buffer = UTF_8.encode(str);
 		StringBuffer sb = new StringBuffer();
 	
@@ -138,9 +139,7 @@ public abstract class AbstractURIFunction extends Function {
 				sb.append((char)x);
 		}
 	
-		rs.add(new XSString(sb.toString()));
-	
-		return rs;
+		return sb.toString();
 	}
 
 	/**
