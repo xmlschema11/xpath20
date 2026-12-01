@@ -332,8 +332,11 @@ public class DefaultStaticContext implements StaticContext {
 	 */
 	public boolean type_defined(QName qname) {
 		
+		if (builtinTypes.atomic_type(qname) != null) {
+			return true;
+		}
 		if (_schema == null) {
-			return builtinTypes.atomic_type(qname) != null;
+			return false;
 		}
 
 		XSTypeDefinition td = _schema.getTypeDefinition(qname.local(), qname

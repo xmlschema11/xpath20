@@ -3170,6 +3170,17 @@ public class TestBugs extends AbstractPsychoPathTest {
 		assertXPathTrue("empty(xs:string(/Test/missing))", dc, domDoc);
 	}
 
+	public void testBuiltinAtomicTypesWithSchema() throws Exception {
+		URL fileURL = bundle.getEntry("/bugTestFiles/bug393904_1.xml");
+		URL schemaURL = bundle.getEntry("/bugTestFiles/bug393904_1.xsd");
+		loadDOMDocument(fileURL, schemaURL);
+		DynamicContext dc = setupDynamicContext(getGrammar(schemaURL));
+
+		assertXPathTrue("data(/Elem/Y) instance of xs:untypedAtomic", dc, domDoc);
+		assertXPathTrue("data(/Elem/Y) instance of xs:anyAtomicType", dc, domDoc);
+		assertXPathTrue("xs:untypedAtomic('1') instance of xs:anyAtomicType", dc, domDoc);
+	}
+
 	private CollationProvider createLengthCollatorProvider() {
 		return new CollationProvider() {
 			@SuppressWarnings("unchecked")
