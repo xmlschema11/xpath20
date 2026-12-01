@@ -11,6 +11,7 @@
 
 package org.eclipse.wst.xml.xpath2.processor;
 
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Iterator;
 
@@ -93,6 +94,10 @@ public class StaticNameResolver implements XPathVisitor, StaticChecker {
 		 */
 		private static final long serialVersionUID = 3898564402981741950L;
 	}
+
+	// the built-in types that are not atomic
+	private static final Collection NON_ATOMIC_TYPES = Arrays.asList(new String[] {
+		"anyType", "anySimpleType", "untyped", "IDREFS", "NMTOKENS", "ENTITIES" });
 
 	private StaticContext _sc;
 	private StaticNameError _err;
@@ -830,24 +835,31 @@ public class StaticNameResolver implements XPathVisitor, StaticChecker {
 	 *            is the expression.
 	 * @return null.
 	 */
-	// XXX NO CHECK ?
 	public Object visit(AttributeTest e) {
 		QName name = e.name();
 
-		if (name == null)
-			return null;
-
-		if (!_sc.expand_qname(name))
+		if (name != null && !_sc.expand_qname(name))
 			report_bad_prefix(name.prefix());
 
-		name = e.type();
-		if (name == null)
-			return null;
-
-		if (!_sc.expand_elem_type_qname(name))
-			report_bad_prefix(name.prefix());
+		check_type(e.type());
 
 		return null;
+	}
+
+	// the type of element(N, T) and attribute(N, T) must be an in-scope schema type
+	private void check_type(QName type) {
+		if (type == null)
+			return;
+
+		if (!_sc.expand_elem_type_qname(type))
+			report_bad_prefix(type.prefix());
+
+		if (_sc.type_defined(type))
+			return;
+		if (XSCtrLibrary.XML_SCHEMA_NS.equals(type.namespace()) && NON_ATOMIC_TYPES.contains(type.local()))
+			return;
+
+		report_error(new StaticNameError("Type not defined: " + type.string()));
 	}
 
 	/**
@@ -877,22 +889,13 @@ public class StaticNameResolver implements XPathVisitor, StaticChecker {
 	 *            is the expression.
 	 * @return null.
 	 */
-	// XXX NO SEMANTIC CHECK?!
 	public Object visit(ElementTest e) {
 		QName name = e.name();
 
-		if (name == null)
-			return null;
-
-		if (!_sc.expand_elem_type_qname(name))
+		if (name != null && !_sc.expand_elem_type_qname(name))
 			report_bad_prefix(name.prefix());
 
-		name = e.type();
-		if (name == null)
-			return null;
-
-		if (!_sc.expand_elem_type_qname(name))
-			report_bad_prefix(name.prefix());
+		check_type(e.type());
 
 		return null;
 	}

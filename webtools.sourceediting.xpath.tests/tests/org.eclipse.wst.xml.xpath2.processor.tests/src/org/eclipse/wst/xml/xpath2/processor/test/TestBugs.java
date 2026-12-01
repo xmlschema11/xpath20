@@ -1261,18 +1261,23 @@ public class TestBugs extends AbstractPsychoPathTest {
 		DynamicContext dc = setupDynamicContext(schema);
 
 		String xpath = "Example/Transportation/mode instance of element(mode, abc)";
-		XPath path = compileXPath(dc, xpath);
-
-		Evaluator eval = new DefaultEvaluator(dc, domDoc);
-		ResultSequence rs = eval.evaluate(path);
-
-		XSBoolean result = (XSBoolean) rs.first();
-
-		String actual = result.string_value();
-
-		assertEquals("false", actual);
+		assertStaticError("XPST0008", xpath, dc);
 	}
-	
+
+	public void testBuiltinTypesWithSchema() throws Exception {
+		URL fileURL = bundle.getEntry("/bugTestFiles/attrNodeTest.xml");
+		URL schemaURL = bundle.getEntry("/bugTestFiles/attrNodeTest.xsd");
+		loadDOMDocument(fileURL, schemaURL);
+
+		// the types of XPath are known without the library of the constructor functions
+		DefaultDynamicContext dc = new DefaultDynamicContext(getGrammar(schemaURL), domDoc);
+		dc.add_namespace("xs", "http://www.w3.org/2001/XMLSchema");
+
+		assertXPathFalse("Example/x[1]/@mesg instance of attribute(*, xs:untypedAtomic)", dc, domDoc);
+		assertXPathFalse("Example/x[1] instance of element(*, xs:anyAtomicType)", dc, domDoc);
+		assertStaticError("XPST0008", "Example/x[1] instance of element(*, xs:foo)", dc);
+	}
+
 	public void testXPathInstanceOf5() throws Exception {
 		// Bug 298267
 		URL fileURL = bundle.getEntry("/bugTestFiles/attrNodeTest.xml");
@@ -1626,16 +1631,7 @@ public class TestBugs extends AbstractPsychoPathTest {
 		DynamicContext dc = setupDynamicContext(schema);
 
 		String xpath = "Example/x[1]/@mesg instance of attribute(*, abc)";
-		XPath path = compileXPath(dc, xpath);
-
-		Evaluator eval = new DefaultEvaluator(dc, domDoc);
-		ResultSequence rs = eval.evaluate(path);
-
-		XSBoolean result = (XSBoolean) rs.first();
-
-		String actual = result.string_value();
-
-		assertEquals("false", actual);
+		assertStaticError("XPST0008", xpath, dc);
 	}
 	
 	public void testAttrNode_Test5() throws Exception {
@@ -1676,16 +1672,7 @@ public class TestBugs extends AbstractPsychoPathTest {
 		DynamicContext dc = setupDynamicContext(schema);
 
 		String xpath = "Example/x[1]/@mesg instance of attribute(mesg, abc)";
-		XPath path = compileXPath(dc, xpath);
-
-		Evaluator eval = new DefaultEvaluator(dc, domDoc);
-		ResultSequence rs = eval.evaluate(path);
-
-		XSBoolean result = (XSBoolean) rs.first();
-
-		String actual = result.string_value();
-
-		assertEquals("false", actual);
+		assertStaticError("XPST0008", xpath, dc);
 	}
 	
 	public void testAttrNode_Test7() throws Exception {
@@ -3208,6 +3195,22 @@ public class TestBugs extends AbstractPsychoPathTest {
 		assertDynamicError("FOTY0012", "data(/X/U)", dc, domDoc);
 		// an element without a declaration is xs:anyType, which is mixed
 		assertXPathTrue("data(/X/Z/z1) instance of xs:untypedAtomic", dc, domDoc);
+	}
+
+	public void testUntypedNodeTypes() throws Exception {
+		URL fileURL = bundle.getEntry("/bugTestFiles/fnindexof.xml");
+		loadDOMDocument(fileURL);
+
+		DynamicContext dc = setupDynamicContext(getGrammar());
+
+		assertXPathTrue("/X instance of element(*, xs:untyped)", dc, domDoc);
+		assertXPathTrue("/X instance of element(X, xs:anyType)", dc, domDoc);
+		assertXPathFalse("/X instance of element(*, xs:anyAtomicType)", dc, domDoc);
+		assertXPathTrue("/X/@attr instance of attribute(*, xs:untypedAtomic)", dc, domDoc);
+		assertXPathTrue("/X/@attr instance of attribute(attr, xs:anySimpleType)", dc, domDoc);
+		assertXPathFalse("/X/@attr instance of attribute(*, xs:string)", dc, domDoc);
+		assertStaticError("XPST0008", "/X instance of element(*, xs:foo)", dc);
+		assertStaticError("XPST0008", "/X/@attr instance of attribute(*, foo)", dc);
 	}
 
 	private CollationProvider createLengthCollatorProvider() {

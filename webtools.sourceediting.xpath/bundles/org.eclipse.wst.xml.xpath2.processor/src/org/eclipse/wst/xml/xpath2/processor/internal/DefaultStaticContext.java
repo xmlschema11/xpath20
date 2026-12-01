@@ -462,27 +462,30 @@ public class DefaultStaticContext implements StaticContext {
 	 */
 	public boolean derives_from(NodeType at, QName et) {
 		
-		boolean isDerivedFrom = false;		
+		boolean isDerivedFrom = false;
+
+		if (et.namespace() == null) {
+			String pre = et.prefix();
+			if (pre != null) {
+				if (prefix_exists(pre)) {
+					et.set_namespace(resolve_prefix(pre));
+				} else
+					assert false;
+			} else
+				et.set_namespace(default_namespace());
+		}
 
 		ItemPSVI psvi = (ItemPSVI) at.node_value();
 		XSTypeDefinition td = psvi.getTypeDefinition();
 		if (td != null) {
 			short method = 0;
-			if (et.namespace() == null) {
-				String pre = et.prefix();
-				if (pre != null) {
-					if (prefix_exists(pre)) {
-						et.set_namespace(resolve_prefix(pre));
-					} else
-						assert false;
-				} else
-					et.set_namespace(default_namespace());
-			}
+			// the name of an anonymous type is null
+			boolean anyType = "anyType".equals(td.getName());
             if (XMLConstants.W3C_XML_SCHEMA_NS_URI.equals(et.namespace()) && "anyType".equals(et.local()) ||
-            	td.getName().equals("anyType") && "anyType".equals(et.local())) {
+            	anyType && "anyType".equals(et.local())) {
             	isDerivedFrom = true;
             }
-            else if ((td.getName().equals("anyType") && !"anyType".equals(et.local())) ||
+            else if ((anyType && !"anyType".equals(et.local())) ||
             		(!"anyType".equals(et.local()) && !type_defined(et) && !function_exists(et, 1))) {
             	isDerivedFrom = false;
             }
@@ -491,15 +494,27 @@ public class DefaultStaticContext implements StaticContext {
             }
 		}
 		else {
-			// check the case for XDM types "untypedAtomic" and "untyped"
-			if ((at instanceof AttrType && "untypedAtomic".equals(et.local())) ||
-				(at instanceof ElementType && "untyped".equals(et.local()))) {
-				isDerivedFrom = true;
-			}
+			isDerivedFrom = untyped_derives_from(at, et);
 		}
 
 		return isDerivedFrom;
-		
+
+	}
+
+	// an element without a type is xs:untyped, an attribute xs:untypedAtomic
+	private static boolean untyped_derives_from(NodeType at, QName et) {
+		if (!XMLConstants.W3C_XML_SCHEMA_NS_URI.equals(et.namespace()))
+			return false;
+
+		String local = et.local();
+		if ("anyType".equals(local))
+			return true;
+		if (at instanceof ElementType)
+			return "untyped".equals(local);
+		if (at instanceof AttrType)
+			return "untypedAtomic".equals(local) || "anyAtomicType".equals(local)
+					|| "anySimpleType".equals(local);
+		return false;
 	}
 
 	/**

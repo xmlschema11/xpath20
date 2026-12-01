@@ -165,9 +165,7 @@ public class KindTestSITest extends AbstractPsychoPathTest {
 
 	public void testXPathInstanceOf5() throws Exception {
 		// Bug 298267
-		// This test should fail
 		String inputFile = "/TestSources/SpecialTypes.xml";
-		String expectedResult = "false";
 		URL fileURL = bundle.getEntry(inputFile);
 		Schema jaxpSchema = loadSchema();
 		loadDOMDocument(fileURL, jaxpSchema);
@@ -180,16 +178,7 @@ public class KindTestSITest extends AbstractPsychoPathTest {
 		// addUserDefinedSimpleTypes(schema, dc);
 
 		String xpath = "/root/InterleaveType instance of element(InterleaveType, InterleaveType2)";
-		XPath path = compileXPath(dc, xpath);
-
-		Evaluator eval = new DefaultEvaluator(dc, domDoc);
-		ResultSequence rs = eval.evaluate(path);
-
-		XSBoolean result = (XSBoolean) rs.first();
-
-		String actual = result.string_value();
-
-		assertEquals(expectedResult, actual);
+		assertStaticError("XPST0008", xpath, dc);
 
 	}
 	

@@ -661,6 +661,16 @@ public class AbstractPsychoPathTest extends XMLTestCase {
 		}
 	}
 
+	protected void assertStaticError(String code, String xpath, DynamicContext dc) throws XPathParserException {
+		try {
+			compileXPath(dc, xpath);
+			fail("Expected " + code + " from '" + xpath + "'");
+		}
+		catch (StaticError e) {
+			assertEquals(code, e.code());
+		}
+	}
+
 	@SuppressWarnings("unchecked")
 	protected <T extends AnyType> T evaluateSimpleXPath(String xpath, DynamicContext dc, Document doc, Class<T> resultClass) {
 		XPath path;
