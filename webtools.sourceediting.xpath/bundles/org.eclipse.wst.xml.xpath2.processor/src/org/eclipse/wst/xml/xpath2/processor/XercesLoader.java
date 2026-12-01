@@ -140,24 +140,22 @@ public class XercesLoader implements DOMLoader {
 		try {
 			DocumentBuilder builder = factory.newDocumentBuilder();
 
-			if (_validating) {
-				builder.setErrorHandler(new ErrorHandler() {
-					public void fatalError(SAXParseException e)
-							throws SAXException {
-						throw e;
-					}
+			builder.setErrorHandler(new ErrorHandler() {
+				public void fatalError(SAXParseException e)
+						throws SAXException {
+					throw e;
+				}
 
-					public void error(SAXParseException e)
-							throws SAXParseException {
+				public void error(SAXParseException e)
+						throws SAXParseException {
+					if (_validating)
 						throw e;
-					}
+				}
 
-					public void warning(SAXParseException e)
-							throws SAXParseException {
-						throw e; // XXX
-					}
-				});
-			}
+				// a warning does not make the document invalid
+				public void warning(SAXParseException e) {
+				}
+			});
 			return builder.parse(in);
 		} catch (SAXException e) {
 			throw new DOMLoaderException("SAX exception: " + e.getMessage());

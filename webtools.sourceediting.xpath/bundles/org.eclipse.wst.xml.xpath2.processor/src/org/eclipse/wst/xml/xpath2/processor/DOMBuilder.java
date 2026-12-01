@@ -47,7 +47,6 @@ public class DOMBuilder implements DOMLoader {
 	 *             DOM loader exception.
 	 * @return The loaded document.
 	 */
-	// XXX: fix error reporting
 	public Document load(InputStream in) throws DOMLoaderException {
 
 		DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
@@ -58,22 +57,20 @@ public class DOMBuilder implements DOMLoader {
 		try {
 			DocumentBuilder builder = factory.newDocumentBuilder();
 
-			// if(_validating) {
 			builder.setErrorHandler(new ErrorHandler() {
 				public void fatalError(SAXParseException e) throws SAXException {
 					throw e;
 				}
 
 				public void error(SAXParseException e) throws SAXParseException {
-					throw e;
+					if (_validating)
+						throw e;
 				}
 
-				public void warning(SAXParseException e)
-						throws SAXParseException {
-					throw e; // XXX
+				// a warning does not make the document invalid
+				public void warning(SAXParseException e) {
 				}
 			});
-			// }
 			return builder.parse(in);
 		} catch (SAXException e) {
 			throw new DOMLoaderException("SAX exception: " + e.getMessage());
