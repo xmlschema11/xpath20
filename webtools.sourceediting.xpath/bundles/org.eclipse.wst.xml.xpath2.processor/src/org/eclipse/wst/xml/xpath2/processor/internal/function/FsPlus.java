@@ -25,10 +25,12 @@ import org.eclipse.wst.xml.xpath2.processor.ResultSequence;
 import org.eclipse.wst.xml.xpath2.processor.ResultSequenceFactory;
 import org.eclipse.wst.xml.xpath2.processor.internal.TypeError;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.AnyType;
+import org.eclipse.wst.xml.xpath2.processor.internal.types.CalendarType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.NumericType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.QName;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDecimal;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDouble;
+import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDuration;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSFloat;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSInteger;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSUntypedAtomic;
@@ -209,6 +211,15 @@ public class FsPlus extends Function {
 		Iterator argi = cargs.iterator();
 		AnyType arg = ((ResultSequence) argi.next()).first();
 		ResultSequence arg2 = (ResultSequence) argi.next();
+
+		// only the duration has the operation in a number times a duration,
+		// and only the date or the time has it in a duration plus a date or a time
+		AnyType second = arg2.first();
+		if ((mname.equals("times") && arg instanceof NumericType && second instanceof XSDuration && type.isInstance(second))
+				|| (mname.equals("plus") && arg instanceof XSDuration && type.isInstance(arg) && second instanceof CalendarType)) {
+			arg2 = ResultSequenceFactory.create_new(arg);
+			arg = second;
+		}
 
 		if (!(type.isInstance(arg)))
 			DynamicError.throw_type_error();
