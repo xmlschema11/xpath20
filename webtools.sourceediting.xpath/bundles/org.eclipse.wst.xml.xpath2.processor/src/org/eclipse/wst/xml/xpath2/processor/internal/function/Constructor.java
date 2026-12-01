@@ -58,7 +58,7 @@ public class Constructor extends Function {
 		ResultSequence arg = (ResultSequence) args.iterator().next();
 
 		if (arg.size() > 1)
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 
 		// do it
 		return _atomic_type.cast(arg);

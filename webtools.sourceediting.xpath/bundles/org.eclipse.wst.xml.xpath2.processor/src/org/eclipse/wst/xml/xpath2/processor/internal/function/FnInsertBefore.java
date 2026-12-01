@@ -73,11 +73,11 @@ public class FnInsertBefore extends Function {
 
 		// sanity chex
 		if (arg2.size() != 1)
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 
 		AnyType at = arg2.first();
 		if (!(at instanceof XSInteger))
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 
 		// XXX cloning!
 		if (target.empty())

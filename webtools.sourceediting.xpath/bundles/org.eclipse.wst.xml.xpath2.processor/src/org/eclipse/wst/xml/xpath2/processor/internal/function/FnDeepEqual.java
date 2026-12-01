@@ -84,9 +84,10 @@ public class FnDeepEqual extends AbstractCollationEqualFunction {
 		String collationURI = context.default_collation_name();
 		if (citer.hasNext()) {
 			arg3 = (ResultSequence) citer.next();
-			if (!arg3.empty()) {
-				collationURI = arg3.first().string_value();
-			}
+			// the collation is a xs:string, not an optional one
+			if (arg3.empty())
+				DynamicError.invalidType();
+			collationURI = arg3.first().string_value();
 		}
 
 		boolean result = deep_equal(arg1, arg2, context, collationURI);

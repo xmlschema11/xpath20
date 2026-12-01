@@ -95,7 +95,7 @@ public class FnConcat extends Function {
 
 			// sanity check
 			if (size > 1)
-				DynamicError.throw_type_error();
+				DynamicError.invalidType();
 
 			if (size == 0) {
 				continue;

@@ -82,7 +82,7 @@ public class FnSubsequence extends Function {
 
 		AnyType at = startLoc.first();
 		if (!(at instanceof NumericType)) {
-			DynamicError.throw_type_error();
+			DynamicError.invalidType();
 		}
 
 		at = new XSDouble(at.string_value());
@@ -93,10 +93,10 @@ public class FnSubsequence extends Function {
 
 		if (length != null) {
 			if (length.size() != 1)
-				DynamicError.throw_type_error();
+				DynamicError.invalidType();
 			at = length.first();
 			if (!(at instanceof NumericType)) {
-				DynamicError.throw_type_error();
+				DynamicError.invalidType();
 			}
 			at = new XSDouble(at.string_value());
 			end = start + Math.floor(((XSDouble) at).double_value() + 0.5);

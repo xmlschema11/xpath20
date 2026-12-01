@@ -67,16 +67,6 @@ K-ReplaceFunc-8
 # Defect of the processor: fn:resolve-uri with a relative base URI
 fn-resolve-uri-24
 
-# Defect of the processor: function arguments of a wrong type raise FORG0006 instead of XPTY0004
-K2-ConcatFunc-1
-K2-ConcatFunc-2
-K2-ConcatFunc-3
-K2-SeqSubsequenceFunc-10
-K-SeqDeepEqualFunc-5
-K-SeqExprCast-145
-K-SeqInsertBeforeFunc-4
-K-SeqRemoveFunc-16
-
 # Defect of the processor: operators and comparisons with operands of types they do not accept do not raise XPTY0004
 K2-BooleanEqual-1
 K2-TimeAddDTD-1
@@ -244,6 +234,7 @@ K-dateTimesSubtract-3
 K-dateTimesSubtract-4
 K-dateTimesSubtract-5
 K-dateTimesSubtract-6
+K-SeqRemoveFunc-16
 
 # Defect of the processor: spaces and comments are accepted inside a QName or a wildcard
 K2-Axes-5
