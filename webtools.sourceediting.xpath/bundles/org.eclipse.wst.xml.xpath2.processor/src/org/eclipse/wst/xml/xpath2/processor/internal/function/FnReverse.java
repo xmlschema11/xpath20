@@ -80,7 +80,6 @@ public class FnReverse extends Function {
 		if (arg.empty())
 			return rs;
 
-		// XXX lame
 		ListIterator i = arg.iterator();
 
 		while (i.hasNext())

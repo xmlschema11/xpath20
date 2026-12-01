@@ -32,7 +32,6 @@ implements CmpEq, CmpGt, CmpLt,
 
 MathPlus, MathMinus, MathTimes, MathDiv, MathIDiv, MathMod {
 
-	// XXX needed for fn:boolean
 	/**
 	 * Check whether node represnts 0
 	 * 

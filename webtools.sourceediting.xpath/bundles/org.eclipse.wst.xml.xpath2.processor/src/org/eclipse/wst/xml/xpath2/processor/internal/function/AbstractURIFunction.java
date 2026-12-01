@@ -100,7 +100,10 @@ public abstract class AbstractURIFunction extends Function {
 	 * 
 	 * @param args
 	 *            have the URI escaping rules applied to them.
-	 * @param escape_space TODO
+	 * @param escape_delimiters
+	 *            whether the URI delimiters are escaped.
+	 * @param escape_space
+	 *            whether the spaces are escaped.
 	 * @throws DynamicError
 	 *             Dynamic error.
 	 * @return The result of applying the URI escaping rules to the arguments.
@@ -165,7 +168,6 @@ public abstract class AbstractURIFunction extends Function {
 	}
 
 	public ResultSequence evaluate(Collection args) throws DynamicError {
-		// TODO Auto-generated method stub
 		return null;
 	}
 

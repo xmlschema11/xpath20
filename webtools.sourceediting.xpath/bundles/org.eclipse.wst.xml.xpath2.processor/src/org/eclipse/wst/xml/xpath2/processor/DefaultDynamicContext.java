@@ -238,7 +238,6 @@ public class DefaultDynamicContext extends DefaultStaticContext implements
 		}
 	}
 
-	// XXX make it nice, and move it out as a utility function
 	private Document retrieve_doc(URI uri) {
 		try {
 			DOMLoader loader = new XercesLoader();

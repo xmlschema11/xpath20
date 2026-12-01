@@ -22,7 +22,6 @@ import org.eclipse.wst.xml.xpath2.processor.internal.types.NodeType;
  * tree in which the context node is found including the context node itself
  */
 public class PrecedingSiblingAxis extends ReverseAxis {
-	// XXX again, unify with following
 
 	/**
 	 * returns preceding nodes of the context node
@@ -35,14 +34,11 @@ public class PrecedingSiblingAxis extends ReverseAxis {
 	 */
 	public ResultSequence iterate(NodeType node, DynamicContext dc) {
 		boolean found = false;
-		// XXX check for attribute / namespace node... if so return
-		// empty sequence
 
 		// get the parent
 		ParentAxis pa = new ParentAxis();
 		ResultSequence rs = pa.iterate(node, dc);
 
-		// XXX: if no parent, out of luck i guess
 		if (rs.size() == 0)
 			return rs;
 

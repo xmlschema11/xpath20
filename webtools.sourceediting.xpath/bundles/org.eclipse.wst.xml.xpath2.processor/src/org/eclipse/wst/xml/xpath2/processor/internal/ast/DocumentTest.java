@@ -35,7 +35,6 @@ public class DocumentTest extends KindTest {
 	 */
 	public static final int SCHEMA_ELEMENT = 2;
 
-	// XXX: polymorphism
 	private int _type;
 
 	private AttrElemTest _etest;
@@ -108,12 +107,10 @@ public class DocumentTest extends KindTest {
 	}
 
 	public AnyType createTestType(ResultSequence rs) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 
 	public QName name() {
-		// TODO Auto-generated method stub
 		return null;
 	}
 

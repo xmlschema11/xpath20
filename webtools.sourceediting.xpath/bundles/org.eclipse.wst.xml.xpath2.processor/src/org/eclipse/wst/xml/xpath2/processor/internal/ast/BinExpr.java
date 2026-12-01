@@ -15,8 +15,6 @@ package org.eclipse.wst.xml.xpath2.processor.internal.ast;
  * Abstract class for a Binary operation.
  */
 public abstract class BinExpr extends Expr {
-	// XXX: review hierarchy - strictly should be Expr
-	// or rename to binop
 	private XPathNode _left;
 	private XPathNode _right;
 

@@ -114,7 +114,6 @@ public class FnInScopePrefixes extends Function {
 					if (attr.getNodeName().equals(XMLConstants.XMLNS_ATTRIBUTE)) {
 						prefix = "";
 					} else {
-						// Should we check the namespace in the Dynamic Context and return that???
 						prefix = attr.getLocalName();
 					}
 					if (prefix != null) {

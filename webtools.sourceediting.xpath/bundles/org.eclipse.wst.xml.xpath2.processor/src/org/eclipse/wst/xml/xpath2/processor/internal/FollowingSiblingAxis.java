@@ -37,14 +37,10 @@ public class FollowingSiblingAxis extends ForwardAxis {
 	 * @return The result of FollowingSiblingAxis.
 	 */
 	public ResultSequence iterate(NodeType node, DynamicContext dc) {
-		// XXX check for attribute / namespace node... if so return
-		// empty sequence
-		
 		// get the parent
 		ParentAxis pa = new ParentAxis();
 		ResultSequence rs = pa.iterate(node, dc);
 
-		// XXX: if no parent, out of luck i guess
 		if (rs.size() == 0)
 			return rs;
 
@@ -63,8 +59,6 @@ public class FollowingSiblingAxis extends ForwardAxis {
 			// include node...
 			i.remove();
 
-			// check reference of DOM object... should be correct ?!
-			// dunno... XXX
 			if (n.node_value() == node.node_value())
 				break;
 		}

@@ -39,7 +39,6 @@ public class FnError extends Function {
 	private static ArrayList _expected_args;
 	private static ArrayList _expected_args1;
 
-	// XXX overloaded...
 	/**
 	 * Constructor for FnError.
 	 */

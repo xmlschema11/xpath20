@@ -100,7 +100,6 @@ public class ElementType extends NodeType {
 	 * @return String representation of the element being stored
 	 */
 	public String string_value() {
-		// XXX can we cache ?
 		if (_string_value != null)
 			return _string_value;
 

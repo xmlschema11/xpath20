@@ -20,7 +20,7 @@ import org.eclipse.wst.xml.xpath2.processor.internal.types.QName;
 public abstract class AttrElemTest extends KindTest {
 	private QName _name;
 	private QName _type; // may be null
-	private boolean _wild; // use wild qname ?
+	private boolean _wild;
 
 	/**
 	 * Constructor for Attribute and Element tests. This takes in 3 inputs,

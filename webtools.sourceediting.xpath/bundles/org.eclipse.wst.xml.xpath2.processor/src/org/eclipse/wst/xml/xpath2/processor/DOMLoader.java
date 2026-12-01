@@ -38,7 +38,6 @@ public interface DOMLoader {
 	 * @param val
 	 *            is the validating boolean.
 	 */
-	// XXX: default is false ?! [document it ?]
 	public void set_validating(boolean val);
 
 }

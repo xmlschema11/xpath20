@@ -4650,7 +4650,7 @@ class CUP$XPathCup$actions {
           case 169: // ElementNameOrWildcard ::= STAR 
             {
               QName RESULT = null;
-		 RESULT = null; /* XXX */ 
+		 RESULT = null; 
               CUP$XPathCup$result = new org.eclipse.wst.xml.xpath2.processor.internal.cup.Symbol(7/*ElementNameOrWildcard*/, ((org.eclipse.wst.xml.xpath2.processor.internal.cup.Symbol)CUP$XPathCup$stack.elementAt(CUP$XPathCup$top-0)).left, ((org.eclipse.wst.xml.xpath2.processor.internal.cup.Symbol)CUP$XPathCup$stack.elementAt(CUP$XPathCup$top-0)).right, RESULT);
             }
           return CUP$XPathCup$result;
@@ -4678,7 +4678,6 @@ class CUP$XPathCup$actions {
 		int tright = ((org.eclipse.wst.xml.xpath2.processor.internal.cup.Symbol)CUP$XPathCup$stack.elementAt(CUP$XPathCup$top-2)).right;
 		QName t = (QName)((org.eclipse.wst.xml.xpath2.processor.internal.cup.Symbol) CUP$XPathCup$stack.elementAt(CUP$XPathCup$top-2)).value;
 		
-			     // XXX: wildcard!!
 			     boolean wild = false;
 			     if(e == null)
 			     	wild = true;
@@ -4700,7 +4699,6 @@ class CUP$XPathCup$actions {
 		int tright = ((org.eclipse.wst.xml.xpath2.processor.internal.cup.Symbol)CUP$XPathCup$stack.elementAt(CUP$XPathCup$top-1)).right;
 		QName t = (QName)((org.eclipse.wst.xml.xpath2.processor.internal.cup.Symbol) CUP$XPathCup$stack.elementAt(CUP$XPathCup$top-1)).value;
 		
-			     // XXX: wildcard!!
 			     boolean wild = false;
 			     if(e == null)
 			     	wild = true;
@@ -4719,7 +4717,6 @@ class CUP$XPathCup$actions {
 		int eright = ((org.eclipse.wst.xml.xpath2.processor.internal.cup.Symbol)CUP$XPathCup$stack.elementAt(CUP$XPathCup$top-1)).right;
 		QName e = (QName)((org.eclipse.wst.xml.xpath2.processor.internal.cup.Symbol) CUP$XPathCup$stack.elementAt(CUP$XPathCup$top-1)).value;
 		
-			     // XXX: wildcard!!
 			     boolean wild = false;
 			     if(e == null)
 			     	wild = true;
@@ -4767,7 +4764,7 @@ class CUP$XPathCup$actions {
           case 161: // AttribNameOrWildcard ::= STAR 
             {
               QName RESULT = null;
-		 RESULT = null; /* XXX */ 
+		 RESULT = null; 
               CUP$XPathCup$result = new org.eclipse.wst.xml.xpath2.processor.internal.cup.Symbol(11/*AttribNameOrWildcard*/, ((org.eclipse.wst.xml.xpath2.processor.internal.cup.Symbol)CUP$XPathCup$stack.elementAt(CUP$XPathCup$top-0)).left, ((org.eclipse.wst.xml.xpath2.processor.internal.cup.Symbol)CUP$XPathCup$stack.elementAt(CUP$XPathCup$top-0)).right, RESULT);
             }
           return CUP$XPathCup$result;
@@ -4795,7 +4792,6 @@ class CUP$XPathCup$actions {
 		int tright = ((org.eclipse.wst.xml.xpath2.processor.internal.cup.Symbol)CUP$XPathCup$stack.elementAt(CUP$XPathCup$top-1)).right;
 		QName t = (QName)((org.eclipse.wst.xml.xpath2.processor.internal.cup.Symbol) CUP$XPathCup$stack.elementAt(CUP$XPathCup$top-1)).value;
 		
-			     // XXX: wildcard!!
 			     boolean wild = false;
 			     if(a == null)
 			     	wild = true;
@@ -4814,7 +4810,6 @@ class CUP$XPathCup$actions {
 		int aright = ((org.eclipse.wst.xml.xpath2.processor.internal.cup.Symbol)CUP$XPathCup$stack.elementAt(CUP$XPathCup$top-1)).right;
 		QName a = (QName)((org.eclipse.wst.xml.xpath2.processor.internal.cup.Symbol) CUP$XPathCup$stack.elementAt(CUP$XPathCup$top-1)).value;
 		
-			     // XXX: wildcard!!
 			     boolean wild = false;
 			     if(a == null)
 			     	wild = true;

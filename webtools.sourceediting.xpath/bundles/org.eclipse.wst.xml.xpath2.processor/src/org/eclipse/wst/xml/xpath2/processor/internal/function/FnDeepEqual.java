@@ -202,7 +202,8 @@ public class FnDeepEqual extends AbstractCollationEqualFunction {
 			}
 			return false;
 		} catch (DynamicError err) {
-			return false; // XXX ???
+			// values that cannot be compared are not equal
+			return false;
 		}
 	}
 

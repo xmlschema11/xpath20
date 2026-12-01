@@ -424,8 +424,6 @@ NameTest            ::= QName:n    {: RESULT = new NameTest(n); :}
                       | Wildcard:n {: RESULT = new NameTest(n); :}
 		      ;
 
-// XXX: have sep class for wild card.... or whatever...
-// XXX: is * == *:* ???
 Wildcard            ::= STAR 		    {: RESULT = new QName("*","*"); :}
 // XXX: some1 disambiguate the grammar
 // i.e. give higher precedence to a QName rather than to a wildcard
@@ -437,7 +435,6 @@ FilterExpr          ::= PrimaryExpr:pe PredicateList:e
 			{: RESULT = new FilterExpr(pe, e); :}   
 		      ;
 
-// XXX: Collection of collections!
 PredicateList       ::= PredicateList:c Predicate:p
 			{:
 			   c.add(p);
@@ -565,7 +562,6 @@ AttributeTest        ::= ATTRIBUTE LPAR RPAR
 			  {: RESULT = new AttributeTest(); :}
                        | ATTRIBUTE LPAR AttribNameOrWildcard:a RPAR
 		          {:
-			     // XXX: wildcard!!
 			     boolean wild = false;
 			     if(a == null)
 			     	wild = true;
@@ -574,7 +570,6 @@ AttributeTest        ::= ATTRIBUTE LPAR RPAR
 			  :}   
                        | ATTRIBUTE LPAR AttribNameOrWildcard:a COMMA TypeName:t RPAR
 		          {:
-			     // XXX: wildcard!!
 			     boolean wild = false;
 			     if(a == null)
 			     	wild = true;
@@ -584,7 +579,7 @@ AttributeTest        ::= ATTRIBUTE LPAR RPAR
 		       ;
 
 AttribNameOrWildcard ::= AttributeName:a {: RESULT = a; :}
-                       | STAR {: RESULT = null; /* XXX */ :}
+                       | STAR {: RESULT = null; :}
 		       ;
 
 SchemaAttributeTest  ::= SCHEMA_ATTRIBUTE LPAR AttributeDeclaration:a RPAR
@@ -596,7 +591,6 @@ AttributeDeclaration ::= AttributeName:n {: RESULT = n; :};
 ElementTest          ::= ELEMENT LPAR RPAR {: RESULT = new ElementTest(); :}
                        | ELEMENT LPAR ElementNameOrWildcard:e RPAR
 		          {:
-			     // XXX: wildcard!!
 			     boolean wild = false;
 			     if(e == null)
 			     	wild = true;
@@ -605,7 +599,6 @@ ElementTest          ::= ELEMENT LPAR RPAR {: RESULT = new ElementTest(); :}
 			  :}   
                        | ELEMENT LPAR ElementNameOrWildcard:e COMMA TypeName:t RPAR
 		          {:
-			     // XXX: wildcard!!
 			     boolean wild = false;
 			     if(e == null)
 			     	wild = true;
@@ -614,7 +607,6 @@ ElementTest          ::= ELEMENT LPAR RPAR {: RESULT = new ElementTest(); :}
 			  :}   
                        | ELEMENT LPAR ElementNameOrWildcard:e COMMA TypeName:t QUESTIONMARK RPAR
 		          {:
-			     // XXX: wildcard!!
 			     boolean wild = false;
 			     if(e == null)
 			     	wild = true;
@@ -624,7 +616,7 @@ ElementTest          ::= ELEMENT LPAR RPAR {: RESULT = new ElementTest(); :}
 		       ;
 
 ElementNameOrWildcard ::= ElementName:e {: RESULT = e; :}
-                        | STAR {: RESULT = null; /* XXX */ :}
+                        | STAR {: RESULT = null; :}
 			;
 
 SchemaElementTest     ::= SCHEMA_ELEMENT LPAR ElementDeclaration:e RPAR

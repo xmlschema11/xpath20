@@ -25,7 +25,8 @@ public interface CmpLt {
 	 * 
 	 * @param arg
 	 *            argument of any type.
-	 * @param context TODO
+	 * @param context
+	 *            the dynamic context.
 	 * @throws DynamicError
 	 *             Dynamic error.
 	 * @return Result of operation, true/false.

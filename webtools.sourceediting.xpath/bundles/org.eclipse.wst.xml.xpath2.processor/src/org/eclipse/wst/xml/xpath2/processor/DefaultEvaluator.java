@@ -256,7 +256,6 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 		_g_xsint = new XSInteger();
 	}
 
-	// XXX this kinda sux
 	// the problem is that visistor interface does not throw exceptions...
 	// so we get around it ;D
 	private void report_error(DynamicError err) {
@@ -335,7 +334,6 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 		return rs;
 	}
 
-	// XXX ugly
 	// type: 0 = for [return == "correct"]
 	// 1 = for all [return false, return empty on true]
 	// 2 = there exists [return true, return empty on false]
@@ -351,7 +349,6 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 			// evaluate binding sequence
 			ResultSequence rs = (ResultSequence) ve.expr().accept(this);
 
-			// XXX
 			if (rs.empty()) {
 				iter.previous();
 				return result;
@@ -436,7 +433,6 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 	 * @return a new function.
 	 */
 	public Object visit(ForExpr fex) {
-		// XXX
 		List pairs = new ArrayList(fex.ve_pairs());
 		return do_for_quantified_expr(pairs.listIterator(), fex.expr(), 0);
 	}
@@ -449,7 +445,6 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 	 * @return a new function or null.
 	 */
 	public Object visit(QuantifiedExpr qex) {
-		// XXX
 		List pairs = new ArrayList(qex.ve_pairs());
 
 		int hack = 0;
@@ -473,7 +468,6 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 		if (!rs.empty())
 			return rs;
 
-		// ok because all of this is a hack... here we go
 		switch (qex.type()) {
 		case QuantifiedExpr.SOME:
 			return ResultSequenceFactory.create_new(new XSBoolean(false));
@@ -831,7 +825,6 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 	 *            is the pipe expression.
 	 * @return a new function
 	 */
-	// XXX same as above
 	public Object visit(PipeExpr pipex) {
 		try {
 			Collection args = do_bin_args(pipex);
@@ -1136,7 +1129,6 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 			}
 		}
 
-		// XXX lame
 		if (node_types) {
 			rs = NodeType.linearize(rs);
 		}
@@ -1203,7 +1195,6 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 			if (se != null) {
 				// this is not the first step
 				if (rs != null) {
-					// XXX ?
 					// the expression didn't return any
 					// results...
 					if (rs.size() == 0)
@@ -1242,7 +1233,6 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 				// will iterate through the whole outer focus
 				// for us
 				else {
-					// XXX ???
 					if (xp.slashes() == 1) {
 						rs = root_self_node();
 						_dc.set_focus(new Focus(rs));
@@ -1320,7 +1310,6 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 	 *            is the reverse step.
 	 * @return a new function
 	 */
-	// XXX unify with top
 	public Object visit(ReverseStep e) {
 		// get context node
 		AnyType ci = _dc.context_item();
@@ -1384,7 +1373,6 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 		
 	} // removeInvalidNodesFromResultSet
 
-	// XXX this routine sux
 	private boolean name_test(NodeType node, QName name, String type) {
 		// make sure principal node kind is the same
 		if (node == null) {
@@ -1399,7 +1387,6 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 		// if unprefixed and principal node kind is element, set default
 		// element namespace
 		if (test_prefix == null && type.equals("element")) {
-			// XXX make a new copy
 			name = new QName(null, name.local());
 			name.set_namespace(_dc.default_namespace());
 
@@ -1428,7 +1415,6 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 			}
 		}
 		// name test has a prefix and is not wildcard
-		// XXX AT THIS POINT ALL PREFIXES NEED TO BE RESOLVED!
 		else if (!test_namespace.equals("*")) {
 			// the node doesn't have a namespace... no match
 			if (node_namespace == null) {
@@ -2116,7 +2102,6 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 
 		// go through all predicates
 		for (Iterator i = e.iterator(); i.hasNext();) {
-			// empty results... get out of here ? XXX
 			if (rs.size() == 0)
 				break;
 
@@ -2147,7 +2132,6 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 	 *            is the filter expression.
 	 * @return a result sequence
 	 */
-	// XXX unify with top ?
 	public Object visit(FilterExpr e) {
 		ResultSequence rs = (ResultSequence) e.primary().accept(this);
 

@@ -37,7 +37,6 @@ public class DynamicError extends XPathException {
 	 */
 	private String _code;
 
-	// XXX dirty... should fix the error stuff
 	/**
 	 * The type error encapsulated in this dynamic error, if any.
 	 */

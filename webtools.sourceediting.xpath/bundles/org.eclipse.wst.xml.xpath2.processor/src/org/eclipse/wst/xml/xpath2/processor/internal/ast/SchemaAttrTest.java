@@ -51,7 +51,6 @@ public class SchemaAttrTest extends KindTest {
 	}
 
 	public AnyType createTestType(ResultSequence rs) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 
@@ -64,7 +63,6 @@ public class SchemaAttrTest extends KindTest {
 	}
 
 	public Class getXDMClassType() {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

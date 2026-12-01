@@ -61,7 +61,6 @@ public class DocType extends NodeType {
 	 * @return String representation of the document being stored
 	 */
 	public String string_value() {
-		// XXX caching
 		if (_string_value == null)
 			_string_value = ElementType.textnode_strings(_value);
 
@@ -76,7 +75,6 @@ public class DocType extends NodeType {
 	public ResultSequence typed_value() {
 		ResultSequence rs = ResultSequenceFactory.create_new();
 
-		// XXX no psvi
 		rs.add(new XSUntypedAtomic(string_value()));
 
 		return rs;
@@ -95,7 +93,6 @@ public class DocType extends NodeType {
 	 * @since 1.1
 	 */
 	public boolean isID() {
-		// TODO Auto-generated method stub
 		return false;
 	}
 

@@ -96,7 +96,6 @@ public abstract class NodeType extends AnyType {
 	 */
 	public abstract QName node_name(); // may return null ["empty sequence"]
 
-	// XXX element should override
 	public ResultSequence nilled() {
 		return ResultSequenceFactory.create_new();
 	}
@@ -124,7 +123,6 @@ public abstract class NodeType extends AnyType {
 		case Node.PROCESSING_INSTRUCTION_NODE:
 			return new PIType((ProcessingInstruction) node);
 
-			// XXX
 		default:
 			assert false;
 

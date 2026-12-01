@@ -278,12 +278,6 @@ public class QName extends CtrType implements CmpEq {
 
 		QName arg = (QName) obj;
 
-		// if they aren't expanded... we can't compare them
-		/*if (!_expanded || !arg.expanded()) {
-			assert false; // XXX not stricly necessary
-			return false;
-		} */
-
 		// two cases: null == null, or .equals(other)
 		String argn = arg.namespace();
 		if (_namespace != null) {
@@ -295,7 +289,6 @@ public class QName extends CtrType implements CmpEq {
 		}
 
 		String argl = arg.local();
-		// XXX local part should always be non null ?
 		if (_local_part != null) {
 			if (!_local_part.equals(argl))
 				return false;

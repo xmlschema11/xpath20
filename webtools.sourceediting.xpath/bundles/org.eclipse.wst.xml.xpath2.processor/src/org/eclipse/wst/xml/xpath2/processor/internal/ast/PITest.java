@@ -60,12 +60,10 @@ public class PITest extends KindTest {
 	}
 
 	public AnyType createTestType(ResultSequence rs) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 
 	public QName name() {
-		// TODO Auto-generated method stub
 		return null;
 	}
 

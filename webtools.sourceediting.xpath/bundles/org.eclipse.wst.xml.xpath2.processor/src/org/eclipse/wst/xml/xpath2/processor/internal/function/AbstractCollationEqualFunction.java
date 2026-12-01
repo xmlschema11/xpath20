@@ -34,7 +34,6 @@ public abstract class AbstractCollationEqualFunction extends Function {
 
 	public AbstractCollationEqualFunction(QName name, int arity) {
 		super(name, arity);
-		// TODO Auto-generated constructor stub
 	}
 
 	public AbstractCollationEqualFunction(QName name, int min_arity,

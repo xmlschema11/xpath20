@@ -62,8 +62,6 @@ public class DefaultStaticContext implements StaticContext {
 	private String _cntxt_item_type;
 	private Map _functions;
 
-	// XXX collations
-
 	private XSAnyURI _base_uri;
 	private Map _documents;
 	private Map _collections;
@@ -98,7 +96,6 @@ public class DefaultStaticContext implements StaticContext {
 	// A stack of maps of variables....
 	// or in more human terms:
 	// a stack of scopes each containing a symbol table
-	// XXX vars contain AnyType... should they be ResultSequence ?
 	private Stack _scopes;
 
 	/**
@@ -128,7 +125,7 @@ public class DefaultStaticContext implements StaticContext {
 
 		_base_uri = new XSAnyURI();
 
-		// XXX wildcard prefix
+		// the prefix of the wildcards like *:name
 		add_namespace("*", "*");
 
 	}

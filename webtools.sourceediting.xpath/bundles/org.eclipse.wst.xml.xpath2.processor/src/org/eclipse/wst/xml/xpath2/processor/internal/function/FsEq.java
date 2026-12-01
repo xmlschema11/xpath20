@@ -86,7 +86,6 @@ public class FsEq extends Function {
 		for (Iterator i = args.iterator(); i.hasNext();) {
 			ResultSequence rs = (ResultSequence) i.next();
 
-			//FnData.fast_atomize(rs);
 			rs = FnData.atomize(rs);
 
 			if (rs.empty())
@@ -290,7 +289,6 @@ public class FsEq extends Function {
 		ResultSequence one = (ResultSequence) argiter.next();
 		ResultSequence two = (ResultSequence) argiter.next();
 
-		// XXX ?
 		if (one.empty() || two.empty())
 			return ResultSequenceFactory.create_new(new XSBoolean(false));
 

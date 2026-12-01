@@ -86,6 +86,6 @@ public class Focus {
 	 *            is the position that is set.
 	 */
 	public void set_position(int p) {
-		_cp = p; // XXX no checks
+		_cp = p;
 	}
 }

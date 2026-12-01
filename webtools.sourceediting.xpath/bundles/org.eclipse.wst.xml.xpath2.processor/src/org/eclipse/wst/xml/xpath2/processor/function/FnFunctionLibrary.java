@@ -127,8 +127,6 @@ public class FnFunctionLibrary extends FunctionLibrary {
 		add_function(new FnNamespaceUriFromQName());
 		add_function(new FnPrefixFromQName());
 
-		// XXX implement hex & binary & notations
-
 		// node functions
 		add_function(new FnName());
 		add_function(new FnLocalName());
@@ -164,7 +162,6 @@ public class FnFunctionLibrary extends FunctionLibrary {
 		add_function(new FnMin());
 		add_function(new FnSum());
 
-		// XXX implement functions that generate sequences
 		add_function(new FnDoc());
 		add_function(new FnDocAvailable());
 		add_function(new FnCollection());
@@ -176,7 +173,6 @@ public class FnFunctionLibrary extends FunctionLibrary {
 		add_function(new FnCurrentDate());
 		add_function(new FnCurrentTime());
 		
-		// XXX collation
 		add_function(new FnDefaultCollation());
 		
 		// ID and IDRef

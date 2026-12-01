@@ -35,7 +35,6 @@ public class ItemType extends XPathNode {
 	private QName _qname;
 	private KindTest _ktest;
 
-	// XXX: polymorphism
 	/**
 	 * Constructor for ItemType.
 	 * 

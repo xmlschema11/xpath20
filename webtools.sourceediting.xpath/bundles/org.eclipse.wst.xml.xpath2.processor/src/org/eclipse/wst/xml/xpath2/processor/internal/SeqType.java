@@ -75,7 +75,6 @@ public class SeqType {
 	 * @param occ
 	 *            is an integer in the sequence.
 	 */
-	// XXX hack to represent AnyNode...
 	public SeqType(int occ) {
 		this((AnyType) null, occ);
 
@@ -136,7 +135,6 @@ public class SeqType {
 			typeClass = AnyType.class;
 			return;
 
-			// XXX IMPLEMENT THIS
 		case ItemType.QNAME:
 			final AnyAtomicType aat = sc.make_atomic(item.qname());
 

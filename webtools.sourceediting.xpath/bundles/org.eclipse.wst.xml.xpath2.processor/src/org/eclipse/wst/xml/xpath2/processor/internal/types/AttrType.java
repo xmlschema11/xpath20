@@ -38,7 +38,6 @@ public class AttrType extends NodeType {
 	private Attr _value;
 
 	// constructor only usefull for string_type()
-	// XXX needs to be fixed in future
 	/**
 	 * Initialises to null
 	 */

@@ -205,7 +205,6 @@ public abstract class Function {
 			SeqType expected) throws DynamicError {
 		ResultSequence result = arg;
 
-		// XXX: Should use type_class instead and use item.getClass().isAssignableTo(expected.type_class())
 		AnyType expected_type = expected.type();
 
 		// expected is atomic

@@ -46,7 +46,6 @@ public class XPathExpr extends Expr {
 	/**
 	 * Add to tail of path
 	 */
-	// XXX: keep ref to last
 	public void add_tail(int slashes, StepExpr expr) {
 		XPathExpr last = this;
 		XPathExpr next = _next;

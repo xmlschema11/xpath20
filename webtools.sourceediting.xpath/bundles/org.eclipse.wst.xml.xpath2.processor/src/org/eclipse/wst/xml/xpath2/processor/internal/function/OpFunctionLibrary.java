@@ -19,7 +19,6 @@ package org.eclipse.wst.xml.xpath2.processor.internal.function;
  */
 public class OpFunctionLibrary extends FunctionLibrary {
 
-	// XXX should be internal
 	public static final String XPATH_OP_NS = "http://www.w3.org/TR/2003/WD-xquery-semantics-20030502/";
 
 	/**

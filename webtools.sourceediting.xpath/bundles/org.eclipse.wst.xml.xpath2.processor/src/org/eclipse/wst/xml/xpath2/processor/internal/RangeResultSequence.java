@@ -77,7 +77,6 @@ public class RangeResultSequence extends ResultSequence {
 	 * @return tail
 	 */
 	public ListIterator iterator() {
-		// XXX life is getting hard...
 		if (_size != 0) {
 			ResultSequence newtail = ResultSequenceFactory.create_new();
 

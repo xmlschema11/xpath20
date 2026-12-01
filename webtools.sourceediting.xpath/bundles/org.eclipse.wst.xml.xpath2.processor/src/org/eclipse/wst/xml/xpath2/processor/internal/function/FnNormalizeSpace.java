@@ -110,7 +110,6 @@ public class FnNormalizeSpace extends Function {
 	 *            is the string that space will be normalized in.
 	 * @return The result of the normalizing operation.
 	 */
-	// XXX fix this
 	public static String normalize(String str) {
 		StringBuffer sb = new StringBuffer();
 

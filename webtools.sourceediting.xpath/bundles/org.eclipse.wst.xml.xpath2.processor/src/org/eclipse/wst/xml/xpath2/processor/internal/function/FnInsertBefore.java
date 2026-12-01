@@ -79,7 +79,6 @@ public class FnInsertBefore extends Function {
 		if (!(at instanceof XSInteger))
 			DynamicError.invalidType();
 
-		// XXX cloning!
 		if (target.empty())
 			return inserts;
 		if (inserts.empty())

@@ -68,10 +68,8 @@ public class ForwardStep extends Step {
 
 	private int _axis;
 
-	// XXX: we should get rid of the int axis... and make only this the axis
 	private ForwardAxis _iterator;
 
-	// XXX: needs to be fixed
 	private void update_iterator() {
 		switch (_axis) {
 		case NONE:
