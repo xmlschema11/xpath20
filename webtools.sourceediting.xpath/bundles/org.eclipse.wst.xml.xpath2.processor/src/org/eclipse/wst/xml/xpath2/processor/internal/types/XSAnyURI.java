@@ -18,6 +18,7 @@
 
 package org.eclipse.wst.xml.xpath2.processor.internal.types;
 
+import org.apache.xerces.util.URI;
 import org.eclipse.wst.xml.xpath2.processor.DynamicContext;
 import org.eclipse.wst.xml.xpath2.processor.DynamicError;
 import org.eclipse.wst.xml.xpath2.processor.ResultSequence;
@@ -102,9 +103,33 @@ public class XSAnyURI extends CtrType implements CmpEq, CmpGt, CmpLt {
 			throw DynamicError.invalidType();
 		}
 
+		if (!is_valid_uri(aat.string_value()))
+			throw DynamicError.cant_cast(null);
+
 		rs.add(new XSAnyURI(aat.string_value()));
 
 		return rs;
+	}
+
+	// the check of AnyURIDV for XML Schema 1.0: the characters that XLink
+	// escapes are replaced with a valid escape, then the URI syntax is checked
+	private static boolean is_valid_uri(String str) {
+		if (str.length() == 0)
+			return true;
+		StringBuffer escaped = new StringBuffer();
+		for (int i = 0; i < str.length(); i++) {
+			char c = str.charAt(i);
+			if (c <= 0x20 || c >= 0x7F || "<>{}|^`".indexOf(c) >= 0 || c == '"' || c == 0x5C)
+				escaped.append("%20");
+			else
+				escaped.append(c);
+		}
+		try {
+			new URI(new URI("abc://def.ghi.jkl"), escaped.toString());
+			return true;
+		} catch (URI.MalformedURIException e) {
+			return false;
+		}
 	}
 
 	/**

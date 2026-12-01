@@ -111,15 +111,6 @@ K-SeqExprCast-145
 K-SeqInsertBeforeFunc-4
 K-SeqRemoveFunc-16
 
-# Defect of the processor: lexical form of xs:anyURI
-K2-SeqExprCast-210
-K2-SeqExprCast-422
-K2-SeqExprCast-423
-K2-SeqExprCast-424
-K2-SeqExprCast-505
-K2-SeqExprCastable-6
-K2-SeqExprCastable-7
-
 # Defect of the processor: lexical forms of xs:dateTime and xs:time: hour 24 and timezones
 K2-SeqExprCast-448
 K2-SeqExprCast-449
