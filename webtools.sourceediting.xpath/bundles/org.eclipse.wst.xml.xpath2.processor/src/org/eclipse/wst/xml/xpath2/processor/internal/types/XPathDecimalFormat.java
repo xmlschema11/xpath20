@@ -14,6 +14,7 @@
 package org.eclipse.wst.xml.xpath2.processor.internal.types;
 
 import java.math.BigDecimal;
+import java.math.MathContext;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.FieldPosition;
@@ -37,6 +38,7 @@ public class XPathDecimalFormat extends DecimalFormat {
 	private static final long serialVersionUID = -8229885955864187400L;
 	private static final String NEG_INFINITY = "-INF";
 	private static final String POS_INFINITY = "INF";
+	private static final String NAN = "NaN";
 
 	public XPathDecimalFormat(String pattern) {
 		// Xpath hardcodes this to US locale
@@ -44,47 +46,47 @@ public class XPathDecimalFormat extends DecimalFormat {
 	}
 
 	/**
-	 * Formats the string dropping a Zero Exponent Value if it exists.
+	 * The XPath text of a number: the pattern is not used for a Float and for a Double.
 	 */
 	public String xpathFormat(Object obj) {
 		return formatXPath(obj);
 	}
 
 	private String formatXPath(Object obj) {
-		String curPattern = toPattern();
-		String newPattern = curPattern.replaceAll("E0", "");
 		if (obj instanceof Float) {
-            return formatFloatValue(obj, curPattern, newPattern);
+			return formatFloatValue((Float) obj);
 		}
 		if (obj instanceof Double) {
-			return formatDoubleValue(obj, curPattern, newPattern);
+			return formatDoubleValue((Double) obj);
 		}
 		return super.format(obj, new StringBuffer(), new FieldPosition(0)).toString();
 	}
 
-	private String formatDoubleValue(Object obj, String curPattern,
-			String newPattern) {
-		Double doubleValue = (Double) obj;
+	private String formatDoubleValue(Double doubleValue) {
 		if (isDoubleNegativeInfinity(doubleValue)) {
 			return NEG_INFINITY;
 		}
 		if (isDoublePositiveInfinity(doubleValue)) {
 			return POS_INFINITY;
 		}
-		doubleXPathPattern(obj, curPattern, newPattern);
-		return format(obj, new StringBuffer(), new FieldPosition(0)).toString();
-	}
-
-	private void doubleXPathPattern(Object obj, String curPattern,
-			String newPattern) {
-		BigDecimal doubValue = new BigDecimal((((Double) obj)).doubleValue());
-		BigDecimal minValue = new BigDecimal("-1E6");
-		BigDecimal maxValue = new BigDecimal("1E6");
-		if (doubValue.compareTo(minValue) > 0 && doubValue.compareTo(maxValue) < 0) {
-			applyPattern(newPattern);
-		} else { //if (doubValue.compareTo(minValue) < 0) {
-			applyPattern(curPattern.replaceAll("0\\.#", "0.0"));
+		double value = doubleValue.doubleValue();
+		if (value != value) {
+			return NAN;
 		}
+		if (value == 0) {
+			return 1 / value < 0 ? "-0" : "0";
+		}
+		BigDecimal exact = new BigDecimal(value);
+		BigDecimal shortest = null;
+		// 17 digits always give back the same double
+		for (int digits = 1; digits <= 17; digits++) {
+			shortest = exact.round(new MathContext(digits));
+			if (Double.parseDouble(shortest.toString()) == value) {
+				break;
+			}
+		}
+		double abs = Math.abs(value);
+		return xpathText(shortest, abs >= 1E-6 && abs < 1E6);
 	}
 
 	private boolean isDoublePositiveInfinity(Double doubleValue) {
@@ -95,17 +97,31 @@ public class XPathDecimalFormat extends DecimalFormat {
 		return doubleValue.doubleValue() == Double.NEGATIVE_INFINITY;
 	}
 
-	private String formatFloatValue(Object obj, String curPattern,
-			String newPattern) {
-		Float floatValue = (Float) obj;
+	private String formatFloatValue(Float floatValue) {
 		if (isFloatNegInfinity(floatValue)) {
 			return NEG_INFINITY;
 		}
 		if (isFloatPosInfinity(floatValue)) {
 			return POS_INFINITY;
 		}
-		floatXPathPattern(curPattern, newPattern, floatValue);
-		return format(obj, new StringBuffer(), new FieldPosition(0)).toString();
+		float value = floatValue.floatValue();
+		if (value != value) {
+			return NAN;
+		}
+		if (value == 0) {
+			return 1 / value < 0 ? "-0" : "0";
+		}
+		BigDecimal exact = new BigDecimal(value);
+		BigDecimal shortest = null;
+		// 9 digits always give back the same float
+		for (int digits = 1; digits <= 9; digits++) {
+			shortest = exact.round(new MathContext(digits));
+			if (Float.parseFloat(shortest.toString()) == value) {
+				break;
+			}
+		}
+		float abs = Math.abs(value);
+		return xpathText(shortest, abs >= 1E-6f && abs < 1E6f);
 	}
 
 	private boolean isFloatPosInfinity(Float floatValue) {
@@ -116,15 +132,16 @@ public class XPathDecimalFormat extends DecimalFormat {
 		return floatValue.floatValue() == Float.NEGATIVE_INFINITY;
 	}
 
-	private void floatXPathPattern(String curPattern, String newPattern,
-			Float floatValue) {
-		if (floatValue.floatValue() > -1E6f && floatValue.floatValue() < 1E6f) {
-			
-			applyPattern(newPattern);
-		} else if (floatValue.floatValue() <= -1E6f) {
-			applyPattern(curPattern.replaceAll("0\\.#", "0.0" ));
+	// plain: without an exponent, otherwise a digit, the others and the exponent, as in 1.5E-7
+	private static String xpathText(BigDecimal number, boolean plain) {
+		BigDecimal stripped = number.stripTrailingZeros();
+		if (plain) {
+			return stripped.toPlainString();
 		}
+		String digits = stripped.unscaledValue().abs().toString();
+		return (stripped.signum() < 0 ? "-" : "") + digits.charAt(0) + "."
+				+ (digits.length() == 1 ? "0" : digits.substring(1))
+				+ "E" + (digits.length() - 1 - stripped.scale());
 	}
-	
-	
+
 }

@@ -51,6 +51,36 @@ public class XPathDecimalFormatTest extends TestCase {
 		assertEquals("Unexpected XPath format string:", "-INF", result);
 	}
 
+	// the text has all the digits that are needed to get the same number back, and no more
+	public void testDigits() {
+		XPathDecimalFormat format = new XPathDecimalFormat(DOUBLE_FORMAT);
+		assertEquals("0.1", format.xpathFormat(Double.valueOf(0.1)));
+		assertEquals("0.30000000000000004", format.xpathFormat(Double.valueOf(0.1 + 0.2)));
+		assertEquals("0.10000000149011612", format.xpathFormat(Double.valueOf(0.1f)));
+		assertEquals("-100", format.xpathFormat(Double.valueOf(-100)));
+		format = new XPathDecimalFormat(FLOAT_FORMAT);
+		assertEquals("0.1", format.xpathFormat(Float.valueOf(0.1f)));
+		assertEquals("0.012345678", format.xpathFormat(Float.valueOf(0.012345678f)));
+		assertEquals("123456.79", format.xpathFormat(Float.valueOf(123456.79f)));
+	}
+
+	// the exponent is used below 0.000001 and from 1000000
+	public void testExponent() {
+		XPathDecimalFormat format = new XPathDecimalFormat(DOUBLE_FORMAT);
+		assertEquals("0.000001", format.xpathFormat(Double.valueOf(1e-6)));
+		assertEquals("9.9E-7", format.xpathFormat(Double.valueOf(9.9e-7)));
+		assertEquals("1.0E-20", format.xpathFormat(Double.valueOf(1e-20)));
+		assertEquals("-1.5E-7", format.xpathFormat(Double.valueOf(-1.5e-7)));
+		assertEquals("999999.5", format.xpathFormat(Double.valueOf(999999.5)));
+		assertEquals("1.0E6", format.xpathFormat(Double.valueOf(1e6)));
+		assertEquals("1.25E10", format.xpathFormat(Double.valueOf(1.25e10)));
+		format = new XPathDecimalFormat(FLOAT_FORMAT);
+		assertEquals("0.000001", format.xpathFormat(Float.valueOf(1e-6f)));
+		assertEquals("1.0E-20", format.xpathFormat(Float.valueOf(1e-20f)));
+		assertEquals("1.0E6", format.xpathFormat(Float.valueOf(1e6f)));
+		assertEquals("-1.5E7", format.xpathFormat(Float.valueOf(-1.5e7f)));
+	}
+
 	public void testLocaleInsensitivity() {
 		Locale.setDefault(Locale.GERMAN);
 		XPathDecimalFormat format = new XPathDecimalFormat(FLOAT_FORMAT);
