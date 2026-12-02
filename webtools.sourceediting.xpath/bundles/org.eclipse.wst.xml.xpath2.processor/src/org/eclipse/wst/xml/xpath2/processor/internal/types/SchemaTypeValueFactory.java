@@ -110,7 +110,7 @@ public class SchemaTypeValueFactory {
 		// end of, decimal types
 		
 		if (typeDef == XSConstants.DOUBLE_DT) {       
-			return new XSDouble(Double.parseDouble(strValue));
+			return new XSDouble(Double.parseDouble(javaNumber(strValue)));
 		}
 		
 		// duration and it's subtypes
@@ -128,7 +128,7 @@ public class SchemaTypeValueFactory {
 		// end of, duration types
 		
 		if (typeDef == XSConstants.FLOAT_DT) {        
-			return new XSFloat(Float.parseFloat(strValue));
+			return new XSFloat(Float.parseFloat(javaNumber(strValue)));
 		}
 		
 		if (typeDef == XSConstants.GDAY_DT) {        
@@ -217,5 +217,16 @@ public class SchemaTypeValueFactory {
 		return new XSString(strValue);
 		
 	} // newSchemaTypeValue
-	
+
+	// Java does not read the infinities of XSD: INF, -INF and, since XSD 1.1, +INF
+	private static String javaNumber(String strValue) {
+		if (strValue.equals("INF") || strValue.equals("+INF")) {
+			return "Infinity";
+		}
+		if (strValue.equals("-INF")) {
+			return "-Infinity";
+		}
+		return strValue;
+	}
+
 }
