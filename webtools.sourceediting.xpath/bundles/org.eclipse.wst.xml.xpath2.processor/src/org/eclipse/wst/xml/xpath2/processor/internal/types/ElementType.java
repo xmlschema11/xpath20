@@ -103,7 +103,9 @@ public class ElementType extends NodeType {
 		if (_string_value != null)
 			return _string_value;
 
-		_string_value = textnode_strings(_value);
+		_string_value = schemaNormalizedValue(_value);
+		if (_string_value == null)
+			_string_value = textnode_strings(_value);
 
 		return _string_value;
 	}

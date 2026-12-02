@@ -71,7 +71,8 @@ public class AttrType extends NodeType {
 	 * @return String representation of the attribute being stored
 	 */
 	public String string_value() {
-		return _value.getValue();
+		String normalized = schemaNormalizedValue(_value);
+		return normalized != null ? normalized : _value.getValue();
 	}
 
 	/**

@@ -209,6 +209,20 @@ public abstract class NodeType extends AnyType {
 		return nodeA instanceof Document ? (Document)nodeA : nodeA.getOwnerDocument();
 	}
 
+	// the string value of a validated node with a simple value is the one normalized by the schema
+	protected static String schemaNormalizedValue(Node node) {
+		if (!(node instanceof ItemPSVI)) {
+			return null;
+		}
+		ItemPSVI psvi = (ItemPSVI) node;
+		XSTypeDefinition type = psvi.getTypeDefinition();
+		if (type instanceof XSComplexTypeDefinition
+				&& ((XSComplexTypeDefinition) type).getContentType() != XSComplexTypeDefinition.CONTENTTYPE_SIMPLE) {
+			return null;
+		}
+		return psvi.getSchemaNormalizedValue();
+	}
+
 	protected AnyType getTypedValueForPrimitiveType(XSTypeDefinition typeDef) {		
 		String strValue = string_value();
 		
