@@ -22,6 +22,7 @@ import org.apache.xerces.impl.dv.xs.TypeValidatorHelper;
 import org.apache.xerces.impl.validation.ValidationState;
 import org.apache.xerces.xs.XSSimpleTypeDefinition;
 import org.apache.xerces.xs.XSTypeDefinition;
+import org.eclipse.wst.xml.xpath2.processor.function.XSCtrLibrary;
 
 /**
  * An XPath 2.0 engine helper class, providing common method implementations for 
@@ -66,15 +67,16 @@ public class XPath20TypeHelper {
 		short typeCode = -100;
 		boolean xs11Types = false;
 		
-		if ("dayTimeDuration".equals(typeDef.getName())) {
+		String name = getBuiltInName(typeDef);
+		if ("dayTimeDuration".equals(name)) {
 			typeCode = DAYTIMEDURATION_DT;
 			xs11Types = true;
 		}
-		else if ("yearMonthDuration".equals(typeDef.getName())) {
+		else if ("yearMonthDuration".equals(name)) {
 			typeCode = YEARMONTHDURATION_DT;
 			xs11Types = true;
 		}
-		else if ("dateTimeStamp".equals(typeDef.getName())) {
+		else if ("dateTimeStamp".equals(name)) {
 			typeCode = DATETIMESTAMP_DT;
 			xs11Types = true;
 		}
@@ -82,6 +84,19 @@ public class XPath20TypeHelper {
 		return (xs11Types ? typeCode : ((XSSimpleTypeDefinition) typeDef).getBuiltInKind());
 		
 	} // getXSDTypeShortCode
+
+	// the name of the built-in type that a type is, or that it is derived from
+	private static String getBuiltInName(XSTypeDefinition typeDef) {
+		XSTypeDefinition type = typeDef;
+		while (!XSCtrLibrary.XML_SCHEMA_NS.equals(type.getNamespace())) {
+			XSTypeDefinition base = type.getBaseType();
+			if (base == null || base == type) {
+				return null;
+			}
+			type = base;
+		}
+		return type.getName();
+	}
 	
 	
 	/**
