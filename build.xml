@@ -76,6 +76,10 @@
             <!-- the Eclipse plug-in activator -->
             <exclude name="**/XPath2Plugin.java"/>
         </javac>
+        <!-- the GraalVM native-image metadata, read by the tests too -->
+        <copy todir="${engine.classes}">
+            <fileset dir="${engine.dir}" includes="META-INF/native-image/**"/>
+        </copy>
     </target>
 
     <macrodef name="dist-jar">
