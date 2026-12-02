@@ -217,6 +217,10 @@ Cloneable {
 		return _timezoned;
 	}
 
+	public CalendarType inImplicitTimezone(DynamicContext context) {
+		return timezoned() ? this : new XSTime(calendar(), context.tz());
+	}
+
 	/**
 	 * Retrieves a String representation of the time stored
 	 * 

@@ -656,6 +656,10 @@ Cloneable {
 		return _timezoned;
 	}
 
+	public CalendarType inImplicitTimezone(DynamicContext context) {
+		return timezoned() ? this : new XSDateTime(calendar(), context.tz());
+	}
+
 	/**
 	 * Pads the supplied number to the supplied number of digits by adding 0's
 	 * in front of it

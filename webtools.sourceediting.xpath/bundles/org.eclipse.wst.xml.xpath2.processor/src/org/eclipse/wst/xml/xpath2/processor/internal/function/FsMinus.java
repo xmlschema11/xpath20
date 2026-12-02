@@ -15,6 +15,7 @@ package org.eclipse.wst.xml.xpath2.processor.internal.function;
 
 import java.util.Collection;
 
+import org.eclipse.wst.xml.xpath2.processor.DynamicContext;
 import org.eclipse.wst.xml.xpath2.processor.DynamicError;
 import org.eclipse.wst.xml.xpath2.processor.ResultSequence;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.AnyType;
@@ -57,7 +58,22 @@ public class FsMinus extends Function {
 	 * @return Result of the operation.
 	 */
 	public static ResultSequence fs_minus(Collection args) throws DynamicError {
-		return FsPlus.do_math_op(args, MathMinus.class, "minus");
+		return fs_minus(args, null);
+	}
+
+	/**
+	 * General operation on the arguments.
+	 * 
+	 * @param args
+	 *            input arguments.
+	 * @param context
+	 *            the dynamic context, for the implicit timezone.
+	 * @throws DynamicError
+	 *             Dynamic error.
+	 * @return Result of the operation.
+	 */
+	public static ResultSequence fs_minus(Collection args, DynamicContext context) throws DynamicError {
+		return FsPlus.do_math_op(args, MathMinus.class, "minus", context);
 	}
 
 	/**

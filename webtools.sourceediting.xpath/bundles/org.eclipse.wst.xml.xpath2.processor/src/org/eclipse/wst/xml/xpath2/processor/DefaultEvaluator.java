@@ -717,7 +717,7 @@ public class DefaultEvaluator implements XPathVisitor, Evaluator {
 	public Object visit(SubExpr subex) {
 		try {
 			Collection args = do_bin_args(subex);
-			return FsMinus.fs_minus(args);
+			return FsMinus.fs_minus(args, _dc);
 		} catch (DynamicError err) {
 			report_error(err);
 			return null; // unreach

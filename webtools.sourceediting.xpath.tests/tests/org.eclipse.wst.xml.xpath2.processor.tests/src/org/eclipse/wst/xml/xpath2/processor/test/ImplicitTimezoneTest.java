@@ -16,8 +16,8 @@ import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDayTimeDuration;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDuration;
 
 /**
- * A value without a timezone is compared as if it had the implicit timezone
- * of the dynamic context.
+ * A value without a timezone is compared and subtracted as if it had the
+ * implicit timezone of the dynamic context.
  */
 public class ImplicitTimezoneTest extends AbstractPsychoPathTest {
 
@@ -74,6 +74,21 @@ public class ImplicitTimezoneTest extends AbstractPsychoPathTest {
 		assertEquals("true", evaluate(PLUS_2, "xs:gYearMonth('2020-01') eq xs:gYearMonth('2020-01+02:00')"));
 		assertEquals("true", evaluate(PLUS_2, "xs:gMonth('--01') eq xs:gMonth('--01+02:00')"));
 		assertEquals("true", evaluate(PLUS_2, "xs:gDay('---01') eq xs:gDay('---01+02:00')"));
+	}
+
+	public void testSubtraction() throws Exception {
+		assertEquals("PT0S", evaluate(PLUS_2, "xs:string(xs:dateTime('2020-01-01T12:00:00') - xs:dateTime('2020-01-01T10:00:00Z'))"));
+		assertEquals("PT2H", evaluate(PLUS_2, "xs:string(xs:dateTime('2020-01-01T12:00:00Z') - xs:dateTime('2020-01-01T12:00:00'))"));
+		assertEquals("-PT2H", evaluate(PLUS_2, "xs:string(xs:date('2020-01-01') - xs:date('2020-01-01Z'))"));
+		assertEquals("PT0S", evaluate(PLUS_2, "xs:string(xs:time('12:00:00') - xs:time('10:00:00Z'))"));
+		assertEquals("P1D", evaluate(PLUS_2, "xs:string(xs:dateTime('2020-01-02T00:00:00') - xs:dateTime('2020-01-01T00:00:00'))"));
+	}
+
+	// a value without a timezone still has none after an operation with a duration
+	public void testDurations() throws Exception {
+		assertEquals("2020-01-01T11:00:00", evaluate(PLUS_2, "xs:string(xs:dateTime('2020-01-01T12:00:00') - xs:dayTimeDuration('PT1H'))"));
+		assertEquals("2020-01-01T13:00:00", evaluate(PLUS_2, "xs:string(xs:dateTime('2020-01-01T12:00:00') + xs:dayTimeDuration('PT1H'))"));
+		assertEquals("2019-12-31", evaluate(PLUS_2, "xs:string(xs:date('2020-01-01') - xs:dayTimeDuration('P1D'))"));
 	}
 
 	public void testFunctions() throws Exception {

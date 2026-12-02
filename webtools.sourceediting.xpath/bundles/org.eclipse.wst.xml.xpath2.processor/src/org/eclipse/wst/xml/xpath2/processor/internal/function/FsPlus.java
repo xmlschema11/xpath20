@@ -20,6 +20,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
 
+import org.eclipse.wst.xml.xpath2.processor.DynamicContext;
 import org.eclipse.wst.xml.xpath2.processor.DynamicError;
 import org.eclipse.wst.xml.xpath2.processor.ResultSequence;
 import org.eclipse.wst.xml.xpath2.processor.ResultSequenceFactory;
@@ -195,6 +196,18 @@ public class FsPlus extends Function {
 	 */
 	public static ResultSequence do_math_op(Collection args, Class type,
 			String mname) throws DynamicError {
+		return do_math_op(args, type, mname, null);
+	}
+
+	/**
+	 * Mathematical operation on the arguments.
+	 * 
+	 * @param context
+	 *            the dynamic context, for the operations that need the implicit
+	 *            timezone
+	 */
+	public static ResultSequence do_math_op(Collection args, Class type,
+			String mname, DynamicContext context) throws DynamicError {
 
 		// sanity check args + convert em
 		if (args.size() != 2)
@@ -219,6 +232,12 @@ public class FsPlus extends Function {
 				|| (mname.equals("plus") && arg instanceof XSDuration && type.isInstance(arg) && second instanceof CalendarType)) {
 			arg2 = ResultSequenceFactory.create_new(arg);
 			arg = second;
+		}
+
+		// the difference of two dates or times needs a timezone for both of them
+		if (context != null && arg instanceof CalendarType && arg2.first() instanceof CalendarType) {
+			arg = ((CalendarType) arg).inImplicitTimezone(context);
+			arg2 = ResultSequenceFactory.create_new(((CalendarType) arg2.first()).inImplicitTimezone(context));
 		}
 
 		if (!(type.isInstance(arg)))

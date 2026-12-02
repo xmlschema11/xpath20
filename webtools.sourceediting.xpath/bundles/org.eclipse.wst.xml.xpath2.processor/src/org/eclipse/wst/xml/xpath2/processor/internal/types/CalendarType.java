@@ -32,6 +32,11 @@ public abstract class CalendarType extends CtrType {
 		return normalizeCalendar(cal, timezone);
 	}
 
+	// this value, in the implicit timezone when it has no timezone
+	public CalendarType inImplicitTimezone(DynamicContext context) {
+		return this;
+	}
+
 	public Calendar normalizeCalendar(Calendar cal, XSDuration timezone) {
 		Calendar adjusted = (Calendar) cal.clone();
 		
