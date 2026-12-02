@@ -41,6 +41,7 @@ import org.eclipse.wst.xml.xpath2.processor.internal.types.XSBoolean;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSByte;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDate;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDateTime;
+import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDateTimeStamp;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDayTimeDuration;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDecimal;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDouble;
@@ -136,6 +137,7 @@ public class XSCtrLibrary extends ConstructorFL {
 
 		// date
 		add_type(new XSDateTime());
+		add_type(new XSDateTimeStamp());
 		add_type(new XSDate());
 		add_type(new XSTime());
 		add_type(new XSGYearMonth());

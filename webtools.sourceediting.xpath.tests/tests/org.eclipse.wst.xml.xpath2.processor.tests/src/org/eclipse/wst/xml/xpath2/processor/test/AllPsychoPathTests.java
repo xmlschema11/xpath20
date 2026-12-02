@@ -44,6 +44,7 @@ public class AllPsychoPathTests {
 		suite.addTestSuite(NumericPromotionTest.class);
 		suite.addTestSuite(EffectiveBooleanValueTest.class);
 		suite.addTestSuite(RoundingTest.class);
+		suite.addTestSuite(DateTimeStampTest.class);
 		//suite.addTestSuite(TestWTPDOMXPath2.class);
 		suite.addTestSuite(KindTestSITest.class);
 		//$JUnit-END$

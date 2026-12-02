@@ -35,6 +35,7 @@ import org.eclipse.wst.xml.xpath2.processor.internal.types.NumericType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.QName;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSAnyURI;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSBoolean;
+import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDateTime;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDecimal;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDuration;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDouble;
@@ -400,6 +401,9 @@ public class FsEq extends Function {
 			return is_string(a) && is_string(b);
 		// eq compares any two durations, lt and gt only two of the same type
 		if (equality && a instanceof XSDuration && b instanceof XSDuration)
+			return true;
+		// an xs:dateTimeStamp is an xs:dateTime
+		if (a instanceof XSDateTime && b instanceof XSDateTime)
 			return true;
 		return a.getClass() == b.getClass();
 	}

@@ -40,6 +40,10 @@ public class ComparableTypePromoter extends ScalarTypePromoter {
 		if (typeToConsider == XSAnyURI.class || typeToConsider == XSString.class) {
 			return XSString.class;
 		}
+		// an xs:dateTimeStamp is an xs:dateTime
+		if (XSDateTime.class.isAssignableFrom(typeToConsider)) {
+			return XSDateTime.class;
+		}
 		if (typeToConsider == XSDateTime.class || typeToConsider == XSDate.class || typeToConsider == XSTime.class) {
 			return typeToConsider;
 		}

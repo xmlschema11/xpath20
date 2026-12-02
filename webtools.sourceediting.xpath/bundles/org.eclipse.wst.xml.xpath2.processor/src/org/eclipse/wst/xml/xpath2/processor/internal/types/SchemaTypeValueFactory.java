@@ -46,6 +46,10 @@ public class SchemaTypeValueFactory {
 		if (typeDef == XSConstants.DATETIME_DT) {
 			return XSDateTime.parseDateTime(strValue);
 		}
+
+		if (typeDef == XPath20TypeHelper.DATETIMESTAMP_DT) {
+			return XSDateTimeStamp.parseDateTimeStamp(strValue);
+		}
 		
 		// decimal and it's subtypes		
 		if (typeDef == XSConstants.DECIMAL_DT) {      

@@ -45,6 +45,10 @@ public class XPath20TypeHelper {
 	 * The short code of the xs:yearMonthDuration type.
 	 */
 	public static short YEARMONTHDURATION_DT = -101;
+	/**
+	 * The short code of the xs:dateTimeStamp type.
+	 */
+	public static short DATETIMESTAMP_DT = -102;
 	
 	
 	/**
@@ -68,6 +72,10 @@ public class XPath20TypeHelper {
 		}
 		else if ("yearMonthDuration".equals(typeDef.getName())) {
 			typeCode = YEARMONTHDURATION_DT;
+			xs11Types = true;
+		}
+		else if ("dateTimeStamp".equals(typeDef.getName())) {
+			typeCode = DATETIMESTAMP_DT;
 			xs11Types = true;
 		}
 		
