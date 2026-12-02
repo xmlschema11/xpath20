@@ -84,56 +84,8 @@ public class XSGMonthDay extends CalendarType implements CmpEq {
 		if (!LEXICAL.matcher(str).matches())
 			return null;
 
-		String startdate = "1972-";
-		String starttime = "T00:00:00";
-
-		int index = str.lastIndexOf('+', str.length());
-				
-		if (index == -1)
-			index = str.lastIndexOf('-');
-		if (index == -1)
-			index = str.lastIndexOf('Z', str.length());
-		if (index != -1) {
-			int zIndex = str.lastIndexOf('Z', str.length());
-			if (zIndex == -1) {
-				if (index > 5)
-					zIndex = index;
-			}
-			if (zIndex == -1) {
-				zIndex = str.lastIndexOf('+');
-			}
-
-			
-			String[] split = str.split("-");
-			startdate += split[2].replaceAll("Z", "") + "-" + split[3].replaceAll("Z", "").substring(0, 2);
-			
-			if (split.length > 4) {
-				String[] timesplit = split[4].split(":");
-				if (timesplit.length < 3) {
-					starttime = "T";
-					StringBuffer buf = new StringBuffer(starttime);
-					for (int cnt = 0; cnt < timesplit.length; cnt++) {
-						buf.append(timesplit[cnt] + ":");
-					}
-					buf.append("00");
-					starttime = buf.toString();
-				} else {
-					starttime += timesplit[0] + ":" + timesplit[1] + ":" + timesplit[2];
-				}
-			}
-
-			startdate = startdate.trim();
-			startdate += starttime;
-
-			
-			if (zIndex != -1) {
-				startdate += str.substring(zIndex);
-			}
-		} else {
-			startdate += starttime;
-		}
-
-		XSDateTime dt = XSDateTime.parseDateTime(startdate);
+		// --MM-DD and the timezone, if there is one
+		XSDateTime dt = XSDateTime.parseDateTime("1972-" + str.substring(2, 7) + "T00:00:00" + str.substring(7));
 		if (dt == null)
 			return null;
 
@@ -324,7 +276,10 @@ public class XSGMonthDay extends CalendarType implements CmpEq {
 		XSGMonthDay val = (XSGMonthDay) NumericType.get_single_type(arg,
 				XSGMonthDay.class);
 
-		return calendar().equals(val.calendar());
+		Calendar thiscal = normalizeCalendar(calendar(), tz(), context);
+		Calendar thatcal = normalizeCalendar(val.calendar(), val.tz(), context);
+
+		return thiscal.equals(thatcal);
 	}
 	
 	/**

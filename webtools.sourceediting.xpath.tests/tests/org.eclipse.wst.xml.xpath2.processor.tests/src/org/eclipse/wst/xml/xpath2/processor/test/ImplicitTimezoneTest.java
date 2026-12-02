@@ -78,6 +78,8 @@ public class ImplicitTimezoneTest extends AbstractPsychoPathTest {
 		assertEquals("true", evaluate(PLUS_2, "xs:gYearMonth('2020-01') eq xs:gYearMonth('2020-01+02:00')"));
 		assertEquals("true", evaluate(PLUS_2, "xs:gMonth('--01') eq xs:gMonth('--01+02:00')"));
 		assertEquals("true", evaluate(PLUS_2, "xs:gDay('---01') eq xs:gDay('---01+02:00')"));
+		assertEquals("true", evaluate(PLUS_2, "xs:gMonthDay('--01-01') eq xs:gMonthDay('--01-01+02:00')"));
+		assertEquals("false", evaluate(PLUS_2, "xs:gMonthDay('--01-01') eq xs:gMonthDay('--01-01Z')"));
 	}
 
 	public void testSubtraction() throws Exception {
@@ -123,6 +125,8 @@ public class ImplicitTimezoneTest extends AbstractPsychoPathTest {
 		assertEquals("true", evaluate(PLUS_2, "xs:dateTime('2020-01-01T12:00:00') eq xs:dateTime('2020-01-01T12:00:00')"));
 		assertEquals("true", evaluate(PLUS_2, "xs:dateTime('2020-01-01T12:00:00Z') eq xs:dateTime('2020-01-01T13:00:00+01:00')"));
 		assertEquals("true", evaluate(PLUS_2, "xs:date('2020-01-01') lt xs:date('2020-01-02')"));
+		assertEquals("true", evaluate(PLUS_2, "xs:gMonthDay('--12-25-14:00') eq xs:gMonthDay('--12-26+10:00')"));
+		assertEquals("false", evaluate(PLUS_2, "xs:gMonthDay('--01-01Z') eq xs:gMonthDay('--01-01+02:00')"));
 	}
 
 	private String evaluate(XSDuration implicitTimezone, String xpath) throws Exception {
