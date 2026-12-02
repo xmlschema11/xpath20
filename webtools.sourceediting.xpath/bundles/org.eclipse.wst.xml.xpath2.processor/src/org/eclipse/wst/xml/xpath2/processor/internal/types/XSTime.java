@@ -113,7 +113,11 @@ Cloneable {
 		if (dt == null)
 			return null;
 
-		return new XSTime(dt.calendar(), dt.tz());
+		// back to the date of startdate: 24:00:00 is the next day only in an xs:dateTime
+		Calendar cal = dt.calendar();
+		cal.set(1983, Calendar.NOVEMBER, 29);
+
+		return new XSTime(cal, dt.tz());
 	}
 
 	/**

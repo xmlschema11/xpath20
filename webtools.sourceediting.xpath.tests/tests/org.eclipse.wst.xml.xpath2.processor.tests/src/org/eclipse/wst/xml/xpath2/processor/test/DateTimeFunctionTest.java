@@ -39,6 +39,17 @@ public class DateTimeFunctionTest extends AbstractPsychoPathTest {
 		assertEquals("-0001-12-31T12:00:00Z", evaluate("fn:dateTime(xs:date('-0001-12-31Z'), xs:time('12:00:00Z'))"));
 	}
 
+	// 24:00:00 is the next day only in an xs:dateTime
+	public void testTimeAtMidnight() throws Exception {
+		assertEquals("true", evaluate("xs:time('24:00:00') eq xs:time('00:00:00')"));
+		assertEquals("true", evaluate("xs:time('24:00:00+01:00') eq xs:time('00:00:00+01:00')"));
+		assertEquals("true", evaluate("xs:time('24:00:00') lt xs:time('00:00:01')"));
+		assertEquals("false", evaluate("xs:time('23:59:59') lt xs:time('24:00:00')"));
+		assertEquals("PT0S", evaluate("xs:string(xs:time('24:00:00') - xs:time('00:00:00'))"));
+		assertEquals("-PT23H59M59S", evaluate("xs:string(xs:time('24:00:00') - xs:time('23:59:59'))"));
+		assertEquals("true", evaluate("xs:dateTime('2020-01-01T24:00:00') eq xs:dateTime('2020-01-02T00:00:00')"));
+	}
+
 	private String evaluate(String xpath) throws Exception {
 		loadDOMDocument(bundle.getEntry("/TestSources/emptydoc.xml"));
 		DynamicContext dc = setupDynamicContext(null);
