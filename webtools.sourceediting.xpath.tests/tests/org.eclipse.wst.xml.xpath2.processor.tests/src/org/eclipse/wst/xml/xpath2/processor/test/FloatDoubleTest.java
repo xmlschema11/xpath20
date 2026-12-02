@@ -35,6 +35,18 @@ public class FloatDoubleTest extends AbstractPsychoPathTest {
 		assertEquals("2", evaluate("fn:count(fn:distinct-values((xs:float(1.01), xs:double(1.01))))"));
 	}
 
+	// the operands must not be rounded through their text
+	public void testAllTheDigitsAreKept() throws Exception {
+		assertEquals("true", evaluate("xs:double('0.10000000149011612') eq xs:double('0.10000000149011612')"));
+		assertEquals("false", evaluate("xs:double('0.10000000149011612') gt xs:double('0.10000000149011612')"));
+		assertEquals("true", evaluate("xs:float('0.1') eq xs:double('0.10000000149011612')"));
+		assertEquals("true", evaluate("xs:float('0.012345678') eq xs:float('0.012345678')"));
+		assertEquals("false", evaluate("xs:float('0.012345678') lt xs:float('0.012345678')"));
+		assertEquals("false", evaluate("0e0 eq 1e-20"));
+		assertEquals("true", evaluate("0e0 lt 1e-20"));
+		assertEquals("true", evaluate("xs:double('0.10000000149011612') - xs:double('0.10000000149011612') eq 0e0"));
+	}
+
 	private String evaluate(String xpath) throws Exception {
 		loadDOMDocument(bundle.getEntry("/TestSources/emptydoc.xml"));
 		DynamicContext dc = setupDynamicContext(null);

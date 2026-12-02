@@ -187,6 +187,11 @@ public class XSFloat extends NumericType {
 				} else {
 					f = new Float("0.0E0");
 				}
+			} else if (aat instanceof XSFloat) {
+				// the text of a float or of a double doesn't keep all its digits
+				f = new Float(((XSFloat) aat).float_value());
+			} else if (aat instanceof XSDouble) {
+				f = new Float((float) ((XSDouble) aat).double_value());
 			} else {
 			    f = new Float(aat.string_value());
 			}

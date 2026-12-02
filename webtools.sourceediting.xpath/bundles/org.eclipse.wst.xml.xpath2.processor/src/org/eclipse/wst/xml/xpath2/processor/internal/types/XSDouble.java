@@ -153,6 +153,10 @@ public class XSDouble extends NumericType {
 		if (aat instanceof XSFloat) {
 			return new XSDouble(((XSFloat) aat).float_value());
 		}
+		if (aat instanceof XSDouble) {
+			// the text of a double doesn't keep all its digits
+			return new XSDouble(((XSDouble) aat).double_value());
+		}
 		return parse_double(aat.string_value());
 		
 	}
