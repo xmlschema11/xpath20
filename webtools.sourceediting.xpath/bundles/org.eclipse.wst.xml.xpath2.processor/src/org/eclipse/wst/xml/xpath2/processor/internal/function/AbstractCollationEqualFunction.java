@@ -113,6 +113,12 @@ public abstract class AbstractCollationEqualFunction extends Function {
 				}
 			}
 
+			if (isOfSameType(item, at)) {
+				if (((CmpEq) at).eq(item, context)) {
+					return true;
+				}
+			}
+
 			if (needsStringComparison(item, at)) {
 				XSString xstr1 = new XSString(at.string_value());
 				XSString itemStr = new XSString(item.string_value());
@@ -150,6 +156,15 @@ public abstract class AbstractCollationEqualFunction extends Function {
 	
 	protected static boolean isDate(AnyType item, AnyType at) {
 		return at instanceof XSDateTime && item instanceof XSDateTime;
+	}
+
+	// the types without a case of their own, like the dates: eq compares two values of the same type
+	protected static boolean isOfSameType(AnyType item, AnyType at) {
+		if (at instanceof XSBoolean || at instanceof NumericType || at instanceof XSDuration
+				|| at instanceof XSString || at instanceof XSAnyURI || at instanceof XSUntypedAtomic) {
+			return false;
+		}
+		return at instanceof CmpEq && (at.getClass() == item.getClass() || isDate(item, at));
 	}
 	
 

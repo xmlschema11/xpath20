@@ -161,6 +161,11 @@ public class FnIndexOf extends AbstractCollationEqualFunction {
 					rs.add(new XSInteger(BigInteger.valueOf(index)));
 				}
 			}
+			else if (isOfSameType(cmptype, at)) {
+				if (((CmpEq) at).eq(cmptype, dynamicContext)) {
+					rs.add(new XSInteger(BigInteger.valueOf(index)));
+				}
+			}
 			else if (needsStringComparison(cmptype, at)) {
 				XSString xstr1 = new XSString(cmptype.string_value());
 				XSString itemStr = new XSString(at.string_value());
