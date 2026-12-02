@@ -82,6 +82,7 @@ import org.eclipse.wst.xml.xpath2.processor.internal.types.DocType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.NodeType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.QName;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSBoolean;
+import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDayTimeDuration;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.userdefined.UserDefinedCtrLibrary;
 import org.eclipse.wst.xml.xpath2.processor.testsuite.userdefined.XercesFloatUserDefined;
 import org.eclipse.wst.xml.xpath2.processor.testsuite.userdefined.XercesIntegerUserDefined;
@@ -300,6 +301,8 @@ public class AbstractPsychoPathTest extends XMLTestCase {
 
 	protected DefaultDynamicContext setupDynamicContext(XSModel schema) {
 		DefaultDynamicContext dc = new DefaultDynamicContext(schema, domDoc);
+		// the W3C test suite expects this implicit timezone
+		dc.set_implicit_timezone(new XSDayTimeDuration(0, 5, 0, 0, true));
 		dynamicContext = dc;
 		
 		dc.add_namespace("xs", "http://www.w3.org/2001/XMLSchema");

@@ -337,8 +337,8 @@ Cloneable {
 	 */
 	public boolean eq(AnyType arg, DynamicContext context) throws DynamicError {
 		XSDate val = (XSDate) NumericType.get_single_type(arg, XSDate.class);
-		Calendar thiscal = normalizeCalendar(calendar(), tz());
-		Calendar thatcal = normalizeCalendar(val.calendar(), val.tz());
+		Calendar thiscal = normalizeCalendar(calendar(), tz(), context);
+		Calendar thatcal = normalizeCalendar(val.calendar(), val.tz(), context);
 
 		return thiscal.equals(thatcal);
 	}
@@ -353,8 +353,8 @@ Cloneable {
 	 */
 	public boolean lt(AnyType arg, DynamicContext context) throws DynamicError {
 		XSDate val = (XSDate) NumericType.get_single_type(arg, XSDate.class);
-		Calendar thiscal = normalizeCalendar(calendar(), tz());
-		Calendar thatcal = normalizeCalendar(val.calendar(), val.tz());
+		Calendar thiscal = normalizeCalendar(calendar(), tz(), context);
+		Calendar thatcal = normalizeCalendar(val.calendar(), val.tz(), context);
 
 		return thiscal.before(thatcal);
 	}
@@ -369,8 +369,8 @@ Cloneable {
 	 */
 	public boolean gt(AnyType arg, DynamicContext context) throws DynamicError {
 		XSDate val = (XSDate) NumericType.get_single_type(arg, XSDate.class);
-		Calendar thiscal = normalizeCalendar(calendar(), tz());
-		Calendar thatcal = normalizeCalendar(val.calendar(), val.tz());
+		Calendar thiscal = normalizeCalendar(calendar(), tz(), context);
+		Calendar thatcal = normalizeCalendar(val.calendar(), val.tz(), context);
 
 		return thiscal.after(thatcal);
 	}

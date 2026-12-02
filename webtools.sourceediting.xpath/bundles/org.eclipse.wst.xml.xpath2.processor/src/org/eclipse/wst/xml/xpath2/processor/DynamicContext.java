@@ -108,9 +108,9 @@ public interface DynamicContext extends StaticContext {
 			throws DynamicError;
 
 	/**
-	 * Reads the day from a TimeDuration type
+	 * Gets the implicit timezone.
 	 * 
-	 * @return current date time and implicit timezone.
+	 * @return the offset from UTC of the dates and times without a timezone.
 	 * @since 1.1
 	 */
 	public XSDuration tz();

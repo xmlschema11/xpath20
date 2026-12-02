@@ -275,8 +275,8 @@ public class XSGYear extends CalendarType implements CmpEq {
 	 */
 	public boolean eq(AnyType arg, DynamicContext context) throws DynamicError {
 		XSGYear val = (XSGYear) NumericType.get_single_type(arg, XSGYear.class);
-		Calendar thiscal = normalizeCalendar(calendar(), tz());
-		Calendar thatcal = normalizeCalendar(val.calendar(), val.tz());
+		Calendar thiscal = normalizeCalendar(calendar(), tz(), context);
+		Calendar thatcal = normalizeCalendar(val.calendar(), val.tz(), context);
 
 		return thiscal.equals(thatcal);
 	}

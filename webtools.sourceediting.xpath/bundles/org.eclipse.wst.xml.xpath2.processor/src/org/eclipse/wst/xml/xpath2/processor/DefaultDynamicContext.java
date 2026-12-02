@@ -76,18 +76,30 @@ public class DefaultDynamicContext extends DefaultStaticContext implements
 		super(schema);
 
 		_focus = null;
-		_tz = new XSDayTimeDuration(0, 5, 0, 0, true);
+		_tz = new XSDayTimeDuration(0, 0, 0, 0, false);
 		_loaded_documents = new HashMap();
 	}
 
 	/**
-	 * Reads the day from a TimeDuration type
+	 * Gets the implicit timezone.
 	 * 
-	 * @return an xs:integer _tz
+	 * @return the offset from UTC of the dates and times without a timezone
 	 * @since 1.1
 	 */
 	public XSDuration tz() {
 		return _tz;
+	}
+
+	/**
+	 * Sets the implicit timezone: it is UTC by default.
+	 * 
+	 * @param tz
+	 *            the offset from UTC of the dates and times without a timezone:
+	 *            XPath calls it a timezone, but it is a fixed offset, with no
+	 *            daylight saving time
+	 */
+	public void set_implicit_timezone(XSDuration tz) {
+		_tz = tz;
 	}
 
 	/**

@@ -15,12 +15,22 @@ package org.eclipse.wst.xml.xpath2.processor.internal.types;
 
 import java.util.Calendar;
 
+import org.eclipse.wst.xml.xpath2.processor.DynamicContext;
+
 // common base for anything that uses a calendar... basically stuff doing with
 // time... hopefully in the future this may be factored out here
 /**
  * Common base for all Calendar based classes
  */
 public abstract class CalendarType extends CtrType {
+
+	// a value without a timezone is in the implicit timezone
+	protected Calendar normalizeCalendar(Calendar cal, XSDuration timezone, DynamicContext context) {
+		if (timezone == null && context != null) {
+			timezone = context.tz();
+		}
+		return normalizeCalendar(cal, timezone);
+	}
 
 	public Calendar normalizeCalendar(Calendar cal, XSDuration timezone) {
 		Calendar adjusted = (Calendar) cal.clone();

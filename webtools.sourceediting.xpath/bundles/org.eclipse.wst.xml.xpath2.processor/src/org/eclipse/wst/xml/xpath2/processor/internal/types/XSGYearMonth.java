@@ -300,8 +300,8 @@ public class XSGYearMonth extends CalendarType implements CmpEq {
 	public boolean eq(AnyType arg, DynamicContext context) throws DynamicError {
 		XSGYearMonth val = (XSGYearMonth) NumericType.get_single_type(arg,
 				XSGYearMonth.class);
-		Calendar thiscal = normalizeCalendar(calendar(), tz());
-		Calendar thatcal = normalizeCalendar(val.calendar(), val.tz());
+		Calendar thiscal = normalizeCalendar(calendar(), tz(), context);
+		Calendar thatcal = normalizeCalendar(val.calendar(), val.tz(), context);
 
 		return thiscal.equals(thatcal);
 	}

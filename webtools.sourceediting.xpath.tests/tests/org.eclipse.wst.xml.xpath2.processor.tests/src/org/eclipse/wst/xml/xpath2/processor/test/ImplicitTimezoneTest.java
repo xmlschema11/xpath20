@@ -1,0 +1,101 @@
+/*******************************************************************************
+ * Copyright (c) 2026 Michele Locati and others.
+ * This program and the accompanying materials are made available under the
+ * terms of the Eclipse Public License 2.0 which is available at
+ * https://www.eclipse.org/legal/epl-2.0/
+ *
+ * SPDX-License-Identifier: EPL-2.0
+ *******************************************************************************/
+
+package org.eclipse.wst.xml.xpath2.processor.test;
+
+import org.eclipse.wst.xml.xpath2.processor.DefaultDynamicContext;
+import org.eclipse.wst.xml.xpath2.processor.DefaultEvaluator;
+import org.eclipse.wst.xml.xpath2.processor.ast.XPath;
+import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDayTimeDuration;
+import org.eclipse.wst.xml.xpath2.processor.internal.types.XSDuration;
+
+/**
+ * A value without a timezone is compared as if it had the implicit timezone
+ * of the dynamic context.
+ */
+public class ImplicitTimezoneTest extends AbstractPsychoPathTest {
+
+	private static final XSDuration UTC = new XSDayTimeDuration(0, 0, 0, 0, false);
+
+	private static final XSDuration PLUS_2 = new XSDayTimeDuration(0, 2, 0, 0, false);
+
+	private static final XSDuration MINUS_3_30 = new XSDayTimeDuration(0, 3, 30, 0, true);
+
+	public void testDefault() {
+		assertEquals("PT0S", new DefaultDynamicContext(null, null).tz().string_value());
+	}
+
+	// the tests use the implicit timezone that the W3C test suite expects
+	public void testTimezoneOfTheTests() throws Exception {
+		assertEquals("-PT5H", evaluate(null, "xs:string(fn:implicit-timezone())"));
+		assertEquals("true", evaluate(null, "xs:dateTime('2020-01-01T00:00:00') eq xs:dateTime('2020-01-01T05:00:00Z')"));
+		assertEquals("false", evaluate(null, "xs:dateTime('2020-01-01T00:00:00') eq xs:dateTime('2020-01-01T00:00:00Z')"));
+		assertEquals("true", evaluate(null, "xs:dateTime('2020-01-01T00:00:00') eq fn:adjust-dateTime-to-timezone(xs:dateTime('2020-01-01T00:00:00'))"));
+	}
+
+	public void testSetter() throws Exception {
+		assertEquals("PT2H", evaluate(PLUS_2, "xs:string(fn:implicit-timezone())"));
+		assertEquals("PT0S", evaluate(UTC, "xs:string(fn:implicit-timezone())"));
+		assertEquals("true", evaluate(UTC, "xs:dateTime('2020-01-01T00:00:00') eq xs:dateTime('2020-01-01T00:00:00Z')"));
+		assertEquals("true", evaluate(MINUS_3_30, "xs:dateTime('2020-01-01T00:00:00') eq xs:dateTime('2020-01-01T03:30:00Z')"));
+	}
+
+	public void testDateTime() throws Exception {
+		assertEquals("true", evaluate(PLUS_2, "xs:dateTime('2020-01-01T12:00:00') eq xs:dateTime('2020-01-01T10:00:00Z')"));
+		assertEquals("true", evaluate(PLUS_2, "xs:dateTime('2020-01-01T10:00:00Z') eq xs:dateTime('2020-01-01T12:00:00')"));
+		assertEquals("true", evaluate(PLUS_2, "xs:dateTime('2020-01-01T12:00:00') ne xs:dateTime('2020-01-01T12:00:00Z')"));
+		assertEquals("true", evaluate(PLUS_2, "xs:dateTime('2020-01-01T12:00:00') lt xs:dateTime('2020-01-01T11:00:00Z')"));
+		assertEquals("true", evaluate(PLUS_2, "xs:dateTime('2020-01-01T12:00:00') gt xs:dateTime('2020-01-01T09:00:00Z')"));
+		assertEquals("true", evaluate(PLUS_2, "xs:dateTime('2020-01-01T12:00:00') = xs:dateTime('2020-01-01T10:00:00Z')"));
+		assertEquals("true", evaluate(PLUS_2, "xs:dateTime('2020-01-01T12:00:00') >= xs:dateTime('2020-01-01T10:00:00Z')"));
+	}
+
+	public void testDate() throws Exception {
+		assertEquals("true", evaluate(PLUS_2, "xs:date('2020-01-01') eq xs:date('2020-01-01+02:00')"));
+		assertEquals("true", evaluate(PLUS_2, "xs:date('2020-01-01') lt xs:date('2020-01-01Z')"));
+		assertEquals("true", evaluate(PLUS_2, "xs:date('2020-01-01Z') gt xs:date('2020-01-01')"));
+	}
+
+	public void testTime() throws Exception {
+		assertEquals("true", evaluate(PLUS_2, "xs:time('12:00:00') eq xs:time('10:00:00Z')"));
+		assertEquals("true", evaluate(PLUS_2, "xs:time('12:00:00') lt xs:time('11:00:00Z')"));
+		assertEquals("true", evaluate(PLUS_2, "xs:time('12:00:00') gt xs:time('09:00:00Z')"));
+	}
+
+	public void testGregorianTypes() throws Exception {
+		assertEquals("true", evaluate(PLUS_2, "xs:gYear('2020') eq xs:gYear('2020+02:00')"));
+		assertEquals("false", evaluate(PLUS_2, "xs:gYear('2020') eq xs:gYear('2020Z')"));
+		assertEquals("true", evaluate(PLUS_2, "xs:gYearMonth('2020-01') eq xs:gYearMonth('2020-01+02:00')"));
+		assertEquals("true", evaluate(PLUS_2, "xs:gMonth('--01') eq xs:gMonth('--01+02:00')"));
+		assertEquals("true", evaluate(PLUS_2, "xs:gDay('---01') eq xs:gDay('---01+02:00')"));
+	}
+
+	public void testFunctions() throws Exception {
+		assertEquals("1", evaluate(PLUS_2, "fn:count(fn:distinct-values((xs:dateTime('2020-01-01T12:00:00'), xs:dateTime('2020-01-01T10:00:00Z'))))"));
+		assertEquals("2", evaluate(PLUS_2, "fn:index-of((xs:date('2020-01-01Z'), xs:date('2020-01-01+02:00')), xs:date('2020-01-01'))"));
+		assertEquals("2020-01-01T11:00:00Z", evaluate(PLUS_2, "xs:string(fn:max((xs:dateTime('2020-01-01T12:00:00'), xs:dateTime('2020-01-01T11:00:00Z'))))"));
+	}
+
+	// the implicit timezone has no effect when no value or every value has a timezone
+	public void testSameKindOfValues() throws Exception {
+		assertEquals("true", evaluate(PLUS_2, "xs:dateTime('2020-01-01T12:00:00') eq xs:dateTime('2020-01-01T12:00:00')"));
+		assertEquals("true", evaluate(PLUS_2, "xs:dateTime('2020-01-01T12:00:00Z') eq xs:dateTime('2020-01-01T13:00:00+01:00')"));
+		assertEquals("true", evaluate(PLUS_2, "xs:date('2020-01-01') lt xs:date('2020-01-02')"));
+	}
+
+	private String evaluate(XSDuration implicitTimezone, String xpath) throws Exception {
+		loadDOMDocument(bundle.getEntry("/TestSources/emptydoc.xml"));
+		DefaultDynamicContext dc = setupDynamicContext(null);
+		if (implicitTimezone != null) {
+			dc.set_implicit_timezone(implicitTimezone);
+		}
+		XPath path = compileXPath(dc, xpath);
+		return buildResultString(new DefaultEvaluator(dc, domDoc).evaluate(path));
+	}
+}

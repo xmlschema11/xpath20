@@ -46,6 +46,7 @@ public class AllPsychoPathTests {
 		suite.addTestSuite(RoundingTest.class);
 		suite.addTestSuite(DateTimeStampTest.class);
 		suite.addTestSuite(DistinctValuesIndexOfTest.class);
+		suite.addTestSuite(ImplicitTimezoneTest.class);
 		suite.addTestSuite(XPath20TypeHelperTest.class);
 		//suite.addTestSuite(TestWTPDOMXPath2.class);
 		suite.addTestSuite(KindTestSITest.class);
