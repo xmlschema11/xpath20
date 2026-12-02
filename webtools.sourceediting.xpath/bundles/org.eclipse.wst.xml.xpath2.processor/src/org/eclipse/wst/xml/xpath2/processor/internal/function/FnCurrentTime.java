@@ -20,6 +20,7 @@ import org.eclipse.wst.xml.xpath2.processor.DynamicError;
 import org.eclipse.wst.xml.xpath2.processor.ResultSequence;
 import org.eclipse.wst.xml.xpath2.processor.ResultSequenceFactory;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.AnyType;
+import org.eclipse.wst.xml.xpath2.processor.internal.types.CalendarType;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.QName;
 import org.eclipse.wst.xml.xpath2.processor.internal.types.XSTime;
 
@@ -66,7 +67,8 @@ public class FnCurrentTime extends Function {
 			throws DynamicError {
 		assert args.size() == 0;
 
-		AnyType res = new XSTime(dc.current_date_time(), dc.tz());
+		// current_date_time() is always in UTC, whatever the implicit timezone is
+		AnyType res = new XSTime(CalendarType.fromUTC(dc.current_date_time(), dc.tz()), dc.tz());
 
 		return ResultSequenceFactory.create_new(res);
 	}

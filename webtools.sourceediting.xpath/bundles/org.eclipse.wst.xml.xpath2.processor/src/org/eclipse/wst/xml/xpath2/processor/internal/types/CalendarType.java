@@ -56,18 +56,31 @@ public abstract class CalendarType extends CtrType {
 	}
 
 	/**
-	 * Moves the fields of a calendar from a timezone to another one.
+	 * Moves the fields of a calendar from a UTC offset to another one.
 	 * 
 	 * @param cal
-	 *            the calendar, with the fields in the timezone from
+	 *            the calendar, with the fields at the UTC offset from
 	 * @param from
-	 *            the timezone of the fields of cal
+	 *            the UTC offset of the fields of cal: null for UTC
 	 * @param to
-	 *            the timezone of the fields of the result
-	 * @return a new calendar with the fields in the timezone to
+	 *            the UTC offset of the fields of the result
+	 * @return a new calendar with the fields at the UTC offset to
 	 */
 	public Calendar adjustCalendar(Calendar cal, XSDuration from, XSDuration to) {
-		Calendar adjusted = normalizeCalendar(cal, from);
+		return fromUTC(normalizeCalendar(cal, from), to);
+	}
+
+	/**
+	 * Moves the fields of a calendar from UTC to another UTC offset.
+	 * 
+	 * @param cal
+	 *            the calendar, with the fields in UTC
+	 * @param to
+	 *            the UTC offset of the fields of the result
+	 * @return a new calendar with the fields at the UTC offset to
+	 */
+	public static Calendar fromUTC(Calendar cal, XSDuration to) {
+		Calendar adjusted = (Calendar) cal.clone();
 		int sign = to.negative() ? -1 : 1;
 		adjusted.add(Calendar.HOUR_OF_DAY, sign * to.hours());
 		adjusted.add(Calendar.MINUTE, sign * to.minutes());

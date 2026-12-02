@@ -9,6 +9,10 @@
 
 package org.eclipse.wst.xml.xpath2.processor.test;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.TimeZone;
+
 import org.eclipse.wst.xml.xpath2.processor.DefaultDynamicContext;
 import org.eclipse.wst.xml.xpath2.processor.DefaultEvaluator;
 import org.eclipse.wst.xml.xpath2.processor.ast.XPath;
@@ -95,6 +99,23 @@ public class ImplicitTimezoneTest extends AbstractPsychoPathTest {
 		assertEquals("1", evaluate(PLUS_2, "fn:count(fn:distinct-values((xs:dateTime('2020-01-01T12:00:00'), xs:dateTime('2020-01-01T10:00:00Z'))))"));
 		assertEquals("2", evaluate(PLUS_2, "fn:index-of((xs:date('2020-01-01Z'), xs:date('2020-01-01+02:00')), xs:date('2020-01-01'))"));
 		assertEquals("2020-01-01T11:00:00Z", evaluate(PLUS_2, "xs:string(fn:max((xs:dateTime('2020-01-01T12:00:00'), xs:dateTime('2020-01-01T11:00:00Z'))))"));
+	}
+
+	// the current date and time are the real ones, written in the implicit timezone
+	public void testCurrentDateTime() throws Exception {
+		XSDuration[] timezones = { UTC, PLUS_2, MINUS_3_30 };
+		for (int i = 0; i < timezones.length; i++) {
+			SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'");
+			format.setTimeZone(TimeZone.getTimeZone("UTC"));
+			String elapsed = "(fn:current-dateTime() - xs:dateTime('" + format.format(new Date()) + "'))";
+			assertEquals("true", evaluate(timezones[i], elapsed + " ge xs:dayTimeDuration('PT0S') and " + elapsed + " lt xs:dayTimeDuration('PT1M')"));
+			assertEquals("true", evaluate(timezones[i], "fn:timezone-from-dateTime(fn:current-dateTime()) eq fn:implicit-timezone()"));
+			assertEquals("true", evaluate(timezones[i], "fn:timezone-from-date(fn:current-date()) eq fn:implicit-timezone()"));
+			assertEquals("true", evaluate(timezones[i], "fn:timezone-from-time(fn:current-time()) eq fn:implicit-timezone()"));
+			assertEquals("true", evaluate(timezones[i], "fn:day-from-date(fn:current-date()) eq fn:day-from-dateTime(fn:current-dateTime())"));
+			assertEquals("true", evaluate(timezones[i], "fn:hours-from-time(fn:current-time()) eq fn:hours-from-dateTime(fn:current-dateTime())"));
+			assertEquals("true", evaluate(timezones[i], "fn:minutes-from-time(fn:current-time()) eq fn:minutes-from-dateTime(fn:current-dateTime())"));
+		}
 	}
 
 	// the implicit timezone has no effect when no value or every value has a timezone
