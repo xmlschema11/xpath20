@@ -92,7 +92,7 @@ public class AttrType extends NodeType {
 			
 			XSTypeDefinition typeDef = typeInfo.getTypeDefinition();		   
 			if (typeDef != null) {
-			   rs = getXDMTypedValue(typeDef, typeInfo.getItemValueTypes());
+			   rs = getXDMTypedValue(typeDef, typeInfo);
 			}
 			else {
 			   rs.add(new XSUntypedAtomic(string_value()));  

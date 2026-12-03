@@ -50,6 +50,7 @@ public class AllPsychoPathTests {
 		suite.addTestSuite(XPath20TypeHelperTest.class);
 		suite.addTestSuite(SchemaTypeValueFactoryTest.class);
 		suite.addTestSuite(SchemaNormalizedValueTest.class);
+		suite.addTestSuite(SchemaQNameValueTest.class);
 		suite.addTestSuite(NativeImageMetadataTest.class);
 		//suite.addTestSuite(TestWTPDOMXPath2.class);
 		suite.addTestSuite(KindTestSITest.class);

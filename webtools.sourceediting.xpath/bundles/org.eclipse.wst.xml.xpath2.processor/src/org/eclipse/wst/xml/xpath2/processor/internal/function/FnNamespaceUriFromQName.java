@@ -74,13 +74,11 @@ public class FnNamespaceUriFromQName extends Function {
 			return rs;
 
 		QName qname = (QName) arg1.first();
-		if (qname.namespace() == null) {
-		   qname = QName.parse_QName(qname.string_value());
-		}
 
 		String ns = qname.namespace();
 
-		if (ns == null) {
+		// a QName that is already resolved may be in no namespace
+		if (ns == null && !qname.expanded()) {
 		   // attempt to find namespace name of QName value, by looking into the dynamic context
 		   String prefix = qname.prefix();
 		   if (prefix != null && !"".equals(prefix)) {

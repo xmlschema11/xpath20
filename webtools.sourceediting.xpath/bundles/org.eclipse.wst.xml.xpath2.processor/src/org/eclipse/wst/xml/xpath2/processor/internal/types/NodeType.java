@@ -36,6 +36,8 @@ import org.apache.xerces.xs.XSConstants;
 import org.apache.xerces.xs.XSObjectList;
 import org.apache.xerces.xs.XSSimpleTypeDefinition;
 import org.apache.xerces.xs.XSTypeDefinition;
+import org.apache.xerces.xs.datatypes.ObjectList;
+import org.apache.xerces.xs.datatypes.XSQName;
 import org.eclipse.wst.xml.xpath2.processor.DynamicError;
 import org.eclipse.wst.xml.xpath2.processor.ResultSequence;
 import org.eclipse.wst.xml.xpath2.processor.ResultSequenceFactory;
@@ -238,7 +240,7 @@ public abstract class NodeType extends AnyType {
 	/*
 	 * Construct the "typed value" from a "string value", given the simpleType of the node.
      */
-	protected ResultSequence getXDMTypedValue(XSTypeDefinition typeDef, ShortList itemValTypes) throws DynamicError {
+	protected ResultSequence getXDMTypedValue(XSTypeDefinition typeDef, ItemPSVI psvi) throws DynamicError {
 		
 		ResultSequence rs = ResultSequenceFactory.create_new();
 		
@@ -256,7 +258,7 @@ public abstract class NodeType extends AnyType {
 				simpType = complexTypeDefinition.getSimpleType();
 				if (simpType != null) {
 					// element has a complexType with a simple content
-					rsSimpleContent = getTypedValueForSimpleContent(simpType, itemValTypes);
+					rsSimpleContent = getTypedValueForSimpleContent(simpType, psvi);
 				}
 				else if (complexTypeDefinition.getContentType() == XSComplexTypeDefinition.CONTENTTYPE_ELEMENT) {
 					throw DynamicError.no_typedvalue_for_node(null);
@@ -268,7 +270,7 @@ public abstract class NodeType extends AnyType {
 			} else {
 				// element has a simpleType
 				simpType = (XSSimpleTypeDefinition) typeDef;
-				rsSimpleContent = getTypedValueForSimpleContent(simpType, itemValTypes);
+				rsSimpleContent = getTypedValueForSimpleContent(simpType, psvi);
 			}
 
 			if (rsSimpleContent != null) {
@@ -284,12 +286,14 @@ public abstract class NodeType extends AnyType {
     /*
      * Get the XDM typed value for schema "simple content model". 
      */
-	private ResultSequence getTypedValueForSimpleContent(XSSimpleTypeDefinition simpType, ShortList itemValueTypes) {
+	private ResultSequence getTypedValueForSimpleContent(XSSimpleTypeDefinition simpType, ItemPSVI psvi) {
 		
 		ResultSequence rs = ResultSequenceFactory.create_new();
+		ShortList itemValueTypes = psvi.getItemValueTypes();
+		Object actualValue = psvi.getActualNormalizedValue();
 		
 		if (simpType.getVariety() == XSSimpleTypeDefinition.VARIETY_ATOMIC) {
-		   AnyType schemaTypeValue = SchemaTypeValueFactory.newSchemaTypeValue(XPath20TypeHelper.getXSDTypeShortCode(simpType), string_value());
+		   AnyType schemaTypeValue = newSchemaTypeValue(XPath20TypeHelper.getXSDTypeShortCode(simpType), string_value(), actualValue);
 		   if (schemaTypeValue != null) {
 				rs.add(schemaTypeValue);
 		   } else {
@@ -297,10 +301,10 @@ public abstract class NodeType extends AnyType {
 		   }
 		}
 		else if (simpType.getVariety() == XSSimpleTypeDefinition.VARIETY_LIST) {
-			addAtomicListItemsToResultSet(simpType, itemValueTypes, rs);
+			addAtomicListItemsToResultSet(simpType, itemValueTypes, actualValue, rs);
 		}
 		else if (simpType.getVariety() == XSSimpleTypeDefinition.VARIETY_UNION) {
-			getTypedValueForVarietyUnion(simpType, itemValueTypes, rs);
+			getTypedValueForVarietyUnion(simpType, itemValueTypes, psvi.getMemberTypeDefinition(), actualValue, rs);
 		}
 		
 		return rs;
@@ -309,26 +313,52 @@ public abstract class NodeType extends AnyType {
 	
 	
 	/*
+	 * Create a typed value: the namespace of a QName is the one that the validator found with the namespaces
+	 * of the document (otherwise its prefix would be resolved with the namespaces of the XPath expression).
+	 */
+	private static AnyType newSchemaTypeValue(short typeCode, String strValue, Object actualValue) {
+		
+		if (typeCode == XSConstants.QNAME_DT && actualValue instanceof XSQName) {
+			org.apache.xerces.xni.QName name = ((XSQName) actualValue).getXNIQName();
+			QName qname = new QName(name.prefix == null || name.prefix.length() == 0 ? null : name.prefix, name.localpart);
+			qname.set_namespace(name.uri);
+			return qname;
+		}
+		
+		return SchemaTypeValueFactory.newSchemaTypeValue(typeCode, strValue);
+		
+	} // newSchemaTypeValue
+	
+	
+	/*
 	 * If the variety of simpleType was 'list', add the typed "list item" values to the parent result set. 
 	 */
-	private void addAtomicListItemsToResultSet(XSSimpleTypeDefinition simpType, ShortList itemValueTypes, ResultSequence rs) {
+	private void addAtomicListItemsToResultSet(XSSimpleTypeDefinition simpType, ShortList itemValueTypes, Object actualValue, ResultSequence rs) {
 		
 		// tokenize the string value by a 'longest sequence' of white-spaces. this gives us the list items as string values.
 		String[] listItemsStrValues = string_value().split("\\s+");
+		
+		// the actual values of the items, when the validator provides all of them
+		ObjectList itemActualValues = null;
+		if (actualValue instanceof ObjectList && ((ObjectList) actualValue).getLength() == listItemsStrValues.length) {
+			itemActualValues = (ObjectList) actualValue;
+		}
 		
 		XSSimpleTypeDefinition itemType = simpType.getItemType();		
 		if (itemType.getVariety() == XSSimpleTypeDefinition.VARIETY_ATOMIC) {
 			for (int listItemIdx = 0; listItemIdx < listItemsStrValues.length; listItemIdx++) {
 			   // add an atomic typed value (whose type is the "item  type" of the list, and "string value" is the "string 
 			   // value of the list item") to the "result sequence".
-		       rs.add(SchemaTypeValueFactory.newSchemaTypeValue(XPath20TypeHelper.getXSDTypeShortCode(itemType), listItemsStrValues[listItemIdx]));
+		       rs.add(newSchemaTypeValue(XPath20TypeHelper.getXSDTypeShortCode(itemType), listItemsStrValues[listItemIdx], 
+		    		                     itemActualValues == null ? null : itemActualValues.item(listItemIdx)));
 			}
 		}
 		else if (itemType.getVariety() == XSSimpleTypeDefinition.VARIETY_UNION) {
 		    // here the list items may have different atomic types
 			for (int listItemIdx = 0; listItemIdx < listItemsStrValues.length; listItemIdx++) {
 				String listItem = listItemsStrValues[listItemIdx];
-				rs.add(SchemaTypeValueFactory.newSchemaTypeValue(itemValueTypes.item(listItemIdx), listItem));
+				rs.add(newSchemaTypeValue(itemValueTypes.item(listItemIdx), listItem, 
+						                  itemActualValues == null ? null : itemActualValues.item(listItemIdx)));
 			}
 		}
 		
@@ -340,21 +370,25 @@ public abstract class NodeType extends AnyType {
 	 * to be returned as the typed value of the parent node, by considering the member types of the union (i.e
 	 * whichever member type first in order, can successfully validate the string value of the parent node).
 	 */
-	private void getTypedValueForVarietyUnion(XSSimpleTypeDefinition simpType, ShortList itemValueTypes, ResultSequence rs) {
+	private void getTypedValueForVarietyUnion(XSSimpleTypeDefinition simpType, ShortList itemValueTypes, XSSimpleTypeDefinition memberType, 
+			                                  Object actualValue, ResultSequence rs) {
 		
 		XSObjectList memberTypes = simpType.getMemberTypes();
-		// check member types in order, to find that which one can successfully validate the string value.
+		// the validator knows the namespaces of the document: when it tells the member type, that's the one
+		boolean isMemberTypeKnown = isOrHasMemberType(simpType, memberType);
+		// otherwise check member types in order, to find that which one can successfully validate the string value.
 		for (int memTypeIdx = 0; memTypeIdx < memberTypes.getLength(); memTypeIdx++) {
 		   XSSimpleType memSimpleType = (XSSimpleType) memberTypes.item(memTypeIdx);
-		   if (XPath20TypeHelper.isValueValidForSimpleType(string_value(), memSimpleType)) {
+		   if (isMemberTypeKnown ? isOrHasMemberType(memSimpleType, memberType) 
+				                 : XPath20TypeHelper.isValueValidForSimpleType(string_value(), memSimpleType)) {
 			   if (memSimpleType.getVariety() == XSSimpleTypeDefinition.VARIETY_LIST) {
-				   addAtomicListItemsToResultSet(memSimpleType, itemValueTypes, rs);
+				   addAtomicListItemsToResultSet(memSimpleType, itemValueTypes, actualValue, rs);
 			   }
 			   else if (memSimpleType.getVariety() == XSSimpleTypeDefinition.VARIETY_UNION) {
-				   getTypedValueForVarietyUnion(memSimpleType, itemValueTypes, rs);
+				   getTypedValueForVarietyUnion(memSimpleType, itemValueTypes, memberType, actualValue, rs);
 			   }
 			   else {
-			       rs.add(SchemaTypeValueFactory.newSchemaTypeValue(XPath20TypeHelper.getXSDTypeShortCode(memSimpleType), string_value()));
+			       rs.add(newSchemaTypeValue(XPath20TypeHelper.getXSDTypeShortCode(memSimpleType), string_value(), actualValue));
 			   }
 			   // no more memberTypes need to be checked
 			   break; 
@@ -362,6 +396,31 @@ public abstract class NodeType extends AnyType {
 		}
 		
 	} // getTypedValueForVarietyUnion
+	
+	
+	/*
+	 * Tell if a type is the given member type, or a union that has it among its member types (at any depth).
+	 */
+	private static boolean isOrHasMemberType(XSSimpleTypeDefinition type, XSSimpleTypeDefinition memberType) {
+		
+		if (memberType == null) {
+			return false;
+		}
+		if (type == memberType) {
+			return true;
+		}
+		if (type.getVariety() == XSSimpleTypeDefinition.VARIETY_UNION) {
+			XSObjectList memberTypes = type.getMemberTypes();
+			for (int memTypeIdx = 0; memTypeIdx < memberTypes.getLength(); memTypeIdx++) {
+				if (isOrHasMemberType((XSSimpleTypeDefinition) memberTypes.item(memTypeIdx), memberType)) {
+					return true;
+				}
+			}
+		}
+		
+		return false;
+		
+	} // isOrHasMemberType
 	
 	public abstract boolean isID();
 	
