@@ -6,6 +6,7 @@ Bundle-Version: 1.1.0
 Bundle-Vendor: %Bundle-Vendor
 Bundle-RequiredExecutionEnvironment: JavaSE-1.7
 Require-Bundle: org.eclipse.wst.xml.xpath2.processor;bundle-version="[1.0.0,2.0.0)",
+ org.apache.xerces;bundle-version="2.12.1",
  org.eclipse.core.runtime;bundle-version="[3.4.0,4.0.0)",
  org.junit;bundle-version="3.8.2",
  org.w3c.xqts.testsuite;bundle-version="1.0.3",
