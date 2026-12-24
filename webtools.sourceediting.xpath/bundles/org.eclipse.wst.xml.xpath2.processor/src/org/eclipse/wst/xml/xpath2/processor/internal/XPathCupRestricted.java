@@ -14,6 +14,9 @@ package org.eclipse.wst.xml.xpath2.processor.internal;
 
 public class XPathCupRestricted extends XPathCup {
 
+  /** The message of the error thrown when the expression starts from the root of the document. */
+  public static final String ROOT_ACCESS = "Expression starts with / or //";
+
   /** Default constructor. */
   public XPathCupRestricted() {super();}
   
@@ -33,7 +36,7 @@ public class XPathCupRestricted extends XPathCup {
     	// a) FORWARD_SLASH
     	// b) FORWARD_SLASH RelativePathExpr
     	// c) FORWARD_SLASHSLASH RelativePathExpr
-    	throw new Exception("Expression starts with / or //");
+    	throw new Exception(ROOT_ACCESS);
     }
     else {
        return action_obj.CUP$XPathCup$do_action(act_num, parser, stack, top);

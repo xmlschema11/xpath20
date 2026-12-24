@@ -52,6 +52,7 @@ public class AllPsychoPathTests {
 		suite.addTestSuite(SchemaNormalizedValueTest.class);
 		suite.addTestSuite(SchemaQNameValueTest.class);
 		suite.addTestSuite(NativeImageMetadataTest.class);
+		suite.addTestSuite(XercesXPathProcessorTest.class);
 		//suite.addTestSuite(TestWTPDOMXPath2.class);
 		suite.addTestSuite(KindTestSITest.class);
 		//$JUnit-END$

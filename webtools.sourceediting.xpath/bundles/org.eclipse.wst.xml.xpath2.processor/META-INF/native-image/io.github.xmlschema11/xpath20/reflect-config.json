@@ -57,5 +57,6 @@
   { "name": "org.eclipse.wst.xml.xpath2.processor.internal.types.XSUnsignedLong", "methods": [{ "name": "<init>", "parameterTypes": [] }] },
   { "name": "org.eclipse.wst.xml.xpath2.processor.internal.types.XSUnsignedShort", "methods": [{ "name": "<init>", "parameterTypes": [] }] },
   { "name": "org.eclipse.wst.xml.xpath2.processor.internal.types.XSUntypedAtomic", "methods": [{ "name": "<init>", "parameterTypes": [] }] },
-  { "name": "org.eclipse.wst.xml.xpath2.processor.internal.types.XSYearMonthDuration", "methods": [{ "name": "<init>", "parameterTypes": [] }] }
+  { "name": "org.eclipse.wst.xml.xpath2.processor.internal.types.XSYearMonthDuration", "methods": [{ "name": "<init>", "parameterTypes": [] }] },
+  { "name": "org.eclipse.wst.xml.xpath2.processor.xerces.XercesXPathProcessor", "methods": [{ "name": "<init>", "parameterTypes": [] }] }
 ]
